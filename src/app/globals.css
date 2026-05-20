@@ -52,17 +52,17 @@ a {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #ff0040;
+  background: #8B6FEF;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #cc0033;
+  background: #6B4FCF;
 }
 
 /* Selection color */
 ::selection {
-  background: #ff0040;
+  background: #8B6FEF;
   color: #0a0a0a;
 }
 

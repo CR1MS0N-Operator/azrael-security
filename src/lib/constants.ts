@@ -50,8 +50,8 @@ export const BREAKPOINTS = {
 
 // Color Themes
 export const THEME_COLORS = {
-  PRIMARY: '#ef4444', // red-500
-  SECONDARY: '#8b5cf6', // violet-500
+  PRIMARY: '#8B6FEF', // azrael-brand-purple
+  SECONDARY: '#C8D0DC', // azrael-brand-light-gray
   SUCCESS: '#10b981', // emerald-500
   WARNING: '#f59e0b', // amber-500
   ERROR: '#ef4444', // red-500
@@ -61,21 +61,19 @@ export const THEME_COLORS = {
 export const CONTENT_CONFIG = {
   ACHIEVEMENTS: {
     PROJECTS: 6,
-    WRITEUPS: 42,
+    WRITEUPS: 12,
     CERTIFICATIONS: 3,
-    TERMINAL_COMMANDS: 25,
   },
   SOCIAL_LINKS: {
     GITHUB: 'https://github.com/ForeverLX',
     LINKEDIN: 'https://www.linkedin.com/in/darrius-grate',
-    TWITTER: 'https://x.com/DarriusGrate',
-    EMAIL: 'contact@darriusgrate.com',
+    EMAIL: 'Darrius.G@proton.me',
   },
 } as const
 
 // Security Headers Configuration
 export const SECURITY_HEADERS = {
-  CSP: "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://api.github.com https://formspree.io;",
+  CSP: "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://api.github.com https://formspree.io https://azraelsecurity.vercel.app;",
   FRAME_OPTIONS: 'DENY',
   CONTENT_TYPE_OPTIONS: 'nosniff',
   REFERRER_POLICY: 'strict-origin-when-cross-origin',

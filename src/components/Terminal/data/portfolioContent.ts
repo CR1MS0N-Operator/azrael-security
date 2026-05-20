@@ -8,225 +8,183 @@ export interface PortfolioContent {
 export const portfolioContent: PortfolioContent[] = [
   // Projects content
   {
-    file: "./projects/aclguard-v2/README.md",
-    line: 47,
-    content: "Automated Kerberoasting with AI-driven target selection",
-    category: "projects"
-  },
-  {
-    file: "./projects/aclguard-v2/README.md",
-    line: 52,
-    content: "AS-REP Roasting automation with intelligent user enumeration",
-    category: "projects"
-  },
-  {
-    file: "./projects/aclguard-v2/README.md",
-    line: 58,
-    content: "Golden Ticket attack simulation and detection testing",
-    category: "projects"
-  },
-  {
-    file: "./projects/aclguard-v2/README.md",
-    line: 63,
-    content: "DCSync attack automation with stealth techniques",
-    category: "projects"
-  },
-  {
-    file: "./writeups/reverse-engineering/stacksmash/re-1/README.md",
+    file: "https://github.com/ForeverLX/veil",
     line: 1,
-    content: "Reverse engineering writeups with GDB and strings-first triage",
+    content: "Veil \u2014 Three-node WireGuard mesh red team infrastructure. Mythic C2 on declarative NixOS, Alpine redirector, self-hosted service stack.",
     category: "projects"
   },
   {
-    file: "./writeups/binary-exploitation/stacksmash/shellcode-1/README.md",
+    file: "https://github.com/ForeverLX/veil",
+    line: 2,
+    content: "Veil \u2014 WireGuard-only C2 access model. nftables rate limiting, Cowrie honeypot, Suricata IDS.",
+    category: "projects"
+  },
+  {
+    file: "https://github.com/ForeverLX/euphrates",
     line: 1,
-    content: "Shellcode walkthroughs and ABI-aware payload notes",
+    content: "euphrates \u2014 Go-based CVE research pipeline with multi-source feed ingestion and LLM-enriched triage via OpenRouter API.",
     category: "projects"
   },
   {
-    file: "./writeups/README.md",
-    line: 23,
-    content: "Writeup hub overview and navigation",
+    file: "https://github.com/ForeverLX/euphrates",
+    line: 2,
+    content: "euphrates \u2014 Behavioral baselining via TLS fingerprinting, header analysis, and CVE-to-surface mapping.",
     category: "projects"
   },
   {
-    file: "./writeups/README.md",
-    line: 28,
-    content: "Reverse engineering and binary exploitation writeups",
+    file: "https://github.com/ForeverLX/nightforge",
+    line: 1,
+    content: "NightForge \u2014 Arch Linux workstation for red team ops. Niri compositor, Quickshell UI, Matugen dynamic theming.",
     category: "projects"
   },
   {
-    file: "./writeups/README.md",
-    line: 33,
-    content: "Writeup methodology and evidence capture",
+    file: "https://github.com/ForeverLX/aclguard",
+    line: 1,
+    content: "ACLGuard \u2014 C-based AD ACL analyzer identifying DACL misconfigurations and privilege escalation paths.",
+    category: "projects"
+  },
+  {
+    file: "https://github.com/ForeverLX/azrael-ops-dashboard",
+    line: 1,
+    content: "azrael-ops-dashboard \u2014 Go dashboard monitoring Veil infrastructure. SSE live updates.",
+    category: "projects"
+  },
+  {
+    file: "https://github.com/ForeverLX/security-research",
+    line: 1,
+    content: "security-research \u2014 Container boundary investigation. OCI hook execution in rootless Podman deployments.",
+    category: "projects"
+  },
+  {
+    file: "https://github.com/ForeverLX/security-research",
+    line: 2,
+    content: "Container whitepaper \u2014 Published CVE-2025-23266 analysis. GPU multi-tenant threat model.",
     category: "projects"
   },
 
   // Research content
   {
-    file: "./research/week-6-ad-attacks.md",
-    line: 23,
-    content: "Deep dive into Kerberoasting: Detection and Prevention",
+    file: "./research/ai-augmented-security.md",
+    line: 1,
+    content: "Adversarial robustness of AI-augmented security infrastructure \u2014 systematic evaluation of LLM failure modes in operational security.",
     category: "research"
   },
   {
-    file: "./research/week-6-ad-attacks.md",
-    line: 45,
-    content: "AS-REP Roasting attack vectors and mitigation strategies",
+    file: "./research/container-boundary-analysis.md",
+    line: 1,
+    content: "Container boundary analysis \u2014 namespace privilege boundaries, OCI hook execution, rootless Podman isolation.",
     category: "research"
   },
   {
-    file: "./research/week-6-ad-attacks.md",
-    line: 67,
-    content: "Golden Ticket attacks: Understanding the attack chain",
+    file: "./research/red-team-infrastructure-architecture.md",
+    line: 1,
+    content: "Red team infrastructure architecture \u2014 reproducible C2 deployment, redirector-as-pivot topology.",
     category: "research"
   },
   {
-    file: "./research/week-6-ad-attacks.md",
-    line: 89,
-    content: "DCSync attacks and domain controller protection",
+    file: "./research/automated-threat-intelligence.md",
+    line: 1,
+    content: "Automated threat intelligence \u2014 behavioral baselining, cross-target correlation, CVE-to-surface mapping.",
     category: "research"
   },
   {
-    file: "./writeups/reverse-engineering/README.md",
-    line: 12,
-    content: "Reverse engineering focus areas and study notes",
+    file: "./research/proactive-offensive-security.md",
+    line: 1,
+    content: "Proactive offensive security philosophy \u2014 operating before adversaries execute, counter-reconnaissance.",
     category: "research"
   },
   {
-    file: "./writeups/reverse-engineering/README.md",
-    line: 34,
-    content: "Methodology notes: reasoning, verification, mitigations",
-    category: "research"
-  },
-  {
-    file: "./writeups/reverse-engineering/README.md",
-    line: 56,
-    content: "Writeup-first workflow and repeatability",
-    category: "research"
-  },
-  {
-    file: "./research/week-8-lateral-movement.md",
-    line: 18,
-    content: "Lateral movement strategies in Active Directory environments",
-    category: "research"
-  },
-  {
-    file: "./research/week-8-lateral-movement.md",
-    line: 41,
-    content: "Token manipulation and impersonation techniques",
+    file: "./research/azrael-security-q3-2026.md",
+    line: 1,
+    content: "Azrael Security \u2014 Building towards Q3 2026 launch. Independent researcher until engagement gate.",
     category: "research"
   },
 
   // Skills content
   {
-    file: "./skills/offensive-security.txt",
-    line: 12,
-    content: "Kerberoasting, AS-REP Roasting, Golden Ticket attacks",
-    category: "skills"
-  },
-  {
-    file: "./skills/offensive-security.txt",
-    line: 15,
-    content: "DCSync attacks and domain controller exploitation",
-    category: "skills"
-  },
-  {
-    file: "./skills/offensive-security.txt",
-    line: 18,
-    content: "Lateral movement and privilege escalation techniques",
-    category: "skills"
-  },
-  {
-    file: "./skills/offensive-security.txt",
-    line: 21,
-    content: "Process injection and memory manipulation",
-    category: "skills"
-  },
-  {
-    file: "./skills/programming.txt",
-    line: 8,
-    content: "C programming for systems and kernel development",
-    category: "skills"
-  },
-  {
-    file: "./skills/programming.txt",
-    line: 12,
-    content: "Python automation and security tool development",
-    category: "skills"
-  },
-  {
-    file: "./skills/programming.txt",
-    line: 16,
-    content: "PowerShell for Active Directory automation",
-    category: "skills"
-  },
-  {
-    file: "./skills/programming.txt",
-    line: 20,
-    content: "Bash scripting for Linux administration",
-    category: "skills"
-  },
-  {
     file: "./skills/infrastructure.txt",
-    line: 10,
-    content: "Proxmox virtualization for security testing environments",
+    line: 1,
+    content: "Red team infrastructure \u2014 WireGuard mesh, Mythic C2, Terraform, Ansible",
     category: "skills"
   },
   {
-    file: "./skills/infrastructure.txt",
-    line: 14,
-    content: "Active Directory lab environments and testing",
+    file: "./skills/ad-attack-paths.txt",
+    line: 1,
+    content: "Active Directory attack paths \u2014 AS-REP Roasting, Kerberoasting, DCSync, ADCS ESC1",
     category: "skills"
   },
   {
-    file: "./skills/infrastructure.txt",
-    line: 18,
-    content: "Linux system administration and hardening",
+    file: "./skills/vulnerability-research.txt",
+    line: 1,
+    content: "Vulnerability research \u2014 Container boundary analysis, CVE root cause, OCI hook execution",
     category: "skills"
   },
   {
-    file: "./skills/infrastructure.txt",
-    line: 22,
-    content: "Network security and segmentation design",
+    file: "./skills/go-development.txt",
+    line: 1,
+    content: "Go development \u2014 CVE pipelines, monitoring dashboards, automation tooling",
+    category: "skills"
+  },
+  {
+    file: "./skills/c-programming.txt",
+    line: 1,
+    content: "C programming \u2014 System-level tooling, AD ACL analysis, low-level exploitation",
+    category: "skills"
+  },
+  {
+    file: "./skills/python-automation.txt",
+    line: 1,
+    content: "Python automation \u2014 Reconnaissance scripts, vulnerability correlation, report generation",
+    category: "skills"
+  },
+  {
+    file: "./skills/linux-systems.txt",
+    line: 1,
+    content: "Linux systems \u2014 Arch Linux, NixOS, systemd, rootless Podman, nftables",
+    category: "skills"
+  },
+  {
+    file: "./skills/mitre-attack.txt",
+    line: 1,
+    content: "MITRE ATT&CK framework \u2014 Technique mapping, detection considerations, engagement documentation",
     category: "skills"
   },
 
   // About content
   {
     file: "./about.txt",
+    line: 1,
+    content: "E-shaped specialization: Red team infrastructure (primary), threat intelligence (secondary), vulnerability research (sustaining)",
+    category: "about"
+  },
+  {
+    file: "./about.txt",
+    line: 2,
+    content: "Proactive philosophy: Operating before adversaries execute. Counter-recon, adversary emulation, behavioral baselining.",
+    category: "about"
+  },
+  {
+    file: "./about.txt",
+    line: 3,
+    content: "Three-node WireGuard mesh (Veil) running live red team infrastructure with Mythic C2",
+    category: "about"
+  },
+  {
+    file: "./about.txt",
+    line: 4,
+    content: "Published container boundary research into OCI hook execution in rootless Podman deployments",
+    category: "about"
+  },
+  {
+    file: "./about.txt",
     line: 5,
-    content: "90-day intensive journey to transition into red team operations",
+    content: "Career arc: Physical security \u2192 enterprise support \u2192 apprenticeship \u2192 independent security research",
     category: "about"
   },
   {
     file: "./about.txt",
-    line: 12,
-    content: "Build > Study philosophy - expertise through production code",
-    category: "about"
-  },
-  {
-    file: "./about.txt",
-    line: 18,
-    content: "Mission: Land $50-70k Red Team or Security Engineer role",
-    category: "about"
-  },
-  {
-    file: "./about.txt",
-    line: 25,
-    content: "Current focus: writeups and reverse engineering practice",
-    category: "about"
-  },
-  {
-    file: "./about.txt",
-    line: 32,
-    content: "Arch Linux daily driver with 10 months experience",
-    category: "about"
-  },
-  {
-    file: "./about.txt",
-    line: 38,
-    content: "Strong foundation in systems programming and AD security",
+    line: 6,
+    content: "Building Azrael Security for Q3 2026 launch",
     category: "about"
   }
 ];

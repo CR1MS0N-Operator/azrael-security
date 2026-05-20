@@ -105,7 +105,7 @@ export default function BlueYardFooter() {
             <ul className="space-y-3">
               <li>
                 <a
-                  href="mailto:contact@darriusgrate.com"
+                  href="mailto:Darrius.G@proton.me"
                   className="text-gray-400 hover:text-red-500 transition-colors duration-200"
                 >
                   Email

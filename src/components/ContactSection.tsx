@@ -130,10 +130,10 @@ export default function ContactSection() {
                   <div>
                     <p className="text-white font-medium">Email</p>
                     <a 
-                      href="mailto:contact@darriusgrate.com"
+                      href="mailto:Darrius.G@proton.me"
                       className="text-gray-300 hover:text-red-400 transition-colors duration-200"
                     >
-                      contact@darriusgrate.com
+                      Darrius.G@proton.me
                     </a>
                   </div>
                 </div>

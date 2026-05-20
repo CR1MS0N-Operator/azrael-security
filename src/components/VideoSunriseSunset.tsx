@@ -61,17 +61,17 @@ export default function VideoSunriseSunset({ mode, onIntroComplete, className = 
   const sunOpacity = useMotionValue(1)
   
   // Transform values for dynamic lighting
-  const darriusBrightness = useTransform(sunX, [0, 0.5, 1], [1.2, 0.8, 0.6])
-  const foreverlxBrightness = useTransform(sunX, [0, 0.5, 1], [0.6, 0.8, 1.2])
-  const darriusHue = useTransform(sunX, [0, 0.5, 1], [30, 0, -30])
-  const foreverlxHue = useTransform(sunX, [0, 0.5, 1], [-30, 0, 30])
+  const azraelBrightness = useTransform(sunX, [0, 0.5, 1], [1.2, 0.8, 0.6])
+  const securityBrightness = useTransform(sunX, [0, 0.5, 1], [0.6, 0.8, 1.2])
+  const azraelHue = useTransform(sunX, [0, 0.5, 1], [30, 0, -30])
+  const securityHue = useTransform(sunX, [0, 0.5, 1], [-30, 0, 30])
 
   // Sun animation sequence
   useEffect(() => {
     if (!isLoaded) return
 
     const animateSun = async () => {
-      // Start position (behind DARRIUS GRATE)
+      // Start position (behind AZRAEL)
       sunX.set(0)
       sunY.set(0)
       sunOpacity.set(1)
@@ -83,7 +83,7 @@ export default function VideoSunriseSunset({ mode, onIntroComplete, className = 
         setTimeout(resolve, 8000)
       })
 
-      // Fade out at end (behind FOREVERLX)
+      // Fade out at end (behind SECURITY)
       sunOpacity.set(0)
     }
 
@@ -159,7 +159,7 @@ export default function VideoSunriseSunset({ mode, onIntroComplete, className = 
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, delay: 0.5 }}
           >
-            {/* DARRIUS GRATE with sunrise video */}
+            {/* AZRAEL with sunrise video */}
             <div className="relative inline-block mb-8">
               {isClient && !hasVideoError && (
                 <video
@@ -169,8 +169,8 @@ export default function VideoSunriseSunset({ mode, onIntroComplete, className = 
                   muted
                   playsInline
                   style={{
-                    WebkitMask: 'url(#darrius-mask)',
-                    mask: 'url(#darrius-mask)',
+                    WebkitMask: 'url(#azrael-mask)',
+                    mask: 'url(#azrael-mask)',
                     WebkitMaskSize: 'contain',
                     maskSize: 'contain',
                     WebkitMaskRepeat: 'no-repeat',
@@ -183,10 +183,10 @@ export default function VideoSunriseSunset({ mode, onIntroComplete, className = 
               <motion.span 
                 className="block relative text-white"
                 style={{
-                  filter: `brightness(${darriusBrightness}) hue-rotate(${darriusHue}deg)`,
+                  filter: `brightness(${azraelBrightness}) hue-rotate(${azraelHue}deg)`,
                   WebkitTextFillColor: hasVideoError ? 'transparent' : 'white',
                   background: hasVideoError 
-                    ? 'linear-gradient(135deg, #ff6b35 0%, #f7931e 20%, #8b3a8b 40%, #ff9a9e 60%, #ffd700 80%, #ff0040 100%)'
+                    ? 'linear-gradient(135deg, #8B6FEF 0%, #7A5FE0 20%, #6B4FCF 40%, #C8D0DC 60%, #9B7FF5 100%)'
                     : 'transparent',
                   WebkitBackgroundClip: hasVideoError ? 'text' : 'initial',
                   backgroundClip: hasVideoError ? 'text' : 'initial',
@@ -194,11 +194,11 @@ export default function VideoSunriseSunset({ mode, onIntroComplete, className = 
                   WebkitTextStroke: '2px rgba(255, 255, 255, 0.3)'
                 }}
               >
-                DARRIUS GRATE
+                AZRAEL
               </motion.span>
             </div>
             
-            {/* FOREVERLX with sunset video */}
+            {/* SECURITY with sunset video */}
             <div className="relative inline-block">
               {isClient && !hasVideoError && (
                 <video
@@ -208,8 +208,8 @@ export default function VideoSunriseSunset({ mode, onIntroComplete, className = 
                   muted
                   playsInline
                   style={{
-                    WebkitMask: 'url(#foreverlx-mask)',
-                    mask: 'url(#foreverlx-mask)',
+                    WebkitMask: 'url(#security-mask)',
+                    mask: 'url(#security-mask)',
                     WebkitMaskSize: 'contain',
                     maskSize: 'contain',
                     WebkitMaskRepeat: 'no-repeat',
@@ -222,10 +222,10 @@ export default function VideoSunriseSunset({ mode, onIntroComplete, className = 
               <motion.span 
                 className="block relative text-white"
                 style={{
-                  filter: `brightness(${foreverlxBrightness}) hue-rotate(${foreverlxHue}deg)`,
+                  filter: `brightness(${securityBrightness}) hue-rotate(${securityHue}deg)`,
                   WebkitTextFillColor: hasVideoError ? 'transparent' : 'white',
                   background: hasVideoError 
-                    ? 'linear-gradient(135deg, #ff0040 0%, #8b3a8b 20%, #ffd700 40%, #ff4d6d 60%, #1a1f3a 80%, #ff9a9e 100%)'
+                    ? 'linear-gradient(135deg, #6B4FCF 0%, #8B6FEF 20%, #C8D0DC 40%, #7A5FE0 60%, #0D0F1A 80%, #9B7FF5 100%)'
                     : 'transparent',
                   WebkitBackgroundClip: hasVideoError ? 'text' : 'initial',
                   backgroundClip: hasVideoError ? 'text' : 'initial',
@@ -233,34 +233,33 @@ export default function VideoSunriseSunset({ mode, onIntroComplete, className = 
                   WebkitTextStroke: '2px rgba(255, 255, 255, 0.3)'
                 }}
               >
-                FOREVERLX
+                SECURITY
               </motion.span>
             </div>
           </motion.div>
-          
           <motion.p
             className="text-xl text-gray-300"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 1, delay: 1 }}
           >
-            Red Team Operator & Security Researcher
+            Below the abstraction.
           </motion.p>
         </div>
 
         {/* SVG Masks for video text effect */}
         <svg className="absolute inset-0 w-0 h-0">
           <defs>
-            <mask id="darrius-mask">
+            <mask id="azrael-mask">
               <rect width="100%" height="100%" fill="black" />
               <text x="50%" y="50%" textAnchor="middle" dominantBaseline="middle" fill="white" fontSize="8rem" fontFamily="Arial, sans-serif" fontWeight="bold">
-                DARRIUS GRATE
+                AZRAEL
               </text>
             </mask>
-            <mask id="foreverlx-mask">
+            <mask id="security-mask">
               <rect width="100%" height="100%" fill="black" />
               <text x="50%" y="50%" textAnchor="middle" dominantBaseline="middle" fill="white" fontSize="8rem" fontFamily="Arial, sans-serif" fontWeight="bold">
-                FOREVERLX
+                SECURITY
               </text>
             </mask>
           </defs>
@@ -317,7 +316,7 @@ export default function VideoSunriseSunset({ mode, onIntroComplete, className = 
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
         >
-          {/* DARRIUS GRATE with sunrise video */}
+          {/* AZRAEL with sunrise video */}
           <div className="relative w-full text-center">
             {isClient && !hasVideoError && (
               <video
@@ -329,8 +328,8 @@ export default function VideoSunriseSunset({ mode, onIntroComplete, className = 
                 onLoadedData={handleVideoLoad}
                 onError={handleVideoError}
                 style={{
-                  WebkitMask: `url("${createTextMask('DARRIUS GRATE')}")`,
-                  mask: `url("${createTextMask('DARRIUS GRATE')}")`,
+                  WebkitMask: `url("${createTextMask('AZRAEL')}")`,
+                  mask: `url("${createTextMask('AZRAEL')}")`,
                   WebkitMaskSize: '100% 100%',
                   maskSize: '100% 100%',
                   WebkitMaskRepeat: 'no-repeat',
@@ -351,7 +350,7 @@ export default function VideoSunriseSunset({ mode, onIntroComplete, className = 
                 
                 // Fallback gradient when video fails
                 WebkitTextFillColor: 'transparent',
-                background: 'linear-gradient(135deg, #ff6b35 0%, #f7931e 20%, #8b3a8b 40%, #ff9a9e 60%, #ffd700 80%, #ff0040 100%)',
+                background: 'linear-gradient(135deg, #8B6FEF 0%, #7A5FE0 20%, #6B4FCF 40%, #C8D0DC 60%, #9B7FF5 100%)',
                 WebkitBackgroundClip: 'text',
                 backgroundClip: 'text',
                 textShadow: '0 0 30px rgba(255, 165, 0, 0.8), 0 0 60px rgba(255, 165, 0, 0.4)',
@@ -359,11 +358,11 @@ export default function VideoSunriseSunset({ mode, onIntroComplete, className = 
                 willChange: 'opacity, transform'
               }}
             >
-              DARRIUS GRATE
+              AZRAEL
             </motion.span>
           </div>
           
-          {/* FOREVERLX with sunset video */}
+          {/* SECURITY with sunset video */}
           <div className="relative w-full text-center">
             {isClient && !hasVideoError && (
               <video
@@ -373,8 +372,8 @@ export default function VideoSunriseSunset({ mode, onIntroComplete, className = 
                 muted
                 playsInline
                 style={{
-                  WebkitMask: `url("${createTextMask('FOREVERLX')}")`,
-                  mask: `url("${createTextMask('FOREVERLX')}")`,
+                  WebkitMask: `url("${createTextMask('SECURITY')}")`,
+                  mask: `url("${createTextMask('SECURITY')}")`,
                   WebkitMaskSize: '100% 100%',
                   maskSize: '100% 100%',
                   WebkitMaskRepeat: 'no-repeat',
@@ -395,7 +394,7 @@ export default function VideoSunriseSunset({ mode, onIntroComplete, className = 
                 
                 // Fallback gradient when video fails
                 WebkitTextFillColor: 'transparent',
-                background: 'linear-gradient(135deg, #ff0040 0%, #8b3a8b 20%, #ffd700 40%, #ff4d6d 60%, #1a1f3a 80%, #ff9a9e 100%)',
+                background: 'linear-gradient(135deg, #6B4FCF 0%, #8B6FEF 20%, #C8D0DC 40%, #7A5FE0 60%, #0D0F1A 80%, #9B7FF5 100%)',
                 WebkitBackgroundClip: 'text',
                 backgroundClip: 'text',
                 textShadow: '0 0 30px rgba(255, 0, 100, 0.8), 0 0 60px rgba(255, 0, 100, 0.4)',
@@ -403,7 +402,7 @@ export default function VideoSunriseSunset({ mode, onIntroComplete, className = 
                 willChange: 'opacity, transform'
               }}
             >
-              FOREVERLX
+              SECURITY
             </motion.span>
           </div>
         </motion.div>

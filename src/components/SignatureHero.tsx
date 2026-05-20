@@ -263,7 +263,7 @@ export default function SignatureHero() {
           style={{ y: useTransform(scrollYProgress, [0, 1], ["0%", "30%"]), opacity }}
         >
           <h2 className="text-2xl lg:text-3xl font-light text-gray-300 mb-4">
-            Red Team Operator | Tool Builder | AD Security Specialist
+            Offensive Security Researcher | Red Team Infrastructure · Threat Intelligence · Vulnerability Research
           </h2>
           <motion.p
             className="text-lg text-gray-400 max-w-4xl mx-auto leading-relaxed"
@@ -271,7 +271,7 @@ export default function SignatureHero() {
             animate={{ opacity: 1 }}
             transition={{ duration: 0.8, delay: 1.4 }}
           >
-            Building the Red Team Operations Toolkit
+            Proactive offensive security. Operating before adversaries execute.
           </motion.p>
         </motion.div>
 
@@ -290,11 +290,11 @@ export default function SignatureHero() {
                 element.scrollIntoView({ behavior: 'smooth' })
               }
             }}
-            className="group relative px-8 py-4 bg-red-500 text-white font-medium rounded-none border border-red-500 hover:bg-transparent hover:text-red-500 transition-all duration-300 flex items-center space-x-3"
+            className="group relative px-8 py-4 bg-[#8B6FEF] text-white font-medium rounded-none border border-[#8B6FEF] hover:bg-transparent hover:text-[#8B6FEF] transition-all duration-300 flex items-center space-x-3"
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
           >
-            <span>View Projects</span>
+            <span>Explore Research</span>
             <motion.svg
               className="w-5 h-5"
               fill="none"
@@ -320,7 +320,7 @@ export default function SignatureHero() {
                 element.scrollIntoView({ behavior: 'smooth' })
               }
             }}
-            className="group relative px-8 py-4 bg-transparent text-gray-300 font-medium rounded-none border border-gray-600 hover:border-red-500 hover:text-red-500 transition-all duration-300 flex items-center space-x-3"
+            className="group relative px-8 py-4 bg-transparent text-gray-300 font-medium rounded-none border border-gray-600 hover:border-[#8B6FEF] hover:text-[#8B6FEF] transition-all duration-300 flex items-center space-x-3"
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
           >

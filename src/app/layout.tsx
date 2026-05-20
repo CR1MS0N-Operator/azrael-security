@@ -23,28 +23,28 @@ const parisienne = Parisienne({
 })
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_BASE_URL || 'https://darriusgrate.com'),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_BASE_URL || 'https://azraelsecurity.vercel.app'),
   title: {
-    default: 'Darrius Grate - Red Team Operator',
-    template: '%s | Darrius Grate'
+    default: 'Azrael Security \u2014 Below the Abstraction',
+    template: '%s | Azrael Security'
   },
-  description: 'Red team portfolio focused on Active Directory security, offensive research, and tooling. Build-first journey with transparent writeups.',
-  keywords: ['red team', 'offensive security', 'cybersecurity', 'security researcher', 'Active Directory', 'reverse engineering'],
-  authors: [{ name: 'Darrius Grate', url: 'https://darriusgrate.com' }],
+  description: 'Proactive offensive security research. Red team infrastructure, adversarial robustness evaluation, and container boundary analysis. Operating before adversaries execute.',
+  keywords: ['red team', 'offensive security', 'cybersecurity', 'security researcher', 'Active Directory', 'reverse engineering', 'AI security', 'adversarial robustness', 'container boundary analysis', 'C2 infrastructure'],
+  authors: [{ name: 'Darrius Grate', url: 'https://azraelsecurity.vercel.app' }],
   creator: 'Darrius Grate',
   publisher: 'Darrius Grate',
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: 'https://darriusgrate.com',
-    title: 'Darrius Grate - Red Team Operator',
-    description: 'Professional red team operator and security researcher specializing in offensive security.',
-    siteName: 'Darrius Grate Portfolio',
+    url: 'https://azraelsecurity.vercel.app',
+    title: 'Azrael Security \u2014 Below the Abstraction',
+    description: 'Proactive offensive security research. Red team infrastructure, adversarial robustness evaluation, and container boundary analysis. Operating before adversaries execute.',
+    siteName: 'Azrael Security',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Darrius Grate - Red Team Operator',
-    description: 'Professional red team operator and security researcher',
+    title: 'Azrael Security \u2014 Below the Abstraction',
+    description: 'Proactive offensive security research. Red team infrastructure, adversarial robustness evaluation, and container boundary analysis. Operating before adversaries execute.',
     creator: '@DarriusGrate'
   },
   robots: {

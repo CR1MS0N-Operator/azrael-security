@@ -6,10 +6,10 @@ import { useState } from 'react'
 const contactMethods = [
   {
     platform: 'Email',
-    value: 'contact@darriusgrate.com',
+    value: 'Darrius.G@proton.me',
     icon: '📧',
     description: 'Best for detailed inquiries and project discussions',
-    link: 'mailto:contact@darriusgrate.com'
+    link: 'mailto:Darrius.G@proton.me'
   },
   {
     platform: 'Twitter/X',

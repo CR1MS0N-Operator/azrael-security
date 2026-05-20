@@ -13,14 +13,14 @@ export default function AboutSection() {
   ]
 
   const certifications = [
-    { name: 'MCRTA', status: 'In Progress', expected: '2026' },
+    { name: 'AD-RTS', status: 'Completed', expected: '2025' },
+    { name: 'CAPT', status: 'Completed', expected: '2025' },
+    { name: 'COSJ', status: 'Completed', expected: '2025' },
     { name: 'CRTA', status: 'In Progress', expected: '2026' },
-    { name: 'CRT-ID', status: 'In Progress', expected: '2026' },
-    { name: 'BTF', status: 'In Progress', expected: '2026' },
-    { name: 'PTF', status: 'In Progress', expected: '2026' },
-    { name: 'CPIA', status: 'In Progress', expected: '2026' },
-    { name: 'CRT-COI', status: 'In Progress', expected: '2026' },
-    { name: 'CWSE', status: 'In Progress', expected: '2026' }
+    { name: 'ROPS-RT1', status: 'In Progress', expected: '2026' },
+    { name: 'CRT-ID', status: 'Planned', expected: '2026' },
+    { name: 'MCRTA', status: 'Planned', expected: '2026' },
+    { name: 'OCO-AI', status: 'Planned', expected: '2026' }
   ]
 
   return (
@@ -58,10 +58,13 @@ export default function AboutSection() {
             </div>
             
             <h3 className="text-2xl font-bold text-white mb-2">Darrius Grate</h3>
-            <p className="text-red-400 font-medium mb-4">@FOREVERLX</p>
+            <p className="text-red-400 font-medium mb-1">Offensive Security Researcher</p>
+            <p className="text-gray-400 text-xs mb-4">@FOREVERLX</p>
             <p className="text-gray-300 text-sm leading-relaxed">
-              Offensive security practitioner focused on Active Directory, tool development, and research.
-              Building practical skills through real tooling and writeups.
+              E-shaped specialization across three depth areas: red team infrastructure (primary), 
+              threat intelligence and adversary tradecraft (secondary), and vulnerability research (sustaining). 
+              Every project is grounded in operational reality — built on live infrastructure, documented 
+              with MITRE ATT&CK mapping, and validated through real engagement work.
             </p>
           </motion.div>
 
@@ -77,17 +80,22 @@ export default function AboutSection() {
               <h3 className="text-2xl font-bold text-white mb-6">My Journey</h3>
               <div className="space-y-4 text-gray-300 leading-relaxed">
                 <p>
-                  My transition into red team operations is grounded in building and documenting real work.
-                  I focus on repeatable methodology, strong technical foundations, and proof through execution.
+                  Operating before adversaries execute. The security industry reacts; Azrael Security 
+                  anticipates. Counter-reconnaissance, adversary emulation, behavioral baselining, and 
+                  continuous attack surface validation define the approach.
                 </p>
                 <p>
-                  With 6 portfolio projects and 42 writeups, I'm building depth in Active Directory security, C programming, and reverse engineering.
-                  The focus is on clarity, verification, and repeatable outcomes.
+                  The foundation cross-pollinates: physical security operations (4+ years of analytical 
+                  discipline) → enterprise technical support in HIPAA-regulated environments (structured 
+                  triage, technical communication) → practitioner-led apprenticeship under active red team 
+                  operators → independent security research and infrastructure development. Each phase compounds.
                 </p>
                 <p>
-                  My philosophy centers on understanding both the attacker's mindset and the defender's 
-                  perspective, creating tools and techniques that push the boundaries of what's possible 
-                  in cybersecurity while maintaining the highest ethical standards.
+                  E-shaped specialization across three depth areas: red team infrastructure (primary), 
+                  threat intelligence and adversary tradecraft (secondary), and vulnerability research 
+                  (sustaining). Every project is grounded in operational reality — built on live 
+                  infrastructure, documented with MITRE ATT&CK mapping, and validated through 
+                  real engagement work.
                 </p>
               </div>
             </div>
@@ -96,14 +104,14 @@ export default function AboutSection() {
 
         {/* Current Status Card */}
         <motion.div
-          className="bg-gradient-to-r from-red-500/10 to-purple-500/10 rounded-lg border border-red-500/30 backdrop-blur-sm p-8 mb-16"
+          className="bg-gradient-to-r from-[#8B6FEF]/10 to-[#C8D0DC]/10 rounded-lg border border-[#8B6FEF]/30 backdrop-blur-sm p-8 mb-16"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.3 }}
           viewport={{ once: true }}
         >
           <div className="flex items-center justify-between mb-6">
-            <h3 className="text-2xl font-bold text-white">90-Day Red Team Journey</h3>
+            <h3 className="text-2xl font-bold text-white">Active Research & Infrastructure</h3>
             <div className="flex items-center space-x-2">
               <div className="w-3 h-3 bg-green-500 rounded-full animate-pulse"></div>
               <span className="text-green-400 text-sm font-medium">In Progress</span>
@@ -111,15 +119,15 @@ export default function AboutSection() {
           </div>
           <div className="grid md:grid-cols-3 gap-6">
             <div className="text-center">
-              <div className="text-3xl font-bold text-red-400 mb-2">6</div>
+              <div className="text-3xl font-bold text-[#8B6FEF] mb-2">6</div>
               <div className="text-gray-300 text-sm">Portfolio Projects</div>
             </div>
             <div className="text-center">
-              <div className="text-3xl font-bold text-purple-400 mb-2">42</div>
+              <div className="text-3xl font-bold text-[#C8D0DC] mb-2">12</div>
               <div className="text-gray-300 text-sm">Writeups & Notes</div>
             </div>
             <div className="text-center">
-              <div className="text-3xl font-bold text-blue-400 mb-2">3</div>
+              <div className="text-3xl font-bold text-[#8B6FEF] mb-2">3</div>
               <div className="text-gray-300 text-sm">Certifications</div>
             </div>
           </div>

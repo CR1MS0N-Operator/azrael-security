@@ -122,9 +122,9 @@ export function Terminal() {
         if (isTourActive && tourMode) {
           const step = tourMode.getCurrentStep();
           const total = tourMode.getTotalSteps();
-          term.write(`\x1b[1;33m[TOUR MODE - Step ${step}/${total}]\x1b[0m \x1b[1;36mtour@darriusgrate.com\x1b[0m:\x1b[1;34m~\x1b[0m$ `);
+          term.write(`\x1b[1;33m[TOUR MODE - Step ${step}/${total}]\x1b[0m \x1b[1;36moperator@azrael-security\x1b[0m:\x1b[1;34m~\x1b[0m$ `);
         } else {
-          term.write('\x1b[1;36mvisitor@darriusgrate.com\x1b[0m:\x1b[1;34m~\x1b[0m$ ');
+          term.write('\x1b[1;36mguest@azrael-security\x1b[0m:\x1b[1;34m~\x1b[0m$ ');
         }
       };
 
@@ -134,10 +134,10 @@ export function Terminal() {
         if (tourModeInstance) {
           const step = tourModeInstance.getCurrentStep();
           const total = tourModeInstance.getTotalSteps();
-          term.write(`\x1b[1;33m[TOUR MODE - Step ${step}/${total}]\x1b[0m \x1b[1;36mtour@darriusgrate.com\x1b[0m:\x1b[1;34m~\x1b[0m$ `);
+          term.write(`\x1b[1;33m[TOUR MODE - Step ${step}/${total}]\x1b[0m \x1b[1;36moperator@azrael-security\x1b[0m:\x1b[1;34m~\x1b[0m$ `);
         } else {
           // Fallback to regular prompt
-          term.write('\x1b[1;36mvisitor@darriusgrate.com\x1b[0m:\x1b[1;34m~\x1b[0m$ ');
+          term.write('\x1b[1;36mguest@azrael-security\x1b[0m:\x1b[1;34m~\x1b[0m$ ');
         }
       };
 
@@ -447,7 +447,7 @@ export function Terminal() {
           <span className={`${styles.terminalButton} ${styles.minimize}`}></span>
           <span className={`${styles.terminalButton} ${styles.maximize}`}></span>
         </div>
-        <div className={styles.terminalTitle}>visitor@darriusgrate.com: ~</div>
+        <div className={styles.terminalTitle}>guest@azrael-security: ~</div>
       </div>
       <div 
         ref={terminalRef} 

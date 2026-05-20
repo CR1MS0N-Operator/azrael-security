@@ -129,7 +129,7 @@ export function wget(args: string[]): CommandResult {
     const timestamp = now.toISOString().replace('T', ' ').substring(0, 19);
     
     const output = `
---${timestamp}--  https://darriusgrate.com/resume.pdf
+--${timestamp}--  https://azraelsecurity.vercel.app/resume.pdf
 Resolving darriusgrate.com... 192.0.2.1
 Connecting to darriusgrate.com|192.0.2.1|:443... connected.
 HTTP request sent, awaiting response... 200 OK
@@ -142,7 +142,7 @@ ${timestamp} (200 MB/s) - 'resume.pdf' saved [245760/245760]
 
 ${colors.green}${colors.bold}✓ Download complete!${colors.reset}
 
-${colors.cyan}View my resume at:${colors.reset} https://darriusgrate.com/resume
+${colors.cyan}View my resume at:${colors.reset} https://azraelsecurity.vercel.app/resume
 
 ${colors.yellow}Quick Summary:${colors.reset}
 • ${colors.bold}5+ years${colors.reset} IT operations experience
