@@ -3,14 +3,14 @@
 import { useState, useEffect, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 
-type IntroPhase = 'darrius' | 'transition' | 'foreverlx' | 'complete'
+type IntroPhase = 'azrael' | 'transition' | 'security' | 'complete'
 
 interface SequentialIntroProps {
   onComplete: () => void
 }
 
 export default function SequentialIntro({ onComplete }: SequentialIntroProps) {
-  const [currentPhase, setCurrentPhase] = useState<IntroPhase>('darrius')
+  const [currentPhase, setCurrentPhase] = useState<IntroPhase>('azrael')
   const [showSkipButton, setShowSkipButton] = useState(false)
   const [useDramaticTransition, setUseDramaticTransition] = useState(true)
   const [fps, setFps] = useState(60)
@@ -20,8 +20,8 @@ export default function SequentialIntro({ onComplete }: SequentialIntroProps) {
     sunset: false
   })
 
-  const darriusVideoRef = useRef<HTMLVideoElement>(null)
-  const foreverlxVideoRef = useRef<HTMLVideoElement>(null)
+  const azraelVideoRef = useRef<HTMLVideoElement>(null)
+  const securityVideoRef = useRef<HTMLVideoElement>(null)
   const fpsRef = useRef<number>(60)
   const frameCountRef = useRef<number>(0)
   const lastTimeRef = useRef<number>(performance.now())
@@ -89,11 +89,11 @@ export default function SequentialIntro({ onComplete }: SequentialIntroProps) {
 
   // Video playback rate control
   useEffect(() => {
-    if (darriusVideoRef.current) {
-      darriusVideoRef.current.playbackRate = 0.85
+    if (azraelVideoRef.current) {
+      azraelVideoRef.current.playbackRate = 0.85
     }
-    if (foreverlxVideoRef.current) {
-      foreverlxVideoRef.current.playbackRate = 0.85
+    if (securityVideoRef.current) {
+      securityVideoRef.current.playbackRate = 0.85
     }
   }, [currentPhase])
 
@@ -115,12 +115,12 @@ export default function SequentialIntro({ onComplete }: SequentialIntroProps) {
     // Transition phase: 0.7 seconds
     timers.push(setTimeout(() => {
       if (process.env.NODE_ENV === 'development') {
-        console.log('🌇 Transitioning to FOREVERLX phase')
+        console.log('🌇 Transitioning to SECURITY phase')
       }
-      setCurrentPhase('foreverlx')
+      setCurrentPhase('security')
     }, 5700))
 
-    // FOREVERLX phase: 5 seconds
+    // SECURITY phase: 5 seconds
     timers.push(setTimeout(() => {
       if (process.env.NODE_ENV === 'development') {
         console.log('✅ Transitioning to COMPLETE phase')
@@ -213,7 +213,7 @@ export default function SequentialIntro({ onComplete }: SequentialIntroProps) {
       console.log('🎬 SequentialIntro: Rendering phase:', phase)
     }
     
-    if (phase === 'darrius') {
+    if (phase === 'azrael') {
       if (process.env.NODE_ENV === 'development') {
         console.log('🌅 Rendering DARRIUS phase - BASIC VIDEO')
       }
@@ -221,7 +221,7 @@ export default function SequentialIntro({ onComplete }: SequentialIntroProps) {
         <div className="absolute inset-0">
           {/* JUST the background video, nothing else */}
           <video
-            ref={darriusVideoRef}
+            ref={azraelVideoRef}
             className="absolute inset-0 w-full h-full object-cover"
             autoPlay
             loop
@@ -233,8 +233,8 @@ export default function SequentialIntro({ onComplete }: SequentialIntroProps) {
             }}
             onLoadedData={() => {
               console.log('🌅 Sunrise video loaded successfully')
-              if (darriusVideoRef.current) {
-                darriusVideoRef.current.playbackRate = 0.85
+              if (azraelVideoRef.current) {
+                azraelVideoRef.current.playbackRate = 0.85
               }
             }}
           >
@@ -244,7 +244,7 @@ export default function SequentialIntro({ onComplete }: SequentialIntroProps) {
           {/* Simple text overlay */}
           <div className="absolute inset-0 flex items-center justify-center">
             <h1 className="text-white text-8xl font-black z-10 text-center drop-shadow-2xl">
-              DARRIUS GRATE
+              AZRAEL
             </h1>
           </div>
         </div>
@@ -327,15 +327,15 @@ export default function SequentialIntro({ onComplete }: SequentialIntroProps) {
       )
     }
 
-        if (phase === 'foreverlx') {
+        if (phase === 'security') {
           if (process.env.NODE_ENV === 'development') {
-            console.log('🌇 Rendering FOREVERLX phase - BASIC VIDEO')
+            console.log('🌇 Rendering SECURITY phase - BASIC VIDEO')
           }
       return (
         <div className="absolute inset-0">
           {/* JUST the background video, nothing else */}
           <video
-            ref={foreverlxVideoRef}
+            ref={securityVideoRef}
             className="absolute inset-0 w-full h-full object-cover"
             autoPlay
             loop
@@ -347,8 +347,8 @@ export default function SequentialIntro({ onComplete }: SequentialIntroProps) {
             }}
             onLoadedData={() => {
               console.log('🌇 Sunset video loaded successfully')
-              if (foreverlxVideoRef.current) {
-                foreverlxVideoRef.current.playbackRate = 0.85
+              if (securityVideoRef.current) {
+                securityVideoRef.current.playbackRate = 0.85
               }
             }}
           >
@@ -358,7 +358,7 @@ export default function SequentialIntro({ onComplete }: SequentialIntroProps) {
           {/* Simple text overlay */}
           <div className="absolute inset-0 flex items-center justify-center">
             <h1 className="text-white text-8xl font-black z-10 text-center drop-shadow-2xl">
-              FOREVERLX
+              SECURITY
             </h1>
           </div>
         </div>
