@@ -13,8 +13,8 @@ export default function ToolsSection() {
       color: 'purple',
       tech: ['C', 'Active Directory', 'WinAPI'],
       status: 'Active Development',
-      stars: 24,
-      forks: 8,
+      stars: 0,
+      forks: 0,
       link: '/projects/aclguard'
     },
     {
@@ -176,11 +176,11 @@ export default function ToolsSection() {
           
           <div className="grid md:grid-cols-4 gap-6">
             <div className="text-center">
-              <div className="text-3xl font-bold text-[#8B6FEF] mb-2">54</div>
+              <div className="text-3xl font-bold text-[#8B6FEF] mb-2">2</div>
               <div className="text-gray-300 text-sm">Total Stars</div>
             </div>
             <div className="text-center">
-              <div className="text-3xl font-bold text-purple-400 mb-2">16</div>
+              <div className="text-3xl font-bold text-purple-400 mb-2">0</div>
               <div className="text-gray-300 text-sm">Forks</div>
             </div>
             <div className="text-center">
@@ -188,7 +188,7 @@ export default function ToolsSection() {
               <div className="text-gray-300 text-sm">Commits</div>
             </div>
             <div className="text-center">
-              <div className="text-3xl font-bold text-green-400 mb-2">8</div>
+              <div className="text-3xl font-bold text-green-400 mb-2">7</div>
               <div className="text-gray-300 text-sm">Repositories</div>
             </div>
           </div>

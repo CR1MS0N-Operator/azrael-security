@@ -19,6 +19,7 @@ export default function SequentialIntro({ onComplete }: SequentialIntroProps) {
     sunrise: false,
     sunset: false
   })
+  const [showTagline, setShowTagline] = useState(false)
 
   const azraelVideoRef = useRef<HTMLVideoElement>(null)
   const securityVideoRef = useRef<HTMLVideoElement>(null)
@@ -110,6 +111,8 @@ export default function SequentialIntro({ onComplete }: SequentialIntroProps) {
         console.log('⚡ Transitioning to TRANSITION phase')
       }
       setCurrentPhase('transition')
+      // Show "Below the abstraction." tagline when transition starts
+      setShowTagline(true)
     }, 5000))
 
     // Transition phase: 0.7 seconds
@@ -119,6 +122,11 @@ export default function SequentialIntro({ onComplete }: SequentialIntroProps) {
       }
       setCurrentPhase('security')
     }, 5700))
+
+    // Hide tagline ~3s after transition start (2.3s into security phase)
+    timers.push(setTimeout(() => {
+      setShowTagline(false)
+    }, 8000))
 
     // SECURITY phase: 5 seconds
     timers.push(setTimeout(() => {
@@ -313,7 +321,7 @@ export default function SequentialIntro({ onComplete }: SequentialIntroProps) {
               transition={{ duration: 0.7, ease: "easeInOut", delay: 0.05 }}
             />
 
-            {/* "Below the abstraction." tagline fade-in */}
+            {/* "Below the abstraction." tagline - kept visible during transition */}
             <motion.div 
               className="absolute inset-0 flex items-center justify-center"
               initial={{ opacity: 0 }}
@@ -373,6 +381,23 @@ export default function SequentialIntro({ onComplete }: SequentialIntroProps) {
               SECURITY
             </h1>
           </div>
+
+          {/* Tagline continues into security phase, fading out over ~2.5s */}
+          {showTagline && (
+            <motion.div 
+              className="absolute inset-0 flex items-end justify-center pb-24"
+              initial={{ opacity: 0.6 }}
+              animate={{ opacity: 0 }}
+              transition={{ duration: 2.5, ease: "easeInOut" }}
+            >
+              <div 
+                className="text-lg font-light tracking-[0.15em] uppercase"
+                style={{ color: '#C8D0DC' }}
+              >
+                Below the abstraction.
+              </div>
+            </motion.div>
+          )}
         </div>
       )
     }

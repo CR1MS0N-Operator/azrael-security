@@ -20,15 +20,15 @@ export const portfolioContent: PortfolioContent[] = [
     category: "projects"
   },
   {
-    file: "https://github.com/ForeverLX/euphrates",
+    file: "https://github.com/ForeverLX/euphrates (local project)",
     line: 1,
-    content: "euphrates \u2014 Go-based CVE research pipeline with multi-source feed ingestion and LLM-enriched triage via OpenRouter API.",
+    content: "euphrates (local) — Go-based CVE research pipeline with multi-source feed ingestion and LLM-enriched triage via OpenRouter API.",
     category: "projects"
   },
   {
-    file: "https://github.com/ForeverLX/euphrates",
+    file: "https://github.com/ForeverLX/euphrates (local project)",
     line: 2,
-    content: "euphrates \u2014 Behavioral baselining via TLS fingerprinting, header analysis, and CVE-to-surface mapping.",
+    content: "euphrates (local) — Behavioral baselining via TLS fingerprinting, header analysis, and CVE-to-surface mapping.",
     category: "projects"
   },
   {
@@ -38,15 +38,9 @@ export const portfolioContent: PortfolioContent[] = [
     category: "projects"
   },
   {
-    file: "https://github.com/ForeverLX/aclguard",
+    file: "https://github.com/ForeverLX/ACLGuard-Active-Directory-Permission-Auditor",
     line: 1,
     content: "ACLGuard \u2014 C-based AD ACL analyzer identifying DACL misconfigurations and privilege escalation paths.",
-    category: "projects"
-  },
-  {
-    file: "https://github.com/ForeverLX/azrael-ops-dashboard",
-    line: 1,
-    content: "azrael-ops-dashboard \u2014 Go dashboard monitoring Veil infrastructure. SSE live updates.",
     category: "projects"
   },
   {

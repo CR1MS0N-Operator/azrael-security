@@ -70,7 +70,7 @@ export const attackSimulations: Record<string, AttackSimulation> = {
     ],
     automation: {
       tool: "ACLGuard v2.0",
-      github: "github.com/ForeverLX/aclguard-v2",
+      github: "github.com/ForeverLX/ACLGuard-Active-Directory-Permission-Auditor",
       feature: "Automated Kerberoasting with AI target selection"
     },
     detection: [
@@ -117,7 +117,7 @@ export const attackSimulations: Record<string, AttackSimulation> = {
     ],
     automation: {
       tool: "ACLGuard v2.0",
-      github: "github.com/ForeverLX/aclguard-v2",
+      github: "github.com/ForeverLX/ACLGuard-Active-Directory-Permission-Auditor",
       feature: "Automated Golden Ticket generation and validation"
     },
     detection: [
@@ -164,7 +164,7 @@ export const attackSimulations: Record<string, AttackSimulation> = {
     ],
     automation: {
       tool: "ACLGuard v2.0",
-      github: "github.com/ForeverLX/aclguard-v2",
+      github: "github.com/ForeverLX/ACLGuard-Active-Directory-Permission-Auditor",
       feature: "Automated AS-REP Roasting with user enumeration"
     },
     detection: [
@@ -211,7 +211,7 @@ export const attackSimulations: Record<string, AttackSimulation> = {
     ],
     automation: {
       tool: "ACLGuard v2.0",
-      github: "github.com/ForeverLX/aclguard-v2",
+      github: "github.com/ForeverLX/ACLGuard-Active-Directory-Permission-Auditor",
       feature: "Automated DCSync with stealth techniques"
     },
     detection: [
@@ -258,7 +258,7 @@ export const attackSimulations: Record<string, AttackSimulation> = {
     ],
     automation: {
       tool: "Lab Playbooks",
-      github: "github.com/ForeverLX/security-portfolio",
+      github: "github.com/ForeverLX/security-research",
       feature: "Documented lateral movement lab playbook"
     },
     detection: [

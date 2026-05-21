@@ -147,8 +147,8 @@ export function Terminal() {
         
         term.writeln('\x1b[1;32mWelcome to Azrael Security — Offensive Security Research\x1b[0m');
         term.writeln('');
-        term.writeln('Type \x1b[1;31m\'help\'\x1b[0m to see all available commands');
-        term.writeln('Type \x1b[1;31m\'about\'\x1b[0m to learn about Azrael Security research');
+        term.writeln('Type \x1b[1;35m\'help\'\x1b[0m to see all available commands');
+        term.writeln('Type \x1b[1;35m\'about\'\x1b[0m to learn about Azrael Security research');
         term.writeln('');
         
         prompt();
@@ -505,7 +505,7 @@ function handleCommand(
           });
         }
         if (cmdResult.error) {
-          term.writeln(`\x1b[1;31m${cmdResult.error}\x1b[0m`);
+          term.writeln(`\x1b[1;35m${cmdResult.error}\x1b[0m`);
         }
       },
       renderPrompt: (tourModeInstance: any) => {
@@ -539,7 +539,7 @@ function handleCommand(
   }
   
   if (result.error) {
-    term.writeln(`\x1b[1;31m${result.error}\x1b[0m`);
+    term.writeln(`\x1b[1;35m${result.error}\x1b[0m`);
   }
   
   prompt();

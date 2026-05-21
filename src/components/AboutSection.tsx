@@ -35,7 +35,7 @@ export default function AboutSection() {
           transition={{ duration: 0.8 }}
           viewport={{ once: true }}
         >
-          About Me
+          About Azrael Security
         </motion.h2>
 
         {/* Profile Section */}
@@ -49,17 +49,19 @@ export default function AboutSection() {
             viewport={{ once: true }}
           >
             <div className="relative mb-8">
-              <div className="w-48 h-48 mx-auto lg:mx-0 bg-gradient-to-br from-[#8B6FEF]/20 to-[#C8D0DC]/20 rounded-full border-2 border-[#8B6FEF]/30 flex items-center justify-center">
-                <div className="text-6xl">👨‍💻</div>
-              </div>
+              <img 
+                src="/images/LinkedIn_ProfilePhoto.jpg" 
+                alt="Darrius Grate — Azrael Security"
+                className="w-48 h-48 mx-auto lg:mx-0 rounded-full border-2 border-[#8B6FEF]/30 object-cover"
+              />
               <div className="absolute -bottom-2 -right-2 w-16 h-16 bg-green-500/20 rounded-full border-2 border-green-500/30 flex items-center justify-center">
                 <div className="text-2xl">🚀</div>
               </div>
             </div>
             
-            <h3 className="text-2xl font-bold text-white mb-2">Darrius Grate</h3>
-            <p className="text-[#8B6FEF] font-medium mb-1">Offensive Security Researcher</p>
-            <p className="text-gray-400 text-xs mb-4">@FOREVERLX</p>
+            <h3 className="text-2xl font-bold text-white mb-2">Azrael Security</h3>
+            <p className="text-[#8B6FEF] font-medium mb-1">Proactive Offensive Security</p>
+            <p className="text-gray-400 text-xs mb-4">"Below the abstraction."</p>
             <p className="text-gray-300 text-sm leading-relaxed">
               E-shaped specialization across three depth areas: red team infrastructure (primary), 
               threat intelligence and adversary tradecraft (secondary), and vulnerability research (sustaining). 
@@ -77,18 +79,13 @@ export default function AboutSection() {
             viewport={{ once: true }}
           >
             <div className="bg-gray-800/30 rounded-lg border border-gray-700/50 backdrop-blur-sm p-8">
-              <h3 className="text-2xl font-bold text-white mb-6">My Journey</h3>
+              <h3 className="text-2xl font-bold text-white mb-6">Operational Philosophy</h3>
               <div className="space-y-4 text-gray-300 leading-relaxed">
                 <p>
                   Operating before adversaries execute. The security industry reacts; Azrael Security 
                   anticipates. Counter-reconnaissance, adversary emulation, behavioral baselining, and 
-                  continuous attack surface validation define the approach.
-                </p>
-                <p>
-                  The foundation cross-pollinates: physical security operations (4+ years of analytical 
-                  discipline) → enterprise technical support in HIPAA-regulated environments (structured 
-                  triage, technical communication) → practitioner-led apprenticeship under active red team 
-                  operators → independent security research and infrastructure development. Each phase compounds.
+                  continuous attack surface validation define the approach — not as concepts, but as 
+                  constant operational posture.
                 </p>
                 <p>
                   E-shaped specialization across three depth areas: red team infrastructure (primary), 
@@ -96,6 +93,12 @@ export default function AboutSection() {
                   (sustaining). Every project is grounded in operational reality — built on live 
                   infrastructure, documented with MITRE ATT&CK mapping, and validated through 
                   real engagement work.
+                </p>
+                <p>
+                  Proactivity is the differentiator. While the industry cycles through defensive 
+                  reaction, Azrael Security operates at the reconnaissance phase — identifying 
+                  attack surface, mapping behavioral baselines, and emulating adversary TTPs before 
+                  they are weaponized. This is not a methodology; it is a mandate.
                 </p>
               </div>
             </div>
@@ -123,7 +126,7 @@ export default function AboutSection() {
               <div className="text-gray-300 text-sm">Portfolio Projects</div>
             </div>
             <div className="text-center">
-              <div className="text-3xl font-bold text-[#C8D0DC] mb-2">12</div>
+              <div className="text-3xl font-bold text-[#C8D0DC] mb-2">4</div>
               <div className="text-gray-300 text-sm">Writeups & Notes</div>
             </div>
             <div className="text-center">

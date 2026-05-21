@@ -5,10 +5,10 @@ import { ls } from './index';
 const colors = {
   reset: '\x1b[0m',
   bold: '\x1b[1m',
-  red: '\x1b[1;31m',
+  red: '\x1b[1;35m',
   green: '\x1b[1;32m',
   yellow: '\x1b[1;33m',
-  blue: '\x1b[1;34m',
+  blue: '\x1b[1;37m',
   magenta: '\x1b[1;35m',
   cyan: '\x1b[1;36m',
   white: '\x1b[1;37m',
@@ -24,22 +24,22 @@ ${colors.green}[sudo] password for visitor: ${colors.reset}***********
 
 ${colors.yellow}      _______________
      /               \\
-    /  ${colors.bold}JOB OFFER${colors.reset}${colors.yellow}      \\
+    /  ${colors.bold}YOU WIN${colors.reset}${colors.yellow}          \\
    /___________________\\
    |  ~~~~~~~~~~~~~~~~  |
-   |  ${colors.cyan}Red Team Role${colors.reset}${colors.yellow}   |
+   |  ${colors.cyan}Opportunity Found${colors.reset}${colors.yellow}    |
    |  ~~~~~~~~~~~~~~~~  |
-   |  ${colors.green}✓ Competitive Pay${colors.reset}${colors.yellow} |
-   |  ${colors.green}✓ Great Benefits${colors.reset}${colors.yellow}  |
-   |  ${colors.green}✓ Remote Options${colors.reset}${colors.yellow}  |
+   |  ${colors.green}✓ Competitive Offer${colors.reset}${colors.yellow} |
+   |  ${colors.green}✓ Research Freedom${colors.reset}${colors.yellow}  |
+   |  ${colors.green}✓ Remote Options${colors.reset}${colors.yellow}    |
    |___________________|${colors.reset}
 
 ${colors.bold}${colors.green}✓ Sandwich delivered!${colors.reset}
 
-${colors.cyan}But seriously...${colors.reset} I'm looking for opportunities in:
-  • Red Team Operations
-  • Penetration Testing
+${colors.cyan}But seriously...${colors.reset} I'm open to opportunities in:
   • Security Research
+  • Red Team Operations
+  • Vulnerability Research
 
 Type ${colors.yellow}'contact'${colors.reset} to get in touch!
 `;
@@ -54,7 +54,7 @@ ${colors.red}${colors.bold}[sudo] Permission denied!${colors.reset}
 ${colors.yellow}But I like your style!${colors.reset} 
 
 Attempting to remove root? Bold move. That kind of confidence 
-is exactly what I bring to offensive security roles.
+is exactly what I bring to offensive security research.
 
 Want to discuss how I can ${colors.cyan}ethically${colors.reset} break things for your 
 organization instead?
@@ -69,7 +69,7 @@ Type ${colors.yellow}'contact'${colors.reset} or ${colors.yellow}'ssh Darrius.G@
 ${colors.yellow}Nice try!${colors.reset} sudo isn't enabled here... 
 
 But I ${colors.bold}like your confidence!${colors.reset} That's the kind of attitude 
-that makes a great security professional.
+that makes a great security researcher.
 
 Type ${colors.yellow}'contact'${colors.reset} for real opportunities or ${colors.yellow}'tour'${colors.reset} to explore!
 `;
@@ -88,9 +88,9 @@ export function cowsay(args: string[]): CommandResult {
 ${topBorder}
 < ${message} >
 ${bottomBorder}
-        \\   ^__^
-         \\  (oo)\\_______
-            (__)\\       )\\/\\
+        \\\\   ^__^
+         \\\\  (oo)\\\_______
+            (__)\\\       )\\/\\
                 ||----w |
                 ||     ||
 `;
@@ -145,11 +145,12 @@ ${colors.green}${colors.bold}✓ Download complete!${colors.reset}
 ${colors.cyan}View my resume at:${colors.reset} https://azraelsecurity.vercel.app/resume
 
 ${colors.yellow}Quick Summary:${colors.reset}
-• ${colors.bold}5+ years${colors.reset} IT operations experience
-• ${colors.bold}Transitioning to Red Team${colors.reset} operations (Day 47/90)
-• Specializing in ${colors.cyan}Active Directory${colors.reset} security
-• Proficient in ${colors.cyan}C/Python/Bash${colors.reset}
-• Building offensive security toolkit (ACLGuard, labs, writeups)
+• ${colors.bold}6 projects${colors.reset} — Security research tools and infrastructure
+• ${colors.bold}4 writeups${colors.reset} — AD attack paths, C2 implants, kernel exploitation, containers
+• ${colors.bold}CVE-2025-23266${colors.reset} — Container boundary analysis
+• ${colors.bold}3 certifications${colors.reset} — AD-RTS, CAPT, COSJ
+• ${colors.bold}3 in progress${colors.reset} — OCO-AI, CRT-ID, ROPS-RT1
+• Proficient in ${colors.cyan}C/Python/Go/Bash${colors.reset}
 
 Type ${colors.yellow}'about'${colors.reset} for more info or ${colors.yellow}'contact'${colors.reset} to connect!
 `;
@@ -182,9 +183,9 @@ ${colors.bold}${colors.green}╔════════════════
 ╚════════════════════════════════════════════════════════════╝${colors.reset}
 
 ${colors.yellow}${colors.bold}OPEN POSITIONS:${colors.reset}
-  ${colors.cyan}•${colors.reset} Red Team Operator
-  ${colors.cyan}•${colors.reset} Penetration Tester  
-  ${colors.cyan}•${colors.reset} Security Researcher
+  ${colors.cyan}•${colors.reset} Security Research
+  ${colors.cyan}•${colors.reset} Red Team / Adversary Emulation  
+  ${colors.cyan}•${colors.reset} Vulnerability Research
 
 ${colors.yellow}${colors.bold}COLLABORATION OPPORTUNITIES:${colors.reset}
   ${colors.cyan}•${colors.reset} Open Source Security Tools
@@ -192,7 +193,7 @@ ${colors.yellow}${colors.bold}COLLABORATION OPPORTUNITIES:${colors.reset}
   ${colors.cyan}•${colors.reset} Conference Talks
 
 ${colors.yellow}${colors.bold}CURRENT STATUS:${colors.reset}
-  ${colors.green}▸${colors.reset} Day 47/90 of intensive Red Team training
+  ${colors.green}▸${colors.reset} Independent security researcher
   ${colors.green}▸${colors.reset} Building production-ready offensive tools
   ${colors.green}▸${colors.reset} Active on GitHub: @ForeverLX
 
@@ -219,5 +220,3 @@ ${colors.yellow}Hint:${colors.reset} Try ${colors.cyan}'ssh Darrius.G@proton.me'
 `;
   return { output };
 }
-
-

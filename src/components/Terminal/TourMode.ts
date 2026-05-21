@@ -75,7 +75,7 @@ export class TourMode {
   private readonly steps: TourStep[] = [
     {
       type: 'narrative',
-      narrative: `Welcome to my portfolio! I'm Darrius, currently on Day 47 of my 90-day journey to break into red team operations. My philosophy is simple: Build > Study. I'm proving my expertise through production code, not just certifications. Let me show you around.`,
+      narrative: `Welcome to my portfolio! I'm Darrius (ForeverLX), founder of Azrael Security. My philosophy is proactive offensive security — operating before adversaries execute. I build production-ready tools and publish research on AD attack paths, C2 infrastructure, and vulnerability research. Let me show you around.`,
       nextStep: 1
     },
     {
@@ -88,7 +88,7 @@ export class TourMode {
     },
     {
       type: 'narrative',
-      narrative: `I'm building a focused portfolio of tools and writeups that demonstrate offensive security workflows. Press ENTER to see what I'm working on...`,
+      narrative: `I build focused tools and writeups that demonstrate offensive security workflows. Real projects, real research. Press ENTER to see what I'm working on...`,
       nextStep: 3
     },
     {
@@ -123,12 +123,12 @@ export class TourMode {
     },
     {
       type: 'narrative',
-      narrative: `If you're hiring for red team operations or want to collaborate on security research, I'd love to connect. I'm actively seeking opportunities and sharing work in public. Type 'contact' anytime to reach out, or press ENTER to finish the tour.`,
+      narrative: `If you're interested in security research collaboration or have opportunities that align with proactive offensive security, I'd love to connect. Type 'contact' anytime to reach out, or press ENTER to finish the tour.`,
       nextStep: 8
     },
     {
       type: 'complete',
-      narrative: `That's the tour! You're now free to explore my portfolio. Type 'help' to see all available commands, or try: 'fastfetch' for system information, 'history' for my 90-day journey, 'grep [term]' to search content, or 'attack-sim [technique]' for attack simulations. Thanks for taking the tour!`
+      narrative: `That's the tour! You're now free to explore my portfolio. Type 'help' to see all available commands, or try: 'fastfetch' for system information, 'history' for my research journey milestones, 'grep [term]' to search content, or 'attack-sim [technique]' for attack simulations. Thanks for taking the tour!`
     }
   ];
 
