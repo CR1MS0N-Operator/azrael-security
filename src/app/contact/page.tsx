@@ -8,44 +8,44 @@ const contactMethods = [
     platform: 'Email',
     value: 'Darrius.G@proton.me',
     icon: '📧',
-    description: 'Best for detailed inquiries and project discussions',
+    description: 'Best for security inquiries, consultation requests, and project discussions',
     link: 'mailto:Darrius.G@proton.me'
   },
   {
-    platform: 'Twitter/X',
-    value: '@DarriusGrate',
-    icon: '🐦',
-    description: 'Follow for updates on projects and security research',
-    link: 'https://x.com/DarriusGrate'
-  },
-  {
     platform: 'GitHub',
-    value: 'github.com/ForeverLX',
+    value: 'github.com/AzraelSec',
     icon: '💻',
-    description: 'View my code, projects, and contributions',
-    link: 'https://github.com/ForeverLX'
+    description: 'Research repositories, tooling, and security writeups',
+    link: 'https://github.com/AzraelSec'
   },
   {
     platform: 'LinkedIn',
     value: 'linkedin.com/in/darrius-grate',
     icon: '💼',
-    description: 'Connect professionally',
+    description: 'Professional network and security community engagement',
     link: 'https://www.linkedin.com/in/darrius-grate/'
+  },
+  {
+    platform: 'Research Site',
+    value: 'azraelsec.github.io',
+    icon: '🔬',
+    description: 'Published research, whitepapers, and technical deep-dives',
+    link: 'https://azraelsec.github.io'
   }
 ]
 
 const trustPoints = [
   {
-    title: 'Hands-On Work',
-    description: 'Building real tools, labs, and writeups with repeatable methodology.'
+    title: 'Research-Driven Approach',
+    description: 'Methodical vulnerability discovery, reproducible exploit chains, and documented findings.'
   },
   {
-    title: 'Transparent Process',
-    description: 'Clear scope, honest status updates, and documentation-first execution.'
+    title: 'Disciplined Methodology',
+    description: 'Clear scope, structured recon-to-delivery pipeline, and documentation-first execution.'
   },
   {
-    title: 'Collaboration Friendly',
-    description: 'Open to reviews, research partnerships, and project collaboration.'
+    title: 'Client-Focused Execution',
+    description: 'Direct communication, actionable remediation guidance, and post-engagement support.'
   }
 ]
 
@@ -122,11 +122,11 @@ export default function ContactPage() {
               transition={{ duration: 0.8 }}
               className="text-center"
             >
-              <h1 className="text-4xl md:text-6xl font-bold mb-6 bg-gradient-to-r from-white via-red-400 to-purple-400 bg-clip-text text-transparent">
-                Let's Work Together
+              <h1 className="text-4xl md:text-6xl font-bold mb-6 bg-gradient-to-r from-white via-[#8B6FEF] to-[#C8D0DC] bg-clip-text text-transparent">
+                Contact Azrael Security
               </h1>
               <p className="text-xl text-gray-300 max-w-3xl mx-auto">
-                Looking to collaborate on security research, writeups, or tooling? Let's connect.
+                Security research, penetration testing, and vulnerability assessment. Let's discuss your engagement.
               </p>
             </motion.div>
           </div>
@@ -152,8 +152,8 @@ export default function ContactPage() {
                   )}
                   
                   {submitStatus === 'error' && (
-                    <div className="mb-6 p-4 bg-red-900/50 border border-red-500/50 rounded-lg">
-                      <p className="text-red-400">There was an error sending your message. Please try again or contact me directly.</p>
+                    <div className="mb-6 p-4 bg-[#8B6FEF]/20 border border-[#8B6FEF]/50 rounded-lg">
+                      <p className="text-[#8B6FEF]">There was an error sending your message. Please try again or contact me directly via email.</p>
                     </div>
                   )}
 
@@ -161,7 +161,7 @@ export default function ContactPage() {
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                       <div>
                         <label htmlFor="name" className="block text-sm font-medium text-gray-300 mb-2">
-                          Name <span className="text-red-500">*</span>
+                          Name <span className="text-[#8B6FEF]">*</span>
                           <span className="sr-only">(required)</span>
                         </label>
                         <input
@@ -173,13 +173,13 @@ export default function ContactPage() {
                           autoComplete="name"
                           value={formData.name}
                           onChange={handleInputChange}
-                          className="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg text-white placeholder-gray-400 focus:border-red-500 focus:ring-1 focus:ring-red-500 transition-colors"
+                          className="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg text-white placeholder-gray-400 focus:border-[#8B6FEF] focus:ring-1 focus:ring-[#8B6FEF] transition-colors"
                           placeholder="Your full name"
                         />
                       </div>
                       <div>
                         <label htmlFor="email" className="block text-sm font-medium text-gray-300 mb-2">
-                          Email <span className="text-red-500">*</span>
+                          Email <span className="text-[#8B6FEF]">*</span>
                           <span className="sr-only">(required)</span>
                         </label>
                         <input
@@ -191,7 +191,7 @@ export default function ContactPage() {
                           autoComplete="email"
                           value={formData.email}
                           onChange={handleInputChange}
-                          className="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg text-white placeholder-gray-400 focus:border-red-500 focus:ring-1 focus:ring-red-500 transition-colors"
+                          className="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg text-white placeholder-gray-400 focus:border-[#8B6FEF] focus:ring-1 focus:ring-[#8B6FEF] transition-colors"
                           placeholder="your@email.com"
                         />
                       </div>
@@ -199,7 +199,7 @@ export default function ContactPage() {
 
                     <div>
                       <label htmlFor="company" className="block text-sm font-medium text-gray-300 mb-2">
-                        Company
+                        Organization
                       </label>
                       <input
                         type="text"
@@ -208,14 +208,14 @@ export default function ContactPage() {
                         autoComplete="organization"
                         value={formData.company}
                         onChange={handleInputChange}
-                        className="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg text-white placeholder-gray-400 focus:border-red-500 focus:ring-1 focus:ring-red-500 transition-colors"
-                        placeholder="Your company name"
+                        className="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg text-white placeholder-gray-400 focus:border-[#8B6FEF] focus:ring-1 focus:ring-[#8B6FEF] transition-colors"
+                        placeholder="Company or organization name"
                       />
                     </div>
 
                     <div>
                       <label htmlFor="subject" className="block text-sm font-medium text-gray-300 mb-2">
-                        Subject <span className="text-red-500">*</span>
+                        Subject <span className="text-[#8B6FEF]">*</span>
                         <span className="sr-only">(required)</span>
                       </label>
                       <select
@@ -225,20 +225,21 @@ export default function ContactPage() {
                         aria-required="true"
                         value={formData.subject}
                         onChange={handleInputChange}
-                        className="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg text-white focus:border-red-500 focus:ring-1 focus:ring-red-500 transition-colors"
+                        className="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg text-white focus:border-[#8B6FEF] focus:ring-1 focus:ring-[#8B6FEF] transition-colors"
                       >
                         <option value="">Select a subject</option>
                         <option value="general">General Inquiry</option>
-                        <option value="project">Project Inquiry</option>
-                        <option value="service">Service Request</option>
-                        <option value="collaboration">Collaboration</option>
+                        <option value="pentest">Penetration Test Request</option>
+                        <option value="vuln-research">Vulnerability Research</option>
+                        <option value="consultation">Security Consultation</option>
+                        <option value="collaboration">Research Collaboration</option>
                         <option value="other">Other</option>
                       </select>
                     </div>
 
                     <div>
                       <label htmlFor="message" className="block text-sm font-medium text-gray-300 mb-2">
-                        Message <span className="text-red-500">*</span>
+                        Message <span className="text-[#8B6FEF]">*</span>
                         <span className="sr-only">(required)</span>
                       </label>
                       <textarea
@@ -249,15 +250,15 @@ export default function ContactPage() {
                         rows={6}
                         value={formData.message}
                         onChange={handleInputChange}
-                        className="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg text-white placeholder-gray-400 focus:border-red-500 focus:ring-1 focus:ring-red-500 transition-colors resize-none"
-                        placeholder="Tell me about your project or security needs..."
+                        className="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg text-white placeholder-gray-400 focus:border-[#8B6FEF] focus:ring-1 focus:ring-[#8B6FEF] transition-colors resize-none"
+                        placeholder="Describe your engagement scope, research interest, or security needs..."
                       />
                     </div>
 
                     <button
                       type="submit"
                       disabled={isSubmitting}
-                      className="w-full px-6 py-4 bg-gradient-to-r from-red-600 to-purple-600 text-white font-semibold rounded-lg hover:from-red-700 hover:to-purple-700 transition-all duration-300 transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
+                      className="w-full px-6 py-4 bg-gradient-to-r from-[#8B6FEF] to-purple-600 text-white font-semibold rounded-lg hover:from-[#7B5FE0] hover:to-purple-700 transition-all duration-300 transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
                     >
                       {isSubmitting ? 'Sending...' : 'Send Message'}
                     </button>
@@ -291,7 +292,7 @@ export default function ContactPage() {
                             href={method.link} 
                             target="_blank" 
                             rel="noopener noreferrer"
-                            className="text-red-400 font-medium hover:text-red-300 transition-colors"
+                            className="text-[#8B6FEF] font-medium hover:text-[#9B7FF5] transition-colors"
                           >
                             {method.value}
                           </a>
@@ -306,11 +307,11 @@ export default function ContactPage() {
                 <div className="bg-gray-900/50 backdrop-blur-sm border border-gray-800 rounded-xl p-8">
                   <h3 className="text-xl font-bold text-white mb-4">Response Time</h3>
                   <p className="text-gray-300 mb-4">
-                    I typically respond to inquiries within <strong className="text-red-400">24 hours</strong> during business days.
+                    I typically respond to inquiries within <strong className="text-[#8B6FEF]">24 hours</strong> during business days.
                   </p>
                   <div className="space-y-2 text-sm text-gray-300">
                     <p>• <strong>General inquiries:</strong> 24-48 hours</p>
-                    <p>• <strong>Project discussions:</strong> 12-24 hours</p>
+                    <p>• <strong>Engagement discussions:</strong> 12-24 hours</p>
                     <p>• <strong>Urgent security issues:</strong> Same day</p>
                   </div>
                 </div>
@@ -323,25 +324,25 @@ export default function ContactPage() {
                       <svg className="w-5 h-5 text-green-400 mr-3 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
                         <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                       </svg>
-                      Initial consultation to understand your needs
+                      Scope review and engagement planning
                     </li>
                     <li className="flex items-start">
                       <svg className="w-5 h-5 text-green-400 mr-3 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
                         <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                       </svg>
-                      Detailed proposal with timeline and deliverables
+                      Structured methodology with clear milestones
                     </li>
                     <li className="flex items-start">
                       <svg className="w-5 h-5 text-green-400 mr-3 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
                         <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                       </svg>
-                      Regular updates throughout the engagement
+                      Regular status updates throughout the engagement
                     </li>
                     <li className="flex items-start">
                       <svg className="w-5 h-5 text-green-400 mr-3 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
                         <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                       </svg>
-                      Comprehensive report with actionable recommendations
+                      Comprehensive report with actionable remediation
                     </li>
                   </ul>
                 </div>
@@ -359,11 +360,11 @@ export default function ContactPage() {
               transition={{ duration: 0.8, delay: 0.8 }}
               className="text-center mb-12"
             >
-              <h2 className="text-3xl md:text-4xl font-bold mb-4 bg-gradient-to-r from-white via-red-400 to-purple-400 bg-clip-text text-transparent">
-                Why Work With Me
+              <h2 className="text-3xl md:text-4xl font-bold mb-4 bg-gradient-to-r from-white via-[#8B6FEF] to-[#C8D0DC] bg-clip-text text-transparent">
+                Why Azrael Security
               </h2>
               <p className="text-xl text-gray-300 max-w-3xl mx-auto">
-                Professional experience meets hands-on technical expertise
+                Rigorous methodology meets practical security expertise
               </p>
             </motion.div>
 
@@ -374,7 +375,7 @@ export default function ContactPage() {
                   initial={{ opacity: 0, y: 30 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.6, delay: 1.0 + index * 0.1 }}
-                  className="bg-gray-900/50 backdrop-blur-sm border border-gray-800 rounded-xl p-8 text-center hover:border-red-500/50 transition-all duration-300 hover:shadow-lg hover:shadow-red-500/10"
+                  className="bg-gray-900/50 backdrop-blur-sm border border-gray-800 rounded-xl p-8 text-center hover:border-[#8B6FEF]/50 transition-all duration-300 hover:shadow-lg hover:shadow-[#8B6FEF]/10"
                 >
                   <h3 className="text-xl font-bold text-white mb-4">{point.title}</h3>
                   <p className="text-gray-300">{point.description}</p>

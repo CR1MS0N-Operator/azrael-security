@@ -31,7 +31,7 @@ ${colors.cyan}Information:${colors.reset}
   whoami      - Show current journey status (Day X/90)
   fastfetch   - Display system information with ASCII logo
   neofetch    - Alias for fastfetch
-  history     - Show 90-day journey milestones
+  history     - Show professional research journey milestones
   ls          - List available content
   pwd         - Show current location
   
