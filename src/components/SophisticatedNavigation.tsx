@@ -14,7 +14,7 @@ export default function SophisticatedNavigation() {
   const router = useRouter()
   
   const backgroundColor = useTransform(scrollY, [0, 100], ['rgba(10, 10, 10, 0)', 'rgba(10, 10, 10, 0.95)'])
-  const borderColor = useTransform(scrollY, [0, 100], ['rgba(255, 0, 64, 0)', 'rgba(255, 0, 64, 0.2)'])
+  const borderColor = useTransform(scrollY, [0, 100], ['rgba(139, 111, 239, 0)', 'rgba(139, 111, 239, 0.2)'])
   
   const isHomepage = pathname === '/'
 
@@ -97,11 +97,11 @@ export default function SophisticatedNavigation() {
                 >
                   <button
                     onClick={() => handleNavClick(item)}
-                    className="relative text-gray-300 hover:text-red-400 transition-colors duration-200 font-medium group"
+                    className="relative text-gray-300 hover:text-[#8B6FEF] transition-colors duration-200 font-medium group"
                   >
                     {item.name}
                     <motion.div
-                      className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-red-500 to-purple-600 group-hover:w-full transition-all duration-300"
+                      className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-[#8B6FEF] to-[#C8D0DC] group-hover:w-full transition-all duration-300"
                       whileHover={{ width: "100%" }}
                     />
                   </button>
@@ -120,7 +120,7 @@ export default function SophisticatedNavigation() {
               onClick={() => setIsOpen(!isOpen)}
               aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
               aria-expanded={isOpen}
-              className="text-white hover:text-red-400 transition-colors duration-200 p-2 bg-gray-900/50 rounded-lg"
+              className="text-white hover:text-[#8B6FEF] transition-colors duration-200 p-2 bg-gray-900/50 rounded-lg"
             >
               <svg
                 className="h-6 w-6"
@@ -159,7 +159,7 @@ export default function SophisticatedNavigation() {
         }}
         transition={{ duration: 0.3, ease: "easeInOut" }}
       >
-        <div className="px-6 py-4 bg-gray-900/95 backdrop-blur-md border-t border-red-500/20">
+        <div className="px-6 py-4 bg-gray-900/95 backdrop-blur-md border-t border-[#8B6FEF]/20">
           {navItems.map((item, index) => (
             <motion.div
               key={item.name}
@@ -172,7 +172,7 @@ export default function SophisticatedNavigation() {
                   handleNavClick(item)
                   setIsOpen(false)
                 }}
-                className="block py-3 text-gray-300 hover:text-red-400 transition-colors duration-200 font-medium w-full text-left"
+                className="block py-3 text-gray-300 hover:text-[#8B6FEF] transition-colors duration-200 font-medium w-full text-left"
               >
                 {item.name}
               </button>

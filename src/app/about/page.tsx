@@ -19,12 +19,10 @@ const skills = [
 ]
 
 const achievements = [
-  { metric: '50+', title: 'Research Publications', description: 'Security whitepapers, writeups, and technical deep-dives' },
-  { metric: '15+', title: 'Security Tools', description: 'Custom C2 frameworks, automated recon, and offensive tooling' },
-  { metric: '3', title: 'Professional Certifications', description: 'AD-RTS + CAPT + COSJ — with 8 more in active pursuit' },
-  { metric: '7', title: 'CVEs & Responsible Disclosures', description: 'Coordinated vulnerability disclosure across major platforms' },
+  { metric: '6', title: 'Portfolio Projects', description: 'Security tools and infrastructure projects across red team ops and vulnerability research' },
+  { metric: '4', title: 'Technical Writeups', description: 'Research publications covering AD attack paths, kernel exploitation, C2 implants, and container boundaries' },
+  { metric: '3', title: 'Professional Certifications', description: 'AD-RTS + CAPT + COSJ — with OCO-AI, CRT-ID, and ROPS-RT1 in active pursuit' },
   { metric: '4', title: 'Focus Domains', description: 'AD security, EDR evasion, cloud attack paths, kernel exploitation' },
-  { metric: '∞', title: 'Operational Tempo', description: 'Continuous research, tooling, and capability development' }
 ]
 
 export default function AboutPage() {
@@ -300,14 +298,9 @@ export default function AboutPage() {
                   <div>
                     <h3 className="text-xl font-semibold text-white mb-4">In Progress</h3>
                     <ul className="space-y-2 text-gray-300">
-                      <li>• MCRTA (Multi-Cloud Red Team Analyst)</li>
-                      <li>• CRTA (Certified Red Team Analyst)</li>
-                      <li>• CRT-ID (Red Team Infrastructure Development)</li>
-                      <li>• BTF (Blue Team Fundamentals)</li>
-                      <li>• PTF (Purple Teaming Fundamentals)</li>
-                      <li>• CPIA (Process Injection Analyst)</li>
-                      <li>• CRT-COI (Credential Operations Infiltrator)</li>
-                      <li>• CWSE (Certified Web Security Expert)</li>
+                      <li>• OCO-AI — Offensive Cyber Operations with AI (CyberWarfare Labs)</li>
+                      <li>• CRT-ID — Red Team Infra Developer (CyberWarfare Labs)</li>
+                      <li>• ROPS-RT1 — Rogue Operator Suite (Rogue Labs)</li>
                     </ul>
                   </div>
                   <div>

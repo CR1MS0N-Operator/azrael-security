@@ -97,7 +97,7 @@ export default function ContactSection() {
             onClick={() => {
               window.location.href = '/contact'
             }}
-            className="inline-flex items-center space-x-2 px-8 py-4 bg-red-500 text-white font-medium rounded-lg hover:bg-red-600 transition-colors duration-200"
+            className="inline-flex items-center space-x-2 px-8 py-4 bg-[#8B6FEF] text-white font-medium rounded-lg hover:bg-[#7A5FE0] transition-colors duration-200"
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
           >
@@ -122,7 +122,7 @@ export default function ContactSection() {
               
               <div className="space-y-4">
                 <div className="flex items-center space-x-4">
-                  <div className="w-10 h-10 bg-red-500 rounded-lg flex items-center justify-center">
+                  <div className="w-10 h-10 bg-[#8B6FEF] rounded-lg flex items-center justify-center">
                     <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                     </svg>
@@ -131,7 +131,7 @@ export default function ContactSection() {
                     <p className="text-white font-medium">Email</p>
                     <a 
                       href="mailto:Darrius.G@proton.me"
-                      className="text-gray-300 hover:text-red-400 transition-colors duration-200"
+                      className="text-gray-300 hover:text-[#8B6FEF] transition-colors duration-200"
                     >
                       Darrius.G@proton.me
                     </a>
@@ -150,7 +150,7 @@ export default function ContactSection() {
                       href="https://github.com/foreverlx"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-gray-300 hover:text-red-400 transition-colors duration-200"
+                      className="text-gray-300 hover:text-[#8B6FEF] transition-colors duration-200"
                     >
                       github.com/foreverlx
                     </a>
@@ -169,7 +169,7 @@ export default function ContactSection() {
                       href="https://www.linkedin.com/in/darrius-grate"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-gray-300 hover:text-red-400 transition-colors duration-200"
+                      className="text-gray-300 hover:text-[#8B6FEF] transition-colors duration-200"
                     >
                       linkedin.com/in/darrius-grate
                     </a>
@@ -177,7 +177,7 @@ export default function ContactSection() {
                 </div>
                 
                 <div className="flex items-center space-x-4">
-                  <div className="w-10 h-10 bg-red-500 rounded-lg flex items-center justify-center">
+                  <div className="w-10 h-10 bg-[#8B6FEF] rounded-lg flex items-center justify-center">
                     <svg className="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
                       <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/>
                     </svg>
@@ -188,7 +188,7 @@ export default function ContactSection() {
                       href="https://x.com/DarriusGrate"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-gray-300 hover:text-red-400 transition-colors duration-200"
+                      className="text-gray-300 hover:text-[#8B6FEF] transition-colors duration-200"
                     >
                       @DarriusGrate
                     </a>
@@ -215,15 +215,15 @@ export default function ContactSection() {
             )}
             
             {submitStatus === 'error' && (
-              <div className="mb-6 p-4 bg-red-900/50 border border-red-500/50 rounded-lg">
-                <p className="text-red-400">There was an error sending your message. Please try again or contact me directly.</p>
+              <div className="mb-6 p-4 bg-[#8B6FEF]/20 border border-[#8B6FEF]/50 rounded-lg">
+                <p className="text-[#8B6FEF]">There was an error sending your message. Please try again or contact me directly.</p>
               </div>
             )}
 
             <form onSubmit={handleSubmit} className="space-y-6">
               <div>
                 <label htmlFor="name" className="block text-sm font-medium text-white mb-2">
-                  Name <span className="text-red-500">*</span>
+                  Name <span className="text-[#8B6FEF]">*</span>
                 </label>
                 <input
                   type="text"
@@ -233,14 +233,14 @@ export default function ContactSection() {
                   autoComplete="name"
                   value={formData.name}
                   onChange={handleInputChange}
-                  className="w-full px-4 py-3 bg-gray-700/50 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent"
+                  className="w-full px-4 py-3 bg-gray-700/50 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#8B6FEF] focus:border-transparent"
                   placeholder="Your name"
                 />
               </div>
               
               <div>
                 <label htmlFor="email" className="block text-sm font-medium text-white mb-2">
-                  Email <span className="text-red-500">*</span>
+                  Email <span className="text-[#8B6FEF]">*</span>
                 </label>
                 <input
                   type="email"
@@ -250,14 +250,14 @@ export default function ContactSection() {
                   autoComplete="email"
                   value={formData.email}
                   onChange={handleInputChange}
-                  className="w-full px-4 py-3 bg-gray-700/50 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent"
+                  className="w-full px-4 py-3 bg-gray-700/50 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#8B6FEF] focus:border-transparent"
                   placeholder="your@email.com"
                 />
               </div>
               
               <div>
                 <label htmlFor="subject" className="block text-sm font-medium text-white mb-2">
-                  Subject <span className="text-red-500">*</span>
+                  Subject <span className="text-[#8B6FEF]">*</span>
                 </label>
                 <input
                   type="text"
@@ -266,14 +266,14 @@ export default function ContactSection() {
                   required
                   value={formData.subject}
                   onChange={handleInputChange}
-                  className="w-full px-4 py-3 bg-gray-700/50 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent"
+                  className="w-full px-4 py-3 bg-gray-700/50 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#8B6FEF] focus:border-transparent"
                   placeholder="What can I help you with?"
                 />
               </div>
               
               <div>
                 <label htmlFor="message" className="block text-sm font-medium text-white mb-2">
-                  Message <span className="text-red-500">*</span>
+                  Message <span className="text-[#8B6FEF]">*</span>
                 </label>
                 <textarea
                   id="message"
@@ -282,7 +282,7 @@ export default function ContactSection() {
                   rows={6}
                   value={formData.message}
                   onChange={handleInputChange}
-                  className="w-full px-4 py-3 bg-gray-700/50 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent resize-none"
+                  className="w-full px-4 py-3 bg-gray-700/50 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#8B6FEF] focus:border-transparent resize-none"
                   placeholder="Tell me about your project or security needs..."
                 />
               </div>
@@ -290,7 +290,7 @@ export default function ContactSection() {
               <motion.button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full px-6 py-3 bg-red-500 text-white font-medium rounded-lg hover:bg-red-600 transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-full px-6 py-3 bg-[#8B6FEF] text-white font-medium rounded-lg hover:bg-[#7A5FE0] transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
                 whileHover={{ scale: isSubmitting ? 1 : 1.02 }}
                 whileTap={{ scale: isSubmitting ? 1 : 0.98 }}
               >

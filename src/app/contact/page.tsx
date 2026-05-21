@@ -13,24 +13,17 @@ const contactMethods = [
   },
   {
     platform: 'GitHub',
-    value: 'github.com/AzraelSec',
+    value: 'github.com/ForeverLX',
     icon: '💻',
     description: 'Research repositories, tooling, and security writeups',
-    link: 'https://github.com/AzraelSec'
+    link: 'https://github.com/ForeverLX'
   },
   {
     platform: 'LinkedIn',
     value: 'linkedin.com/in/darrius-grate',
     icon: '💼',
-    description: 'Professional network and security community engagement',
+    description: 'Professional network and security community outreach',
     link: 'https://www.linkedin.com/in/darrius-grate/'
-  },
-  {
-    platform: 'Research Site',
-    value: 'azraelsec.github.io',
-    icon: '🔬',
-    description: 'Published research, whitepapers, and technical deep-dives',
-    link: 'https://azraelsec.github.io'
   }
 ]
 
@@ -44,8 +37,8 @@ const trustPoints = [
     description: 'Clear scope, structured recon-to-delivery pipeline, and documentation-first execution.'
   },
   {
-    title: 'Client-Focused Execution',
-    description: 'Direct communication, actionable remediation guidance, and post-engagement support.'
+    title: 'Research-First Approach',
+    description: 'Original security research, reproducible findings, and community-driven disclosure. Every capability is validated through operational testing.'
   }
 ]
 
@@ -126,7 +119,7 @@ export default function ContactPage() {
                 Contact Azrael Security
               </h1>
               <p className="text-xl text-gray-300 max-w-3xl mx-auto">
-                Security research, penetration testing, and vulnerability assessment. Let's discuss your engagement.
+                Offensive security research, adversarial simulation, and capability development. Open to collaboration and research discussions.
               </p>
             </motion.div>
           </div>
@@ -229,7 +222,7 @@ export default function ContactPage() {
                       >
                         <option value="">Select a subject</option>
                         <option value="general">General Inquiry</option>
-                        <option value="pentest">Penetration Test Request</option>
+                        <option value="offensive-security">Offensive Security Research</option>
                         <option value="vuln-research">Vulnerability Research</option>
                         <option value="consultation">Security Consultation</option>
                         <option value="collaboration">Research Collaboration</option>
@@ -251,7 +244,7 @@ export default function ContactPage() {
                         value={formData.message}
                         onChange={handleInputChange}
                         className="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg text-white placeholder-gray-400 focus:border-[#8B6FEF] focus:ring-1 focus:ring-[#8B6FEF] transition-colors resize-none"
-                        placeholder="Describe your engagement scope, research interest, or security needs..."
+                        placeholder="Describe your research interest, collaboration idea, or security topic..."
                       />
                     </div>
 
@@ -303,49 +296,7 @@ export default function ContactPage() {
                   </div>
                 </div>
 
-                {/* Response Time */}
-                <div className="bg-gray-900/50 backdrop-blur-sm border border-gray-800 rounded-xl p-8">
-                  <h3 className="text-xl font-bold text-white mb-4">Response Time</h3>
-                  <p className="text-gray-300 mb-4">
-                    I typically respond to inquiries within <strong className="text-[#8B6FEF]">24 hours</strong> during business days.
-                  </p>
-                  <div className="space-y-2 text-sm text-gray-300">
-                    <p>• <strong>General inquiries:</strong> 24-48 hours</p>
-                    <p>• <strong>Engagement discussions:</strong> 12-24 hours</p>
-                    <p>• <strong>Urgent security issues:</strong> Same day</p>
-                  </div>
-                </div>
 
-                {/* What to Expect */}
-                <div className="bg-gray-900/50 backdrop-blur-sm border border-gray-800 rounded-xl p-8">
-                  <h3 className="text-xl font-bold text-white mb-4">What to Expect</h3>
-                  <ul className="space-y-3 text-gray-300">
-                    <li className="flex items-start">
-                      <svg className="w-5 h-5 text-green-400 mr-3 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                        <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                      </svg>
-                      Scope review and engagement planning
-                    </li>
-                    <li className="flex items-start">
-                      <svg className="w-5 h-5 text-green-400 mr-3 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                        <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                      </svg>
-                      Structured methodology with clear milestones
-                    </li>
-                    <li className="flex items-start">
-                      <svg className="w-5 h-5 text-green-400 mr-3 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                        <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                      </svg>
-                      Regular status updates throughout the engagement
-                    </li>
-                    <li className="flex items-start">
-                      <svg className="w-5 h-5 text-green-400 mr-3 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                        <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                      </svg>
-                      Comprehensive report with actionable remediation
-                    </li>
-                  </ul>
-                </div>
               </motion.div>
             </div>
           </div>

@@ -122,7 +122,7 @@ export default function HomepageVideoBackground() {
     >
       {/* Fallback gradient background */}
       <div 
-        className="absolute inset-0 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900"
+        className="absolute inset-0 bg-gradient-to-br from-[#0D0F1A] via-[#1a1240] to-[#0D0F1A]"
         style={{
           opacity: hasVideoError ? 1 : (isVideoLoaded ? 0 : 1)
         }}
@@ -137,7 +137,7 @@ export default function HomepageVideoBackground() {
           loop
           muted={isMuted}
           playsInline
-          preload="metadata"
+          preload="auto"
           poster=""
           onLoadedData={handleVideoLoad}
           onError={handleVideoError}
@@ -196,7 +196,7 @@ export default function HomepageVideoBackground() {
                   onChange={(e) => handleVolumeChange(parseFloat(e.target.value))}
                   className="w-16 h-1 bg-white/30 rounded-lg appearance-none cursor-pointer slider"
                   style={{
-                    background: `linear-gradient(to right, #3b82f6 0%, #3b82f6 ${volume * 100}%, rgba(255,255,255,0.3) ${volume * 100}%, rgba(255,255,255,0.3) 100%)`
+                    background: `linear-gradient(to right, #8B6FEF 0%, #8B6FEF ${volume * 100}%, rgba(255,255,255,0.3) ${volume * 100}%, rgba(255,255,255,0.3) 100%)`
                   }}
                 />
               </div>

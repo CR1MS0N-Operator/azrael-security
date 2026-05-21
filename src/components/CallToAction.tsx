@@ -27,7 +27,7 @@ export default function CallToAction() {
           viewport={{ once: true }}
         >
           <h2 className="text-4xl lg:text-6xl font-light text-white mb-8">
-            Let&apos;s <span className="text-red-500">collaborate</span> on offensive security
+            Let&apos;s <span className="text-[#8B6FEF]">collaborate</span> on offensive security
           </h2>
           
           <p className="text-xl text-gray-300 leading-relaxed mb-12 max-w-4xl mx-auto">
@@ -44,7 +44,7 @@ export default function CallToAction() {
               transition={{ duration: 0.8, delay: 0.2 }}
               viewport={{ once: true }}
             >
-              <div className="text-4xl font-bold text-red-500 mb-2">6</div>
+              <div className="text-4xl font-bold text-[#8B6FEF] mb-2">6</div>
               <div className="text-gray-300">Portfolio Projects</div>
             </motion.div>
             
@@ -55,8 +55,8 @@ export default function CallToAction() {
               transition={{ duration: 0.8, delay: 0.3 }}
               viewport={{ once: true }}
             >
-              <div className="text-4xl font-bold text-red-500 mb-2">42</div>
-              <div className="text-gray-300">Writeups & Notes</div>
+              <div className="text-4xl font-bold text-[#8B6FEF] mb-2">4</div>
+              <div className="text-gray-300">Writeups & Research</div>
             </motion.div>
             
             <motion.div
@@ -66,7 +66,7 @@ export default function CallToAction() {
               transition={{ duration: 0.8, delay: 0.4 }}
               viewport={{ once: true }}
             >
-              <div className="text-4xl font-bold text-red-500 mb-2">3</div>
+              <div className="text-4xl font-bold text-[#8B6FEF] mb-2">3</div>
               <div className="text-gray-300">Certifications</div>
             </motion.div>
           </div>
@@ -80,7 +80,7 @@ export default function CallToAction() {
                   element.scrollIntoView({ behavior: 'smooth' })
                 }
               }}
-              className="group relative px-8 py-4 bg-red-500 text-white font-medium rounded-none border border-red-500 hover:bg-transparent hover:text-red-500 transition-all duration-300 flex items-center space-x-3"
+              className="group relative px-8 py-4 bg-[#8B6FEF] text-white font-medium rounded-none border border-[#8B6FEF] hover:bg-transparent hover:text-[#8B6FEF] transition-all duration-300 flex items-center space-x-3"
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.5 }}
@@ -114,7 +114,7 @@ export default function CallToAction() {
                   element.scrollIntoView({ behavior: 'smooth' })
                 }
               }}
-              className="group relative px-8 py-4 bg-transparent text-gray-300 font-medium rounded-none border border-gray-600 hover:border-red-500 hover:text-red-500 transition-all duration-300 flex items-center space-x-3"
+              className="group relative px-8 py-4 bg-transparent text-gray-300 font-medium rounded-none border border-gray-600 hover:border-[#8B6FEF] hover:text-[#8B6FEF] transition-all duration-300 flex items-center space-x-3"
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.6 }}

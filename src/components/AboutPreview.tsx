@@ -27,13 +27,13 @@ export default function AboutPreview() {
           viewport={{ once: true }}
         >
           <h2 className="text-4xl lg:text-5xl font-light text-white mb-8">
-            <span className="text-red-500">About</span> the Journey
+            <span className="text-[#8B6FEF]">About</span> the Journey
           </h2>
           
           <div className="max-w-4xl mx-auto">
             <p className="text-xl text-gray-300 leading-relaxed mb-8">
-              I've built <span className="text-red-500 font-semibold">6 portfolio projects</span> and 
-              documented <span className="text-red-500 font-semibold">42 writeups</span> while sharpening my
+              I've built <span className="text-[#8B6FEF] font-semibold">6 portfolio projects</span> and 
+              documented <span className="text-[#8B6FEF] font-semibold">4 security writeups and research papers</span> while sharpening my
               Active Directory, reverse engineering, and offensive tooling focus. This isn't just a career change—it's 
               a deliberate build-first path toward red team operations.
             </p>
@@ -47,7 +47,7 @@ export default function AboutPreview() {
               onClick={() => {
                 window.location.href = '/about'
               }}
-              className="inline-flex items-center space-x-2 text-red-500 hover:text-red-400 transition-colors duration-200 font-medium"
+              className="inline-flex items-center space-x-2 text-[#8B6FEF] hover:text-[#9B7FF0] transition-colors duration-200 font-medium"
               whileHover={{ scale: 1.05 }}
             >
               <span>Read the Full Story</span>

@@ -27,15 +27,15 @@ export default function SignatureHero() {
   return (
     <div ref={containerRef} className="relative min-h-screen flex items-center justify-center overflow-hidden">
       {/* Galaxy Base Background - Brighter but still subtle */}
-      <div className="absolute inset-0 bg-gradient-to-br from-gray-800 via-gray-900 to-black" />
+      <div className="absolute inset-0 bg-gradient-to-br from-[#0D0F1A] via-[#1a1240]/80 to-black" />
       
       {/* Red/Purple Nebula Accents - Increased brightness */}
       <motion.div 
         className="absolute inset-0 opacity-35"
         animate={{
           background: [
-            'radial-gradient(ellipse at 20% 30%, rgba(255, 0, 64, 0.4) 0%, transparent 60%), radial-gradient(ellipse at 80% 70%, rgba(139, 58, 139, 0.3) 0%, transparent 60%)',
-            'radial-gradient(ellipse at 80% 30%, rgba(255, 0, 64, 0.3) 0%, transparent 60%), radial-gradient(ellipse at 20% 70%, rgba(139, 58, 139, 0.4) 0%, transparent 60%)'
+            'radial-gradient(ellipse at 20% 30%, rgba(139, 111, 239, 0.4) 0%, transparent 60%), radial-gradient(ellipse at 80% 70%, rgba(200, 208, 220, 0.2) 0%, transparent 60%)',
+            'radial-gradient(ellipse at 80% 30%, rgba(139, 111, 239, 0.3) 0%, transparent 60%), radial-gradient(ellipse at 20% 70%, rgba(200, 208, 220, 0.3) 0%, transparent 60%)'
           ]
         }}
         transition={{ duration: 20, repeat: Infinity, repeatType: "reverse", ease: "easeInOut" }}
@@ -49,7 +49,7 @@ export default function SignatureHero() {
             // Enhanced sunrise atmospheric glow
             'linear-gradient(to bottom, rgba(255, 107, 53, 0.15) 0%, rgba(255, 193, 7, 0.1) 25%, rgba(255, 154, 158, 0.12) 50%, rgba(255, 215, 0, 0.1) 75%, transparent 100%)',
             // Enhanced sunset atmospheric glow
-            'linear-gradient(to bottom, rgba(255, 69, 0, 0.12) 0%, rgba(255, 0, 64, 0.15) 25%, rgba(139, 58, 139, 0.18) 50%, rgba(26, 31, 58, 0.2) 75%, transparent 100%)'
+            'linear-gradient(to bottom, rgba(255, 69, 0, 0.12) 0%, rgba(139, 111, 239, 0.15) 25%, rgba(200, 208, 220, 0.1) 50%, rgba(26, 31, 58, 0.2) 75%, transparent 100%)'
           ]
         }}
         transition={{ duration: 30, repeat: Infinity, repeatType: "reverse", ease: "easeInOut" }}
@@ -273,6 +273,7 @@ export default function SignatureHero() {
           >
             Proactive offensive security. Operating before adversaries execute.
           </motion.p>
+          <p className="text-[#C8D0DC] text-sm tracking-[0.2em] uppercase mt-4 font-light">Below the abstraction.</p>
         </motion.div>
 
         {/* CTA Buttons */}

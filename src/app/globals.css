@@ -6,6 +6,12 @@
 @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&display=swap');
 
 :root {
+  /* Brand colors */
+  --brand-primary: #8B6FEF;
+  --brand-accent: #C8D0DC;
+  --brand-bg: #0D0F1A;
+
+  /* Base theme */
   --foreground-rgb: 224, 224, 224;
   --background-start-rgb: 5, 5, 5;
   --background-end-rgb: 10, 10, 10;
@@ -52,17 +58,18 @@ a {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #8B6FEF;
+  background: var(--brand-primary);
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
   background: #6B4FCF;
+  border-radius: 4px;
 }
 
 /* Selection color */
 ::selection {
-  background: #8B6FEF;
+  background: var(--brand-primary);
   color: #0a0a0a;
 }
 
@@ -92,4 +99,3 @@ a {
     backdrop-filter: blur(12px);
   }
 }
-

@@ -101,7 +101,7 @@ export default function AttackChainVisualizer() {
                 transition={{ duration: 4, delay: 0.5 }}
                 viewport={{ once: true }}
                 style={{
-                  filter: 'drop-shadow(0 0 12px rgba(255, 0, 64, 0.8)) drop-shadow(0 0 24px rgba(255, 0, 64, 0.4))'
+                  filter: 'drop-shadow(0 0 12px rgba(139, 111, 239, 0.8)) drop-shadow(0 0 24px rgba(139, 111, 239, 0.4))'
                 }}
               />
               <motion.path
@@ -158,7 +158,7 @@ export default function AttackChainVisualizer() {
                 whileInView={{ cx: 400, cy: 350 }}
                 transition={{ duration: 5, repeat: Infinity, ease: "linear", delay: 2.5 }}
                 style={{
-                  filter: 'drop-shadow(0 0 10px rgba(255, 0, 64, 1)) drop-shadow(0 0 20px rgba(255, 0, 64, 0.6))'
+                  filter: 'drop-shadow(0 0 10px rgba(139, 111, 239, 1)) drop-shadow(0 0 20px rgba(139, 111, 239, 0.6))'
                 }}
               />
               <motion.circle
@@ -249,7 +249,7 @@ export default function AttackChainVisualizer() {
                 transition={{ duration: 0.8, delay: 1 }}
                 viewport={{ once: true }}
                 style={{
-                  filter: 'drop-shadow(0 0 8px rgba(255, 0, 64, 0.8))'
+                  filter: 'drop-shadow(0 0 8px rgba(139, 111, 239, 0.8))'
                 }}
               />
               <motion.circle

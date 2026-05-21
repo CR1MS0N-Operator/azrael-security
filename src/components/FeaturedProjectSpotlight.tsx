@@ -79,7 +79,7 @@ export default function FeaturedProjectSpotlight() {
                   <div className="text-sm text-gray-400">Services</div>
                 </div>
                 <div className="text-center p-4 bg-gray-700/30 rounded-lg">
-                  <div className="text-2xl font-bold text-[#8B6FEF]">12</div>
+                  <div className="text-2xl font-bold text-[#8B6FEF]">4</div>
                   <div className="text-sm text-gray-400">Writeups</div>
                 </div>
               </div>

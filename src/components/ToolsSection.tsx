@@ -10,7 +10,7 @@ export default function ToolsSection() {
       title: 'ACLGuard v2.0',
       description: 'Advanced Active Directory ACL analysis and privilege escalation detection tool with real-time monitoring capabilities.',
       icon: '🔐',
-      color: 'red',
+      color: 'purple',
       tech: ['C', 'Active Directory', 'WinAPI'],
       status: 'Active Development',
       stars: 24,
@@ -68,7 +68,7 @@ export default function ToolsSection() {
           {projects.map((project, index) => (
             <motion.div
               key={project.id}
-              className="group relative bg-gray-800/30 rounded-lg border border-gray-700/50 backdrop-blur-sm hover:border-red-500/50 transition-all duration-300 overflow-hidden"
+              className="group relative bg-gray-800/30 rounded-lg border border-gray-700/50 backdrop-blur-sm hover:border-[#8B6FEF]/50 transition-all duration-300 overflow-hidden"
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: index * 0.1 }}
@@ -93,7 +93,7 @@ export default function ToolsSection() {
                   </div>
                 </div>
 
-                <h3 className="text-2xl font-bold text-white mb-3 group-hover:text-red-400 transition-colors">
+                <h3 className="text-2xl font-bold text-white mb-3 group-hover:text-[#8B6FEF] transition-colors">
                   {project.title}
                 </h3>
                 
@@ -130,7 +130,7 @@ export default function ToolsSection() {
               <div className="px-8 pb-8">
                 <Link href={project.link}>
                   <motion.button
-                    className="w-full bg-transparent border border-red-500/50 text-red-400 py-3 px-6 rounded-lg hover:bg-red-500/10 hover:border-red-500 transition-all duration-300 flex items-center justify-center space-x-2 group"
+                    className="w-full bg-transparent border border-[#8B6FEF]/50 text-[#8B6FEF] py-3 px-6 rounded-lg hover:bg-[#8B6FEF]/10 hover:border-[#8B6FEF] transition-all duration-300 flex items-center justify-center space-x-2 group"
                     whileHover={{ scale: 1.02 }}
                     whileTap={{ scale: 0.98 }}
                   >
@@ -156,7 +156,7 @@ export default function ToolsSection() {
               </div>
 
               {/* Hover Effect Overlay */}
-              <div className="absolute inset-0 bg-gradient-to-br from-red-500/5 to-purple-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
+              <div className="absolute inset-0 bg-gradient-to-br from-[#8B6FEF]/5 to-[#C8D0DC]/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
             </motion.div>
           ))}
         </div>
@@ -176,7 +176,7 @@ export default function ToolsSection() {
           
           <div className="grid md:grid-cols-4 gap-6">
             <div className="text-center">
-              <div className="text-3xl font-bold text-red-400 mb-2">54</div>
+              <div className="text-3xl font-bold text-[#8B6FEF] mb-2">54</div>
               <div className="text-gray-300 text-sm">Total Stars</div>
             </div>
             <div className="text-center">

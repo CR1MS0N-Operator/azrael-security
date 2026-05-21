@@ -47,8 +47,8 @@ export default function InteractiveGalaxyBackground() {
         className="absolute inset-0"
         style={{
           background: `
-            radial-gradient(circle at 20% 30%, rgba(255, 0, 64, 0.15) 0%, transparent 50%),
-            radial-gradient(circle at 80% 70%, rgba(139, 58, 139, 0.12) 0%, transparent 50%),
+            radial-gradient(circle at 20% 30%, rgba(139, 111, 239, 0.15) 0%, transparent 50%),
+            radial-gradient(circle at 80% 70%, rgba(200, 208, 220, 0.12) 0%, transparent 50%),
             radial-gradient(circle at 50% 50%, rgba(26, 31, 58, 0.08) 0%, transparent 70%),
             linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #0d0d0d 100%)
           `
@@ -61,7 +61,7 @@ export default function InteractiveGalaxyBackground() {
         <div
           className="absolute w-96 h-96 rounded-full blur-3xl"
           style={{
-            background: 'radial-gradient(circle, rgba(255, 0, 64, 0.2) 0%, rgba(255, 0, 64, 0.05) 50%, transparent 100%)',
+            background: 'radial-gradient(circle, rgba(139, 111, 239, 0.2) 0%, rgba(139, 111, 239, 0.05) 50%, transparent 100%)',
             top: '20%',
             left: '15%'
           }}
@@ -71,7 +71,7 @@ export default function InteractiveGalaxyBackground() {
         <div
           className="absolute w-80 h-80 rounded-full blur-3xl"
           style={{
-            background: 'radial-gradient(circle, rgba(139, 58, 139, 0.15) 0%, rgba(139, 58, 139, 0.03) 50%, transparent 100%)',
+            background: 'radial-gradient(circle, rgba(200, 208, 220, 0.15) 0%, rgba(200, 208, 220, 0.03) 50%, transparent 100%)',
             top: '60%',
             right: '20%'
           }}
@@ -135,10 +135,10 @@ export default function InteractiveGalaxyBackground() {
             top: '15%',
             right: '25%',
             boxShadow: `
-              0 0 100px rgba(255, 0, 64, 1), 
-              0 0 200px rgba(255, 0, 64, 0.7),
-              0 0 300px rgba(255, 0, 64, 0.5),
-              0 0 400px rgba(255, 0, 64, 0.3),
+              0 0 100px rgba(139, 111, 239, 1), 
+              0 0 200px rgba(139, 111, 239, 0.7),
+              0 0 300px rgba(139, 111, 239, 0.5),
+              0 0 400px rgba(139, 111, 239, 0.3),
               inset -15px -15px 30px rgba(0, 0, 0, 0.4),
               inset 15px 15px 30px rgba(255, 255, 255, 0.3)
             `,
@@ -276,9 +276,9 @@ export default function InteractiveGalaxyBackground() {
             top: '45%',
             right: '15%',
             boxShadow: `
-              0 0 60px rgba(139, 58, 139, 0.9),
-              0 0 120px rgba(139, 58, 139, 0.6),
-              0 0 180px rgba(139, 58, 139, 0.3),
+              0 0 60px rgba(200, 208, 220, 0.9),
+              0 0 120px rgba(200, 208, 220, 0.6),
+              0 0 180px rgba(200, 208, 220, 0.3),
               inset -10px -10px 20px rgba(0, 0, 0, 0.5),
               inset 10px 10px 20px rgba(255, 255, 255, 0.2)
             `,
@@ -298,7 +298,7 @@ export default function InteractiveGalaxyBackground() {
               radial-gradient(circle at 75% 25%, rgba(74, 26, 74, 0.9) 0%, transparent 16%),
               radial-gradient(circle at 25% 75%, rgba(45, 15, 45, 1) 0%, transparent 14%),
               radial-gradient(circle at 75% 75%, rgba(221, 160, 221, 0.6) 0%, transparent 12%),
-              linear-gradient(45deg, transparent 35%, rgba(139, 58, 139, 0.4) 50%, transparent 65%),
+              linear-gradient(45deg, transparent 35%, rgba(200, 208, 220, 0.4) 50%, transparent 65%),
               linear-gradient(-45deg, transparent 25%, rgba(221, 160, 221, 0.2) 40%, transparent 55%)
             `
           }} />
@@ -307,7 +307,7 @@ export default function InteractiveGalaxyBackground() {
           {/* Encryption data streams */}
           <div className="absolute inset-0 rounded-full" style={{
             background: `
-              conic-gradient(from 0deg, transparent 0deg, rgba(139, 58, 139, 0.1) 30deg, transparent 60deg, rgba(221, 160, 221, 0.1) 90deg, transparent 120deg, rgba(139, 58, 139, 0.1) 150deg, transparent 180deg, rgba(221, 160, 221, 0.1) 210deg, transparent 240deg, rgba(139, 58, 139, 0.1) 270deg, transparent 300deg, rgba(221, 160, 221, 0.1) 330deg, transparent 360deg)
+              conic-gradient(from 0deg, transparent 0deg, rgba(200, 208, 220, 0.1) 30deg, transparent 60deg, rgba(221, 160, 221, 0.1) 90deg, transparent 120deg, rgba(200, 208, 220, 0.1) 150deg, transparent 180deg, rgba(221, 160, 221, 0.1) 210deg, transparent 240deg, rgba(200, 208, 220, 0.1) 270deg, transparent 300deg, rgba(221, 160, 221, 0.1) 330deg, transparent 360deg)
             `
           }} />
         </motion.div>
@@ -319,7 +319,7 @@ export default function InteractiveGalaxyBackground() {
             style={{
               top: `${45 + (i * 1)}%`,
               right: `${15 + (i * 1.5)}%`,
-              boxShadow: '0 0 12px rgba(139, 58, 139, 1), 0 0 24px rgba(139, 58, 139, 0.6)',
+              boxShadow: '0 0 12px rgba(200, 208, 220, 1), 0 0 24px rgba(200, 208, 220, 0.6)',
               x: useTransform(springX, [-300, 300], [8, -8]),
               y: useTransform(springY, [-300, 300], [-5, 5])
             }}
@@ -345,7 +345,7 @@ export default function InteractiveGalaxyBackground() {
               top: `${45 + (i * 1.5)}%`,
               right: `${25 + (i * 1.5)}%`,
               transform: `rotate(${i * 20}deg)`,
-              boxShadow: '0 0 8px rgba(139, 58, 139, 0.8)',
+              boxShadow: '0 0 8px rgba(200, 208, 220, 0.8)',
               x: useTransform(springX, [-300, 300], [8, -8]),
               y: useTransform(springY, [-300, 300], [-5, 5])
             }}
@@ -399,7 +399,7 @@ export default function InteractiveGalaxyBackground() {
               radial-gradient(circle at 80% 20%, rgba(153, 0, 34, 0.8) 0%, transparent 8%),
               radial-gradient(circle at 20% 80%, rgba(204, 0, 51, 0.6) 0%, transparent 6%),
               radial-gradient(circle at 80% 80%, rgba(255, 77, 109, 0.5) 0%, transparent 5%),
-              linear-gradient(30deg, transparent 35%, rgba(255, 0, 64, 0.4) 45%, transparent 55%)
+              linear-gradient(30deg, transparent 35%, rgba(139, 111, 239, 0.4) 45%, transparent 55%)
             `
           }} />
           {/* Atmospheric glow */}
@@ -415,7 +415,7 @@ export default function InteractiveGalaxyBackground() {
               left: `${35 + (i * 0.3)}%`,
               transform: `rotate(${i * 30}deg)`,
               transformOrigin: 'bottom',
-              boxShadow: '0 0 6px rgba(255, 0, 64, 0.6)',
+              boxShadow: '0 0 6px rgba(139, 111, 239, 0.6)',
               x: useTransform(springX, [-300, 300], [-12, 12]),
               y: useTransform(springY, [-300, 300], [8, -8])
             }}
@@ -439,7 +439,7 @@ export default function InteractiveGalaxyBackground() {
             style={{
               top: `${65 + (Math.sin(i) * 3)}%`,
               left: `${35 + (Math.cos(i) * 3)}%`,
-              boxShadow: '0 0 4px rgba(255, 0, 64, 0.8)',
+              boxShadow: '0 0 4px rgba(139, 111, 239, 0.8)',
               x: useTransform(springX, [-300, 300], [-12, 12]),
               y: useTransform(springY, [-300, 300], [8, -8])
             }}
@@ -787,8 +787,8 @@ export default function InteractiveGalaxyBackground() {
         className="absolute inset-0 opacity-5"
         style={{
           backgroundImage: `
-            linear-gradient(rgba(255, 0, 64, 0.1) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(255, 0, 64, 0.1) 1px, transparent 1px)
+            linear-gradient(rgba(139, 111, 239, 0.1) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(139, 111, 239, 0.1) 1px, transparent 1px)
           `,
           backgroundSize: '50px 50px',
           x: useTransform(springX, [-300, 300], [-10, 10]),

@@ -13,14 +13,14 @@ export default function AboutSection() {
   ]
 
   const certifications = [
-    { name: 'AD-RTS', status: 'Completed', expected: '2025' },
-    { name: 'CAPT', status: 'Completed', expected: '2025' },
-    { name: 'COSJ', status: 'Completed', expected: '2025' },
-    { name: 'CRTA', status: 'In Progress', expected: '2026' },
-    { name: 'ROPS-RT1', status: 'In Progress', expected: '2026' },
-    { name: 'CRT-ID', status: 'Planned', expected: '2026' },
-    { name: 'MCRTA', status: 'Planned', expected: '2026' },
-    { name: 'OCO-AI', status: 'Planned', expected: '2026' }
+    // Completed
+    { name: 'AD-RTS (CyberWarfare Labs)', status: 'Completed', expected: '2025' },
+    { name: 'CAPT (HackViser)', status: 'Completed', expected: '2025' },
+    { name: 'COSJ (RedTeam Ops)', status: 'Completed', expected: '2025' },
+    // In Progress
+    { name: 'OCO-AI — Offensive Cyber Operations with AI (CyberWarfare Labs)', status: 'In Progress', expected: '2026', link: 'https://cyberwarfare.live/product/offensive-cyber-operations-with-ai-oco-ai/' },
+    { name: 'CRT-ID — Red Team Infra Developer (CyberWarfare Labs)', status: 'In Progress', expected: '2026', link: 'https://cyberwarfare.live/product/red-team-infra-developer/' },
+    { name: 'ROPS-RT1 — Rogue Operator Suite (Rogue Labs)', status: 'In Progress', expected: '2026', link: 'https://landing.roguelabs.io/rops-rt1-main/red-team-training' },
   ]
 
   return (
@@ -49,7 +49,7 @@ export default function AboutSection() {
             viewport={{ once: true }}
           >
             <div className="relative mb-8">
-              <div className="w-48 h-48 mx-auto lg:mx-0 bg-gradient-to-br from-red-500/20 to-purple-500/20 rounded-full border-2 border-red-500/30 flex items-center justify-center">
+              <div className="w-48 h-48 mx-auto lg:mx-0 bg-gradient-to-br from-[#8B6FEF]/20 to-[#C8D0DC]/20 rounded-full border-2 border-[#8B6FEF]/30 flex items-center justify-center">
                 <div className="text-6xl">👨‍💻</div>
               </div>
               <div className="absolute -bottom-2 -right-2 w-16 h-16 bg-green-500/20 rounded-full border-2 border-green-500/30 flex items-center justify-center">
@@ -58,7 +58,7 @@ export default function AboutSection() {
             </div>
             
             <h3 className="text-2xl font-bold text-white mb-2">Darrius Grate</h3>
-            <p className="text-red-400 font-medium mb-1">Offensive Security Researcher</p>
+            <p className="text-[#8B6FEF] font-medium mb-1">Offensive Security Researcher</p>
             <p className="text-gray-400 text-xs mb-4">@FOREVERLX</p>
             <p className="text-gray-300 text-sm leading-relaxed">
               E-shaped specialization across three depth areas: red team infrastructure (primary), 
@@ -146,7 +146,7 @@ export default function AboutSection() {
             {skills.map((skill, index) => (
               <motion.div
                 key={skill.name}
-                className="bg-gray-800/30 rounded-lg border border-gray-700/50 backdrop-blur-sm p-6 hover:border-red-500/50 transition-colors"
+                className="bg-gray-800/30 rounded-lg border border-gray-700/50 backdrop-blur-sm p-6 hover:border-[#8B6FEF]/50 transition-colors"
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: index * 0.1 }}
@@ -159,7 +159,7 @@ export default function AboutSection() {
                 </div>
                 <div className="flex items-center justify-between">
                   <span className="text-sm text-gray-400">Proficiency</span>
-                  <span className="text-sm font-medium text-red-400">{skill.level}</span>
+                  <span className="text-sm font-medium text-[#8B6FEF]">{skill.level}</span>
                 </div>
               </motion.div>
             ))}
@@ -186,11 +186,17 @@ export default function AboutSection() {
                 viewport={{ once: true }}
               >
                 <div className="flex items-center space-x-4">
-                  <div className="w-12 h-12 bg-red-500/20 rounded-full flex items-center justify-center">
-                    <span className="text-red-400 font-bold">{cert.name}</span>
+                  <div className="w-12 h-12 bg-[#8B6FEF]/20 rounded-full flex items-center justify-center">
+                    <span className="text-[#8B6FEF] font-bold">{cert.name}</span>
                   </div>
                   <div>
-                    <h4 className="text-lg font-medium text-white">{cert.name}</h4>
+                    {cert.link ? (
+                      <h4 className="text-lg font-medium">
+                        <a href={cert.link} target="_blank" rel="noopener noreferrer" className="text-white hover:text-[#8B6FEF] transition-colors">{cert.name}</a>
+                      </h4>
+                    ) : (
+                      <h4 className="text-lg font-medium text-white">{cert.name}</h4>
+                    )}
                     <p className="text-gray-400 text-sm">Expected: {cert.expected}</p>
                   </div>
                 </div>

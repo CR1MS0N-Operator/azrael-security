@@ -241,9 +241,16 @@ export default function SequentialIntro({ onComplete }: SequentialIntroProps) {
             <source src="/videos/sunrise.mp4" type="video/mp4" />
           </video>
           
-          {/* Simple text overlay */}
+          {/* Simple text overlay with purple gradient */}
           <div className="absolute inset-0 flex items-center justify-center">
-            <h1 className="text-white text-8xl font-black z-10 text-center drop-shadow-2xl">
+            <h1 
+              className="text-8xl font-black z-10 text-center drop-shadow-2xl"
+              style={{
+                background: 'linear-gradient(135deg, #8B6FEF 0%, #C8D0DC 100%)',
+                WebkitBackgroundClip: 'text',
+                WebkitTextFillColor: 'transparent',
+              }}
+            >
               AZRAEL
             </h1>
           </div>
@@ -264,63 +271,61 @@ export default function SequentialIntro({ onComplete }: SequentialIntroProps) {
           transition={{ duration: 0.1 }}
           className="absolute inset-0"
         >
-          {/* Hacker-style glitch transition */}
+          {/* Azrael Security purple-themed transition */}
           <div className="absolute inset-0 bg-black">
-            {/* RGB chromatic aberration effect */}
-            <motion.div 
-              className="absolute inset-0 mix-blend-screen opacity-30"
-              style={{
-                background: 'linear-gradient(90deg, #ff0000 0%, #00ff00 50%, #0000ff 100%)',
-                filter: 'blur(1px)'
-              }}
-              animate={{ 
-                x: [-3, 3, -2, 2, -1, 1, 0],
-                opacity: [0.3, 0.6, 0.4, 0.7, 0.3, 0.5, 0]
-              }}
-              transition={{ duration: 0.7, ease: "easeInOut" }}
-            />
-            
-            {/* Horizontal scan lines */}
-            <motion.div 
-              className="absolute inset-0 opacity-40"
-              style={{ 
-                background: 'repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,255,0,0.1) 2px, rgba(0,255,0,0.1) 4px)'
-              }}
-              animate={{ opacity: [0.4, 0.8, 0.4, 0.6, 0.2] }}
-              transition={{ duration: 0.7, ease: "easeInOut" }}
-            />
-            
-            {/* Static noise overlay */}
-            <motion.div 
-              className="absolute inset-0 opacity-50"
-              style={{ 
-                backgroundImage: 'url("data:image/svg+xml,%3Csvg viewBox=\'0 0 200 200\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cfilter id=\'noise\'%3E%3CfeTurbulence type=\'fractalNoise\' baseFrequency=\'0.9\' numOctaves=\'4\' /%3E%3C/filter%3E%3Crect width=\'100%25\' height=\'100%25\' filter=\'url(%23noise)\' /%3E%3C/svg%3E")'
-              }}
-              animate={{ opacity: [0.3, 0.7, 0.4, 0.8, 0.2, 0.6, 0.1] }}
-              transition={{ duration: 0.7, ease: "easeInOut" }}
-            />
-            
-            {/* Screen shake effect */}
+            {/* Purple radial gradient expanding from center */}
             <motion.div 
               className="absolute inset-0"
-              animate={{ 
-                x: [0, -2, 2, -1, 1, 0],
-                y: [0, 1, -1, 0.5, -0.5, 0]
-              }}
+              style={{background: 'radial-gradient(circle at center, rgba(139,111,239,0.3) 0%, transparent 70%)'}}
+              animate={{ scale: [0.8, 1.2, 0.8, 1.1, 0.9], opacity: [0.3, 0.6, 0.3, 0.5, 0.2] }}
+              transition={{ duration: 0.7, ease: "easeInOut" }}
+            />
+            
+            {/* Floating purple particles */}
+            <motion.div 
+              className="absolute top-1/4 left-1/4 w-2 h-2 rounded-full"
+              style={{ background: '#8B6FEF', boxShadow: '0 0 6px #8B6FEF' }}
+              animate={{ opacity: [0, 1, 0], scale: [0.5, 1.5, 0.5], x: [0, 20, -10], y: [0, -15, 10] }}
+              transition={{ duration: 0.7, ease: "easeInOut" }}
+            />
+            <motion.div 
+              className="absolute top-3/4 right-1/3 w-3 h-3 rounded-full"
+              style={{ background: '#8B6FEF', boxShadow: '0 0 8px #8B6FEF' }}
+              animate={{ opacity: [0, 0.8, 0], scale: [0.3, 1.8, 0.3], x: [0, -25, 15], y: [0, 20, -10] }}
+              transition={{ duration: 0.7, ease: "easeInOut", delay: 0.1 }}
+            />
+            <motion.div 
+              className="absolute top-1/2 right-1/4 w-1.5 h-1.5 rounded-full"
+              style={{ background: '#8B6FEF', boxShadow: '0 0 5px #8B6FEF' }}
+              animate={{ opacity: [0, 0.9, 0], scale: [0.4, 2, 0.4], x: [0, 15, -20], y: [0, -25, 15] }}
+              transition={{ duration: 0.7, ease: "easeInOut", delay: 0.2 }}
+            />
+            <motion.div 
+              className="absolute bottom-1/4 left-1/3 w-2.5 h-2.5 rounded-full"
+              style={{ background: '#8B6FEF', boxShadow: '0 0 7px #8B6FEF' }}
+              animate={{ opacity: [0, 0.7, 0], scale: [0.2, 1.6, 0.2], x: [0, -18, 12], y: [0, 22, -18] }}
+              transition={{ duration: 0.7, ease: "easeInOut", delay: 0.15 }}
+            />
+            <motion.div 
+              className="absolute top-2/3 left-2/3 w-1.8 h-1.8 rounded-full"
+              style={{ background: '#8B6FEF', boxShadow: '0 0 6px #8B6FEF' }}
+              animate={{ opacity: [0, 1, 0], scale: [0.6, 1.4, 0.6], x: [0, 22, -14], y: [0, -18, 20] }}
+              transition={{ duration: 0.7, ease: "easeInOut", delay: 0.05 }}
+            />
+
+            {/* "Below the abstraction." tagline fade-in */}
+            <motion.div 
+              className="absolute inset-0 flex items-center justify-center"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: [0, 0, 0, 0.8, 0.6] }}
               transition={{ duration: 0.7, ease: "easeInOut" }}
             >
-              {/* Terminal-style text overlay */}
-              <motion.div 
-                className="absolute inset-0 flex items-center justify-center text-green-400 font-mono text-sm opacity-60"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: [0, 0.6, 0.3, 0.8, 0] }}
-                transition={{ duration: 0.7, ease: "easeInOut" }}
+              <div 
+                className="text-lg font-light tracking-[0.15em] uppercase"
+                style={{ color: '#C8D0DC' }}
               >
-                <div className="text-center">
-                  <div>CONNECTION ESTABLISHED...</div>
-                  <div className="text-xs mt-1">INITIALIZING PROTOCOL</div>
-                </div>
-              </motion.div>
+                Below the abstraction.
+              </div>
             </motion.div>
           </div>
         </motion.div>
@@ -355,9 +360,16 @@ export default function SequentialIntro({ onComplete }: SequentialIntroProps) {
             <source src="/videos/sunset.mp4" type="video/mp4" />
           </video>
           
-          {/* Simple text overlay */}
+          {/* Simple text overlay with purple gradient */}
           <div className="absolute inset-0 flex items-center justify-center">
-            <h1 className="text-white text-8xl font-black z-10 text-center drop-shadow-2xl">
+            <h1 
+              className="text-8xl font-black z-10 text-center drop-shadow-2xl"
+              style={{
+                background: 'linear-gradient(135deg, #8B6FEF 0%, #C8D0DC 100%)',
+                WebkitBackgroundClip: 'text',
+                WebkitTextFillColor: 'transparent',
+              }}
+            >
               SECURITY
             </h1>
           </div>

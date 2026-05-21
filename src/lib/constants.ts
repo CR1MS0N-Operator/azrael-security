@@ -61,7 +61,7 @@ export const THEME_COLORS = {
 export const CONTENT_CONFIG = {
   ACHIEVEMENTS: {
     PROJECTS: 6,
-    WRITEUPS: 12,
+    WRITEUPS: 4,
     CERTIFICATIONS: 3,
   },
   SOCIAL_LINKS: {
