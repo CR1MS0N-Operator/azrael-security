@@ -133,7 +133,7 @@ export default function AnimatedTreeLogo() {
       
       {/* Tagline */}
       <span className="text-white text-lg mt-3 tracking-wider font-normal" style={{fontFamily: 'Parisienne, cursive', letterSpacing: '0.1em', fontWeight: 400, textShadow: '0 0 10px rgba(255,255,255,0.3)'}}>
-        Keep Moving Forward
+        Below the abstraction
       </span>
     </div>
   )

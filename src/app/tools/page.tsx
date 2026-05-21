@@ -1,7 +1,7 @@
 import { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Tools | Darrius Grate',
+  title: 'Tools | Azrael Security',
   description: 'Security tools and utilities developed for red team operations and Active Directory security.',
 }
 

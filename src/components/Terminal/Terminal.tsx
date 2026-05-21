@@ -145,7 +145,7 @@ export function Terminal() {
       setTimeout(() => {
         if (!mounted || !term) return;
         
-        term.writeln('\x1b[1;32mWelcome to Darrius Grate\'s Red Team Portfolio!\x1b[0m');
+        term.writeln('\x1b[1;32mWelcome to Azrael Security — Offensive Security Research\x1b[0m');
         term.writeln('');
         term.writeln('Type \x1b[1;31m\'help\'\x1b[0m to see all available commands');
         term.writeln('Type \x1b[1;31m\'about\'\x1b[0m to learn about my 90-day journey');

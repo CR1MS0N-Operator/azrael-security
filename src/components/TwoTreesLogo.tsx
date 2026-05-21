@@ -39,7 +39,7 @@ export default function TwoTreesLogo({
       animate={{ opacity: 1, scale: 1 }}
       transition={{ duration: 0.5 }}
     >
-      {/* Enhanced "Keep Moving Forward" Text */}
+      {/* Enhanced "Below the abstraction" Text */}
       {showText && (
         <motion.div
           className="relative"
@@ -93,7 +93,7 @@ export default function TwoTreesLogo({
               filter="url(#shadow)"
               className="select-none"
             >
-              Keep Moving Forward
+              Below the abstraction
             </text>
             
             {/* Subtle glow layer */}
@@ -109,7 +109,7 @@ export default function TwoTreesLogo({
               opacity="0.3"
               className="select-none"
             >
-        Keep Moving Forward
+        Below the abstraction
             </text>
           </svg>
         </motion.div>

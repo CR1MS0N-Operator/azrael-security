@@ -212,7 +212,7 @@ python3 MultiRelay.py -t target-ip -u ALL`
               <div className="flex flex-wrap items-center gap-4 text-sm text-gray-400 mb-6">
                 <span>Jan 15, 2025</span>
                 <span>•</span>
-                <span>Darrius Grate</span>
+                <span>Azrael Security Research</span>
                 <span>•</span>
                 <span>12 min read</span>
               </div>
