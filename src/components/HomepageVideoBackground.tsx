@@ -122,7 +122,7 @@ export default function HomepageVideoBackground() {
     >
       {/* Fallback gradient background */}
       <div 
-        className="absolute inset-0 bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900"
+        className="absolute inset-0 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900"
         style={{
           opacity: hasVideoError ? 1 : (isVideoLoaded ? 0 : 1)
         }}
