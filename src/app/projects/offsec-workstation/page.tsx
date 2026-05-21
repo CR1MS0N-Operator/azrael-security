@@ -77,10 +77,10 @@ export default function OffsecWorkstationProjectPage() {
           </p>
           <div className="mt-4">
             <a
-              href="https://github.com/ForeverLX/offsec-workstation"
+              href="https://github.com/ForeverLX/ACLGuard-Active-Directory-Permission-Auditor"
               className="text-red-400 hover:text-red-300 underline"
             >
-              View offsec-workstation repo →
+              View project repo →
             </a>
           </div>
         </section>

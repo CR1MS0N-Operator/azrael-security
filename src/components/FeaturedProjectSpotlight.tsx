@@ -102,7 +102,7 @@ export default function FeaturedProjectSpotlight() {
               <div className="flex flex-col sm:flex-row gap-3">
                 <motion.button
                   onClick={() => {
-                    window.location.href = '/projects/veil'
+                    window.location.href = '/projects'
                   }}
                   className="inline-flex items-center space-x-2 px-6 py-3 bg-[#8B6FEF] text-white font-medium rounded-lg hover:bg-[#8B6FEF]/80 transition-colors duration-200"
                   whileHover={{ scale: 1.05 }}

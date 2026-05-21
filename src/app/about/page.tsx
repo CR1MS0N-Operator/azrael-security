@@ -214,7 +214,7 @@ export default function AboutPage() {
                     </svg>
                   </a>
                   <a
-                    href="https://www.linkedin.com/in/darrius-grate-03438528a/"
+                    href="https://www.linkedin.com/in/darrius-grate"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-gray-400 hover:text-[#8B6FEF] transition-colors duration-300"

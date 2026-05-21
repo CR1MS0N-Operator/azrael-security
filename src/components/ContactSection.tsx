@@ -147,12 +147,12 @@ export default function ContactSection() {
                   <div>
                     <p className="text-white font-medium">GitHub</p>
                     <a 
-                      href="https://github.com/foreverlx"
+                      href="https://github.com/ForeverLX"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-gray-300 hover:text-[#8B6FEF] transition-colors duration-200"
                     >
-                      github.com/foreverlx
+                      github.com/ForeverLX
                     </a>
                   </div>
                 </div>
