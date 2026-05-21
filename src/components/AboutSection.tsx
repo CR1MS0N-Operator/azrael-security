@@ -7,20 +7,9 @@ export default function AboutSection() {
     { name: 'Active Directory Security', icon: '🔐', level: 'Expert' },
     { name: 'C Programming', icon: '⚡', level: 'Advanced' },
     { name: 'Red Team Operations', icon: '🎯', level: 'Intermediate' },
-    { name: 'Penetration Testing', icon: '🛡️', level: 'Intermediate' },
+    { name: 'Adversary Simulation', icon: '🛡️', level: 'Intermediate' },
     { name: 'Tool Development', icon: '🔧', level: 'Advanced' },
     { name: 'Security Research', icon: '🔬', level: 'Intermediate' }
-  ]
-
-  const certifications = [
-    // Completed
-    { name: 'AD-RTS (CyberWarfare Labs)', status: 'Completed', expected: '2025' },
-    { name: 'CAPT (HackViser)', status: 'Completed', expected: '2025' },
-    { name: 'COSJ (RedTeam Ops)', status: 'Completed', expected: '2025' },
-    // In Progress
-    { name: 'OCO-AI — Offensive Cyber Operations with AI (CyberWarfare Labs)', status: 'In Progress', expected: '2026', link: 'https://cyberwarfare.live/product/offensive-cyber-operations-with-ai-oco-ai/' },
-    { name: 'CRT-ID — Red Team Infra Developer (CyberWarfare Labs)', status: 'In Progress', expected: '2026', link: 'https://cyberwarfare.live/product/red-team-infra-developer/' },
-    { name: 'ROPS-RT1 — Rogue Operator Suite (Rogue Labs)', status: 'In Progress', expected: '2026', link: 'https://landing.roguelabs.io/rops-rt1-main/red-team-training' },
   ]
 
   return (
@@ -38,67 +27,83 @@ export default function AboutSection() {
           About Azrael Security
         </motion.h2>
 
-        {/* Profile Section */}
-        <div className="grid lg:grid-cols-3 gap-12 mb-20">
-          {/* Profile Photo & Basic Info */}
+        {/* Operational Philosophy — Full Width */}
+        <div className="max-w-4xl mx-auto mb-20">
           <motion.div
-            className="lg:col-span-1 text-center lg:text-left"
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
           >
-            <div className="relative mb-8">
-              <img 
-                src="/images/LinkedIn_ProfilePhoto.jpg" 
-                alt="Darrius Grate — Azrael Security"
-                className="w-48 h-48 mx-auto lg:mx-0 rounded-full border-2 border-[#8B6FEF]/30 object-cover"
-              />
-              <div className="absolute -bottom-2 -right-2 w-16 h-16 bg-green-500/20 rounded-full border-2 border-green-500/30 flex items-center justify-center">
-                <div className="text-2xl">🚀</div>
-              </div>
-            </div>
-            
-            <h3 className="text-2xl font-bold text-white mb-2">Azrael Security</h3>
-            <p className="text-[#8B6FEF] font-medium mb-1">Proactive Offensive Security</p>
-            <p className="text-gray-400 text-xs mb-4">"Below the abstraction."</p>
-            <p className="text-gray-300 text-sm leading-relaxed">
-              E-shaped specialization across three depth areas: red team infrastructure (primary), 
-              threat intelligence and adversary tradecraft (secondary), and vulnerability research (sustaining). 
-              Every project is grounded in operational reality — built on live infrastructure, documented 
-              with MITRE ATT&CK mapping, and validated through real engagement work.
-            </p>
-          </motion.div>
-
-          {/* About Story */}
-          <motion.div
-            className="lg:col-span-2"
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            viewport={{ once: true }}
-          >
-            <div className="bg-gray-800/30 rounded-lg border border-gray-700/50 backdrop-blur-sm p-8">
+            <div className="bg-gray-800/30 rounded-lg border border-gray-700/50 backdrop-blur-sm p-8 md:p-10">
               <h3 className="text-2xl font-bold text-white mb-6">Operational Philosophy</h3>
               <div className="space-y-4 text-gray-300 leading-relaxed">
                 <p>
-                  Operating before adversaries execute. The security industry reacts; Azrael Security 
-                  anticipates. Counter-reconnaissance, adversary emulation, behavioral baselining, and 
-                  continuous attack surface validation define the approach — not as concepts, but as 
-                  constant operational posture.
+                  <span className="text-[#8B6FEF] font-semibold">Below the abstraction.</span> This is not a tagline — it is the 
+                  operating principle. Security controls that look sound on a whiteboard often collapse when probed at the 
+                  protocol, memory, or kernel layer. Azrael Security operates at the layer where attacks actually happen: 
+                  below abstractions, below assumptions, below the surface where defenders rarely look.
                 </p>
                 <p>
-                  E-shaped specialization across three depth areas: red team infrastructure (primary), 
-                  threat intelligence and adversary tradecraft (secondary), and vulnerability research 
-                  (sustaining). Every project is grounded in operational reality — built on live 
-                  infrastructure, documented with MITRE ATT&CK mapping, and validated through 
-                  real engagement work.
+                  Proactive offensive security means operating <em>before</em> adversaries execute. The industry cycles through 
+                  defensive reaction — patch rates, alert triage, post-breach forensics. Azrael Security inverts this: 
+                  identify the attack surface, emulate the adversary TTPs, and validate the boundary before anyone 
+                  weaponizes it against you. We do not wait for detonation.
                 </p>
                 <p>
-                  Proactivity is the differentiator. While the industry cycles through defensive 
-                  reaction, Azrael Security operates at the reconnaissance phase — identifying 
-                  attack surface, mapping behavioral baselines, and emulating adversary TTPs before 
-                  they are weaponized. This is not a methodology; it is a mandate.
+                  Counter-reconnaissance is a core capability, not an afterthought. Most breaches begin with 
+                  unopposed reconnaissance — adversaries enumerate DNS, scan perimeter services, fingerprint 
+                  stacks, and map internal trust relationships without resistance. Azrael Security deploys 
+                  active countermeasures that detect, degrade, and deny reconnaissance long before an 
+                  operational objective is set. Behavioral baselining of network, endpoint, and identity 
+                  telemetry enables detection of reconnaissance activity that signature-based tooling misses.
+                </p>
+                <p>
+                  Adversary emulation is conducted through structured, intelligence-driven engagement: 
+                  every operation maps to real-world TTPs drawn from MITRE ATT&CK, threat intelligence 
+                  reporting, and first-hand adversary infrastructure analysis. Emulations are grounded in 
+                  behavioral fidelity — not checkbox compliance. Continuous attack surface validation 
+                  ensures the aperture never widens without detection: every new endpoint, exposed service, 
+                  certificate issuance, DNS record, and cloud API change is assessed against operational risk.
+                </p>
+                <p>
+                  Infrastructure is OPSEC-conscious by design. C2 operations route through WireGuard-only 
+                  access channels — no plaintext management interfaces, no persistent SSH jump boxes. 
+                  Redirector infrastructure is disposable and cycled on operational tempo, not calendar 
+                  schedule. Every piece of infrastructure is built with a half-life and a destruct sequence.
+                </p>
+                <p>
+                  Container boundary research — including CVE-2025-23266 — informs our understanding of 
+                  where virtualisation boundaries leak. Namespace isolation is not security isolation; 
+                  Azrael Security tests the gap between the two and publishes findings to raise the 
+                  baseline for the entire ecosystem.
+                </p>
+                <p>
+                  Specialization follows the <span className="text-[#C8D0DC] font-medium">E-shaped model</span>: 
+                  deep expertise in red team infrastructure (primary), threat intelligence and adversary 
+                  tradecraft (secondary), and vulnerability research (sustaining). Each depth area feeds 
+                  the others — infrastructure informs what C2 profiles look like under analysis, threat 
+                  intel shapes which TTPs to prioritise in emulation, vuln research reveals which 
+                  boundaries are worth testing.
+                </p>
+                <p>
+                  Horizon tracks extend beyond the immediate operational domain. Quantum offensive security 
+                  research examines how post-quantum cryptography migration creates new attack surfaces in 
+                  hybrid classical-quantum protocols. Bio-engineering offensive security explores the 
+                  intersection of synthetic biology, digital control systems, and supply-chain integrity 
+                  — a long-term track recognising that the next critical infrastructure frontier is 
+                  biological. These are not marketing pillars; they are active research agendas.
+                </p>
+                <p>
+                  Methodology is build-first. Production infrastructure precedes theory; live validation 
+                  precedes claims. Every capability demonstrated on this site is backed by operational 
+                  infrastructure, not slides. Configuration is code; deployment is automated; results 
+                  are reproducible. Azrael Security does not publish what it has not built, tested, 
+                  and burned down.
+                </p>
+                <p>
+                  <span className="text-[#8B6FEF] font-semibold">Below the abstraction.</span> 
+                  Because that is where the attack happens. That is where Azrael Security lives.
                 </p>
               </div>
             </div>
@@ -166,95 +171,6 @@ export default function AboutSection() {
                 </div>
               </motion.div>
             ))}
-          </div>
-        </motion.div>
-
-        {/* Certifications Timeline */}
-        <motion.div
-          className="mb-16"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.5 }}
-          viewport={{ once: true }}
-        >
-          <h3 className="text-2xl font-bold text-white mb-8 text-center">Certification Roadmap</h3>
-          <div className="space-y-4">
-            {certifications.map((cert, index) => (
-              <motion.div
-                key={cert.name}
-                className="flex items-center justify-between bg-gray-800/30 rounded-lg border border-gray-700/50 backdrop-blur-sm p-6"
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
-                viewport={{ once: true }}
-              >
-                <div className="flex items-center space-x-4">
-                  <div className="w-12 h-12 bg-[#8B6FEF]/20 rounded-full flex items-center justify-center">
-                    <span className="text-[#8B6FEF] font-bold">{cert.name}</span>
-                  </div>
-                  <div>
-                    {cert.link ? (
-                      <h4 className="text-lg font-medium">
-                        <a href={cert.link} target="_blank" rel="noopener noreferrer" className="text-white hover:text-[#8B6FEF] transition-colors">{cert.name}</a>
-                      </h4>
-                    ) : (
-                      <h4 className="text-lg font-medium text-white">{cert.name}</h4>
-                    )}
-                    <p className="text-gray-400 text-sm">Expected: {cert.expected}</p>
-                  </div>
-                </div>
-                <div className="flex items-center space-x-2">
-                  <div className={`w-3 h-3 rounded-full ${
-                    cert.status === 'In Progress' ? 'bg-green-500 animate-pulse' : 
-                    cert.status === 'Planned' ? 'bg-yellow-500' : 'bg-gray-500'
-                  }`}></div>
-                  <span className="text-sm font-medium text-gray-300">{cert.status}</span>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </motion.div>
-
-        {/* Social Links */}
-        <motion.div
-          className="text-center"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.6 }}
-          viewport={{ once: true }}
-        >
-          <h3 className="text-2xl font-bold text-white mb-8">Connect With Me</h3>
-          <div className="flex justify-center space-x-6">
-            <motion.a
-              href="https://www.linkedin.com/in/darrius-grate"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-12 h-12 bg-blue-600/20 rounded-full border border-blue-600/30 flex items-center justify-center hover:bg-blue-600/30 transition-colors"
-              whileHover={{ scale: 1.1 }}
-              whileTap={{ scale: 0.95 }}
-            >
-              <span className="text-blue-400 text-xl">💼</span>
-            </motion.a>
-            <motion.a
-              href="https://github.com/ForeverLX"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-12 h-12 bg-gray-600/20 rounded-full border border-gray-600/30 flex items-center justify-center hover:bg-gray-600/30 transition-colors"
-              whileHover={{ scale: 1.1 }}
-              whileTap={{ scale: 0.95 }}
-            >
-              <span className="text-gray-400 text-xl">🐙</span>
-            </motion.a>
-            <motion.a
-              href="https://x.com/DarriusGrate"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-12 h-12 bg-blue-500/20 rounded-full border border-blue-500/30 flex items-center justify-center hover:bg-blue-500/30 transition-colors"
-              whileHover={{ scale: 1.1 }}
-              whileTap={{ scale: 0.95 }}
-            >
-              <span className="text-blue-400 text-xl">🐦</span>
-            </motion.a>
           </div>
         </motion.div>
       </div>

@@ -151,22 +151,22 @@ export default function AboutPage() {
               <h2 className="text-3xl md:text-4xl font-bold mb-6 bg-gradient-to-r from-white via-[#8B6FEF] to-[#C8D0DC] bg-clip-text text-transparent">
                 Certifications &amp; Professional Development
               </h2>
-              <div className="bg-gray-900/50 backdrop-blur-sm border border-gray-800 rounded-xl p-8 overflow-x-auto">
-                <div className="grid md:grid-cols-2 gap-8 min-w-0">
+              <div className="bg-gray-900/50 backdrop-blur-sm border border-gray-800 rounded-xl p-4 md:p-8">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-8">
                   <div>
                     <h3 className="text-xl font-semibold text-white mb-4">In Progress</h3>
                     <ul className="space-y-2 text-gray-300">
-                      <li className="break-words">• OCO-AI — Offensive Cyber Operations with AI (CyberWarfare Labs)</li>
-                      <li className="break-words">• CRT-ID — Red Team Infra Developer (CyberWarfare Labs)</li>
-                      <li className="break-words">• ROPS-RT1 — Rogue Operator Suite (Rogue Labs)</li>
+                      <li className="text-sm md:text-base break-all">• OCO-AI — Offensive Cyber Operations with AI (CyberWarfare Labs)</li>
+                      <li className="text-sm md:text-base break-all">• CRT-ID — Red Team Infra Developer (CyberWarfare Labs)</li>
+                      <li className="text-sm md:text-base break-all">• ROPS-RT1 — Rogue Operator Suite (Rogue Labs)</li>
                     </ul>
                   </div>
                   <div>
                     <h3 className="text-xl font-semibold text-white mb-4">Completed</h3>
                     <ul className="space-y-2 text-gray-300">
-                      <li className="break-words">• Active Directory Red Team Specialist (CyberWarfare Labs)</li>
-                      <li className="break-words">• Certified Associate Penetration Tester (HackViser)</li>
-                      <li className="break-words">• Certified Offensive Security Junior (RedTeam Ops)</li>
+                      <li className="text-sm md:text-base break-all">• Active Directory Red Team Specialist (CyberWarfare Labs)</li>
+                      <li className="text-sm md:text-base break-all">• Certified Associate Penetration Tester (HackViser)</li>
+                      <li className="text-sm md:text-base break-all">• Certified Offensive Security Junior (RedTeam Ops)</li>
                     </ul>
                   </div>
                 </div>
@@ -188,6 +188,11 @@ export default function AboutPage() {
                 Behind the Research
               </h2>
               <div className="max-w-3xl mx-auto">
+                <img
+                  src="/images/LinkedIn_ProfilePhoto.jpg"
+                  alt="Darrius Grate"
+                  className="w-40 h-40 rounded-full border-2 border-[#8B6FEF]/30 object-cover mx-auto mb-6"
+                />
                 <p className="text-lg text-gray-300 mb-4">
                   I'm <strong className="text-white">Darrius Grate</strong>, an offensive security practitioner 
                   focused on Active Directory attack paths, cloud exploitation, and defensive evasion research.
