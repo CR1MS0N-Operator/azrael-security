@@ -358,7 +358,7 @@ While not currently enforced, consider adding tests for:
 
 If you discover a security vulnerability, please report it responsibly:
 
-**Email**: contact@darriusgrate.com  
+**Email**: Darrius.G@proton.me  
 **Subject**: Security Vulnerability Report  
 **Response Time**: 48 hours
 
@@ -407,7 +407,7 @@ When making changes that affect:
 
 - **GitHub Issues**: For bug reports and feature requests
 - **Discussions**: For questions and general discussion
-- **Email**: contact@darriusgrate.com for private matters
+- **Email**: Darrius.G@proton.me for private matters
 
 ### Resources
 

@@ -217,7 +217,7 @@ This is a static portfolio site with no authentication requirements. All content
 
 If you discover a security vulnerability in this portfolio, please report it responsibly:
 
-**Email**: contact@darriusgrate.com  
+**Email**: Darrius.G@proton.me  
 **Expected Response Time**: 48 hours  
 **Disclosure Policy**: 90-day coordinated disclosure
 

@@ -96,7 +96,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Enhanced error logging for debugging
 
 - **Contact Information Consistency**
-  - Updated all email references to contact@darriusgrate.com
+  - Updated all email references to Darrius.G@proton.me
   - Corrected Twitter handle to @DarriusGrate
   - Updated GitHub username to ForeverLX
   - Fixed all social media links
