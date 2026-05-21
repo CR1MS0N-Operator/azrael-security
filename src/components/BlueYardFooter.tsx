@@ -43,7 +43,7 @@ export default function BlueYardFooter() {
 
   return (
     <motion.footer
-      className="bg-gray-50 border-t border-gray-200"
+      className="bg-gray-900/80 border-t border-gray-800 backdrop-blur-sm"
       variants={containerVariants}
       initial="hidden"
       whileInView="visible"
@@ -58,8 +58,8 @@ export default function BlueYardFooter() {
           >
             <div className="flex items-center space-x-3 mb-6">
               <TwoTreesLogo size="navigation" variant="transparent" className="scale-75" />
-              <span className="text-gray-900 font-medium text-lg">
-                Red Team Portfolio
+              <span className="text-white font-medium text-lg">
+                Azrael Security
               </span>
             </div>
             <p className="text-gray-400 text-base max-w-md leading-relaxed">
@@ -70,12 +70,12 @@ export default function BlueYardFooter() {
 
           {/* Quick Links */}
           <motion.div variants={itemVariants}>
-            <h3 className="text-gray-900 font-semibold text-lg mb-6">Quick Links</h3>
+            <h3 className="text-gray-100 font-semibold text-lg mb-6">Quick Links</h3>
             <ul className="space-y-3">
               <li>
                 <Link 
                   href="/about"
-                  className="text-gray-400 hover:text-red-500 transition-colors duration-200"
+                  className="text-gray-400 hover:text-[#8B6FEF] transition-colors duration-200"
                 >
                   About
                 </Link>
@@ -83,7 +83,7 @@ export default function BlueYardFooter() {
               <li>
                 <Link 
                   href="/research"
-                  className="text-gray-400 hover:text-red-500 transition-colors duration-200"
+                  className="text-gray-400 hover:text-[#8B6FEF] transition-colors duration-200"
                 >
                   Research
                 </Link>
@@ -91,7 +91,7 @@ export default function BlueYardFooter() {
               <li>
                 <Link 
                   href="/projects"
-                  className="text-gray-400 hover:text-red-500 transition-colors duration-200"
+                  className="text-gray-400 hover:text-[#8B6FEF] transition-colors duration-200"
                 >
                   Projects
                 </Link>
@@ -101,12 +101,12 @@ export default function BlueYardFooter() {
 
           {/* Contact */}
           <motion.div variants={itemVariants}>
-            <h3 className="text-gray-900 font-semibold text-lg mb-6">Connect</h3>
+            <h3 className="text-gray-100 font-semibold text-lg mb-6">Connect</h3>
             <ul className="space-y-3">
               <li>
                 <a
                   href="mailto:Darrius.G@proton.me"
-                  className="text-gray-400 hover:text-red-500 transition-colors duration-200"
+                  className="text-gray-400 hover:text-[#8B6FEF] transition-colors duration-200"
                 >
                   Email
                 </a>
@@ -116,7 +116,7 @@ export default function BlueYardFooter() {
                   href="https://github.com/ForeverLX"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-gray-400 hover:text-red-500 transition-colors duration-200"
+                  className="text-gray-400 hover:text-[#8B6FEF] transition-colors duration-200"
                 >
                   GitHub
                 </a>
@@ -126,7 +126,7 @@ export default function BlueYardFooter() {
                   href="https://www.linkedin.com/in/darrius-grate"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-gray-400 hover:text-red-500 transition-colors duration-200"
+                  className="text-gray-400 hover:text-[#8B6FEF] transition-colors duration-200"
                 >
                   LinkedIn
                 </a>
@@ -136,7 +136,7 @@ export default function BlueYardFooter() {
                   href="https://x.com/DarriusGrate"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-gray-400 hover:text-red-500 transition-colors duration-200"
+                  className="text-gray-400 hover:text-[#8B6FEF] transition-colors duration-200"
                 >
                   Twitter/X
                 </a>
@@ -147,11 +147,11 @@ export default function BlueYardFooter() {
 
         {/* Bottom Bar */}
         <motion.div
-          className="border-t border-gray-200 mt-12 pt-8 flex flex-col sm:flex-row justify-between items-center"
+          className="border-t border-gray-800 mt-12 pt-8 flex flex-col sm:flex-row justify-between items-center"
           variants={itemVariants}
         >
           <p className="text-gray-400 text-sm">
-            © {currentYear} Darrius Grate. All rights reserved.
+            © {currentYear} Azrael Security. All rights reserved.
           </p>
           <p className="text-gray-400 text-sm mt-2 sm:mt-0">
             Built with Next.js & Tailwind CSS

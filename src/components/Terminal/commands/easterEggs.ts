@@ -59,7 +59,7 @@ is exactly what I bring to offensive security roles.
 Want to discuss how I can ${colors.cyan}ethically${colors.reset} break things for your 
 organization instead?
 
-Type ${colors.yellow}'contact'${colors.reset} or ${colors.yellow}'ssh opportunities@darriusgrate.com'${colors.reset}
+Type ${colors.yellow}'contact'${colors.reset} or ${colors.yellow}'ssh Darrius.G@proton.me'${colors.reset}
 `;
     return { output };
   }
@@ -130,8 +130,8 @@ export function wget(args: string[]): CommandResult {
     
     const output = `
 --${timestamp}--  https://azraelsecurity.vercel.app/resume.pdf
-Resolving darriusgrate.com... 192.0.2.1
-Connecting to darriusgrate.com|192.0.2.1|:443... connected.
+Resolving azraelsecurity.vercel.app... 192.0.2.1
+Connecting to azraelsecurity.vercel.app|192.0.2.1|:443... connected.
 HTTP request sent, awaiting response... 200 OK
 Length: 245760 (240K) [application/pdf]
 Saving to: 'resume.pdf'
@@ -167,15 +167,15 @@ ${colors.yellow}Hint:${colors.reset} Try ${colors.cyan}'wget resume.pdf'${colors
 }
 
 export function ssh(args: string[]): CommandResult {
-  // Check for opportunities@darriusgrate.com
-  if (args.some(arg => arg.includes('opportunities@darriusgrate.com'))) {
+  // Check for Darrius.G@proton.me
+  if (args.some(arg => arg.includes('Darrius.G@proton.me'))) {
     const output = `
-${colors.cyan}Connecting to opportunities@darriusgrate.com...${colors.reset}
+${colors.cyan}Connecting to Darrius.G@proton.me...${colors.reset}
 Host key fingerprint is SHA256:deadbeef1337c0ffee...
 The authenticity of host can't be established.
 Are you sure you want to continue connecting? ${colors.green}yes${colors.reset}
 
-Warning: Permanently added 'opportunities@darriusgrate.com' (ED25519) to the list of known hosts.
+Warning: Permanently added 'Darrius.G@proton.me' (ED25519) to the list of known hosts.
 
 ${colors.bold}${colors.green}╔════════════════════════════════════════════════════════════╗
 ║  Welcome to Darrius Grate's Career Opportunities Portal!  ║
@@ -200,12 +200,12 @@ ${colors.cyan}──────────────────────
 
 Type ${colors.yellow}'contact'${colors.reset} for more information or reach out via:
 
-  ${colors.bold}Email:${colors.reset}    contact@darriusgrate.com
+  ${colors.bold}Email:${colors.reset}    Darrius.G@proton.me
   ${colors.bold}LinkedIn:${colors.reset} linkedin.com/in/darrius-grate
   ${colors.bold}GitHub:${colors.reset}   github.com/ForeverLX
   ${colors.bold}Twitter:${colors.reset}  @DarriusGrate
 
-${colors.green}Connection to opportunities@darriusgrate.com closed.${colors.reset}
+${colors.green}Connection to Darrius.G@proton.me closed.${colors.reset}
 `;
     return { output };
   }
@@ -215,7 +215,7 @@ ${colors.green}Connection to opportunities@darriusgrate.com closed.${colors.rese
   const output = `
 ${colors.red}ssh: connect to host ${target} port 22: Connection refused${colors.reset}
 
-${colors.yellow}Hint:${colors.reset} Try ${colors.cyan}'ssh opportunities@darriusgrate.com'${colors.reset} instead!
+${colors.yellow}Hint:${colors.reset} Try ${colors.cyan}'ssh Darrius.G@proton.me'${colors.reset} instead!
 `;
   return { output };
 }

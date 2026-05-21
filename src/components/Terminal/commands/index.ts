@@ -66,7 +66,7 @@ export function whoami(args: string[]): CommandResult {
 ${colors.bold}${colors.blue}Darrius Grate${colors.reset} ${colors.magenta}(ForeverLX)${colors.reset}
 ${colors.yellow}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━${colors.reset}
 
-${colors.red}▸${colors.reset} Red Team Operator in Training
+${colors.red}▸${colors.reset} Azrael Security — Offensive Security Researcher
 ${colors.red}▸${colors.reset} Day ${dayNumber}/90 of intensive journey
 ${colors.red}▸${colors.reset} Current focus: reverse engineering writeups and labs
 ${colors.red}▸${colors.reset} Commit streak: ${dayNumber} days consecutive
@@ -225,7 +225,7 @@ Open to:
   ${colors.red}•${colors.reset} Speaking opportunities
 
 ${colors.red}Contact Methods:${colors.reset}
-  ${colors.blue}Email${colors.reset}:    contact@darriusgrate.com
+  ${colors.blue}Email${colors.reset}:    Darrius.G@proton.me
   ${colors.blue}Twitter${colors.reset}:  @DarriusGrate
   ${colors.blue}LinkedIn${colors.reset}: linkedin.com/in/darrius-grate
   ${colors.blue}GitHub${colors.reset}:   github.com/ForeverLX
@@ -251,7 +251,7 @@ skills.txt
 
 export function pwd(args: string[]): CommandResult {
   return {
-    output: '/home/darriusgrate/portfolio',
+    output: '/home/azrael/security',
   };
 }
 
