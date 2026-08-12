@@ -1,330 +1,178 @@
-# Red Team Portfolio
+# Azrael Security — Below the Abstraction
 
-> **Professional red team operator and security researcher**  
-> Build-first offensive security portfolio with projects, writeups, and research
+> Offensive security research, red team infrastructure, and vulnerability analysis.
+> Personal portfolio of **Darrius Grate** (ForeverLX), built with Next.js and Tailwind CSS.
 
 [![Next.js](https://img.shields.io/badge/Next.js-14.2.33-black?style=flat-square&logo=next.js)](https://nextjs.org/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.0-blue?style=flat-square&logo=typescript)](https://www.typescriptlang.org/)
+[![React](https://img.shields.io/badge/React-18-61DAFB?style=flat-square&logo=react)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-blue?style=flat-square&logo=typescript)](https://www.typescriptlang.org/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind-3.4.1-38B2AC?style=flat-square&logo=tailwind-css)](https://tailwindcss.com/)
-[![Vercel](https://img.shields.io/badge/Deployed%20on-Vercel-black?style=flat-square&logo=vercel)](https://vercel.com/)
+[![MIT License](https://img.shields.io/badge/License-MIT-green?style=flat-square)](LICENSE)
 
-## 📊 Project Stats
+[![GitHub last commit](https://img.shields.io/github/last-commit/CR1MS0N-Operator/azrael-security?style=flat-square)](https://github.com/CR1MS0N-Operator/azrael-security)
+[![GitHub code size](https://img.shields.io/github/languages/code-size/CR1MS0N-Operator/azrael-security?style=flat-square)](https://github.com/CR1MS0N-Operator/azrael-security)
+[![GitHub stars](https://img.shields.io/github/stars/CR1MS0N-Operator/azrael-security?style=social)](https://github.com/CR1MS0N-Operator/azrael-security)
 
-![GitHub last commit](https://img.shields.io/github/last-commit/ForeverLX/personal-site?style=flat-square)
-![GitHub code size](https://img.shields.io/github/languages/code-size/ForeverLX/personal-site?style=flat-square)
-![Lines of code](https://img.shields.io/tokei/lines/github/ForeverLX/personal-site?style=flat-square)
-![GitHub stars](https://img.shields.io/github/stars/ForeverLX/personal-site?style=social)
+---
 
-## 🚀 Live Demo
+## Live Site
 
-**Portfolio:** [darriusgrate.vercel.app](https://darriusgrate.vercel.app)  
-**GitHub:** [github.com/ForeverLX/personal-site](https://github.com/ForeverLX/personal-site)
+**Production:** [azraelsecurity.vercel.app](https://azraelsecurity.vercel.app)
 
-## 📸 Portfolio Highlights
+---
+
+## About
+
+Azrael Security is a build-first offensive security portfolio. The site documents a
+proactive research philosophy — *operating before adversaries execute* — with a focus on:
+
+- **Red team infrastructure** — evasive C2 implants, WireGuard mesh, Mythic C2
+- **Active Directory** — attack path mapping and defensive analysis
+- **Container boundary analysis** — CVE-2025-23266 research
+- **Vulnerability research** — kernel exploitation and low-level systems analysis
+
+## Highlights
 
 ### Interactive Terminal
-![Homepage with Terminal](public/screenshots/homepage-terminal.png)
-*Full-featured terminal with 25+ commands, guided tour, and attack simulations*
+![Interactive Terminal](public/screenshots/homepage-terminal.png)
+
+A full-featured in-browser terminal with 20+ commands — `help`, `about`, `projects`,
+`skills`, `contact`, `whoami`, `tour`, `attack-sim`, `fastfetch`, `grep`, and more —
+plus a guided tour and attack simulations (Kerberoasting, Golden Ticket, AS-REP
+Roasting, DCSync), command history, and easter eggs.
 
 ### MITRE ATT&CK Coverage Matrix
-![MITRE Matrix](public/screenshots/mitre-matrix.png)
-*Interactive visualization of 5 techniques mapped to active tooling coverage*
+![MITRE ATT&CK Matrix](public/screenshots/mitre-matrix.png)
 
-### Technical Depth
+Interactive visualization of 5 techniques mapped to tooling coverage, with
+proficiency-level filtering (Full / Partial / None) and canonical MITRE documentation links.
+
+### Technique Detail
 ![Technique Detail](public/screenshots/mitre-technique-detail.png)
-*Detailed technique cards showing automation level, tools, and MITRE ATT&CK integration*
 
-## ✨ Features
+Expand any technique for automation level, associated tooling, and MITRE ATT&CK integration.
 
-### 🖥️ Interactive Terminal
-- **25+ Commands**: `help`, `whoami`, `projects`, `skills`, `contact`, `tour`, `attack-sim`
-- **Guided Tour**: 9-step interactive walkthrough of the portfolio
-- **Attack Simulations**: Kerberoasting, Golden Ticket, AS-REP Roasting demos
-- **Easter Eggs**: `sudo`, `cowsay`, `sl`, `telnet`, `man`, `wget`, `ssh`
-- **Command History**: Up/down arrow navigation
-- **Tab Completion**: Smart command suggestions
+## Features
 
-### 🎯 MITRE ATT&CK Matrix
-- **5 MITRE ATT&CK Techniques**: Interactive coverage visualization tied to ACLGuard automation
-- **Real-time Stats**: Coverage percentages and technique counts
-- **Detailed Cards**: Click any technique for full details
-- **Filter Options**: View by coverage level (Full, Partial, None)
-- **External Links**: Direct links to MITRE documentation
+- **Interactive terminal** — 20+ commands, guided tour, attack simulations, easter eggs, command history
+- **MITRE ATT&CK matrix** — 5 mapped techniques with coverage filtering and external references
+- **Live GitHub stats** — commit activity and profile metrics via the GitHub API
+- **Video background system** — optimized sunrise/sunset intro and homepage videos
+- **Research-driven content** — projects, writeups, certifications, and tooling pages
+- **Accessibility & responsiveness** — ARIA labels, keyboard navigation, mobile-first layout
 
-### 📊 Live GitHub Stats
-- **Real-time Data**: Auto-refreshes every 5 minutes
-- **Commit Streak**: Current streak and total commits
-- **Repository Stats**: Public repos, stars, followers
-- **Recent Activity**: Last 5 commits with timestamps
-- **Error Handling**: Graceful fallbacks for API issues
+## Tech Stack
 
-### 🎨 Visual Design
-- **Dual Identity**: Sunrise/Sunset theme with professional typography
-- **Responsive Layout**: Optimized for desktop and mobile
-- **Smooth Animations**: Framer Motion powered transitions
-- **Accessibility**: ARIA labels, keyboard navigation, screen reader support
-- **Performance**: Optimized videos, lazy loading, code splitting
+| Layer | Technology |
+|---|---|
+| Framework | Next.js 14 (App Router), React 18, TypeScript 5 |
+| Styling | Tailwind CSS 3.4, PostCSS |
+| Terminal | xterm.js 5.5 (with fit + web-links addons) |
+| Animation | Framer Motion 11 |
+| Content | MDX (`@next/mdx`, `next-mdx-remote`) |
+| Integrations | Formspree (contact), Google Analytics 4 |
 
-## 🛠️ Tech Stack
-
-### Core Framework
-- **Next.js 14.2.33** - React framework with App Router (latest security patches)
-- **TypeScript 5.0** - Type-safe development
-- **Tailwind CSS 3.4.1** - Utility-first styling
-
-### Interactive Components
-- **xterm.js 5.5.0** - Terminal emulator
-- **Framer Motion 11.0.0** - Animation library
-- **React 18** - UI library
-
-### Development Tools
-- **ESLint** - Code linting
-- **Prettier** - Code formatting
-- **PostCSS** - CSS processing
-
-## 🚀 Quick Start
+## Getting Started
 
 ### Prerequisites
-- Node.js 18+ 
-- npm or yarn
 
-### Installation
+- Node.js 18+
+- npm (or your preferred package manager)
 
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/ForeverLX/personal-site.git
-   cd personal-site
-   ```
+### Setup
 
-2. **Install dependencies**
-   ```bash
-   npm install
-   ```
+```bash
+# 1. Clone the repository
+git clone git@github.com:CR1MS0N-Operator/azrael-security.git
+cd azrael-security
 
-3. **Set up environment variables**
-   ```bash
-   # Create .env.local file
-   echo "NEXT_PUBLIC_FORMSPREE_ID=your_formspree_id" > .env.local
-   ```
+# 2. Install dependencies
+npm install
 
-4. **Run development server**
-   ```bash
-   npm run dev
-   ```
+# 3. Configure environment variables
+cp .env.example .env.local
+#  → fill in your values (see below)
 
-5. **Open in browser**
-   ```
-   http://localhost:3000
-   ```
-
-## 🔧 Environment Variables
-
-Create a `.env.local` file in the root directory:
-
-```env
-# Formspree Configuration
-NEXT_PUBLIC_FORMSPREE_ID=your_formspree_id_here
-
-# GitHub Configuration
-NEXT_PUBLIC_GITHUB_USERNAME=your_github_username
-
-# Google Analytics Configuration
-NEXT_PUBLIC_GA_ID=your_google_analytics_id
-
-# Base URL Configuration
-NEXT_PUBLIC_BASE_URL=https://your-domain.com
+# 4. Start the development server
+npm run dev
 ```
 
-### Environment Variable Details
+The development server runs on **port 3001**: [http://localhost:3001](http://localhost:3001)
 
-**NEXT_PUBLIC_FORMSPREE_ID**
-1. Sign up at [formspree.io](https://formspree.io)
-2. Create a new form
-3. Copy the form ID (e.g., `mjkalgaj`)
-4. Add to `.env.local`
+### Environment Variables
 
-**NEXT_PUBLIC_GITHUB_USERNAME**
-- Your GitHub username for live stats integration
-- Used by the GitHub API to fetch repository and activity data
+| Variable | Purpose | Required |
+|---|---|---|
+| `NEXT_PUBLIC_FORMSPREE_ID` | Formspree form ID for the contact form | Yes (contact form) |
+| `NEXT_PUBLIC_GITHUB_USERNAME` | GitHub username for live stats | Yes (stats section) |
+| `NEXT_PUBLIC_GA_ID` | Google Analytics 4 measurement ID | No |
+| `NEXT_PUBLIC_BASE_URL` | Production URL for metadata/SEO | No |
 
-**NEXT_PUBLIC_GA_ID**
-- Your Google Analytics measurement ID (format: G-XXXXXXXXXX)
-- Sign up at [analytics.google.com](https://analytics.google.com)
+See [`.env.example`](.env.example) for full details.
 
-**NEXT_PUBLIC_BASE_URL**
-- Your production domain URL
-- Used for metadata and SEO (e.g., `https://darriusgrate.com`)
-- Defaults to `http://localhost:3001` in development
+### Useful Scripts
 
-## 📁 Project Structure
+```bash
+npm run dev     # Development server (port 3001)
+npm run build   # Production build
+npm run start   # Serve production build (port 3001)
+npm run lint    # ESLint
+```
+
+## Deployment
+
+The site is deployed on **Vercel** and updates automatically on pushes to `main`.
+
+1. Import the repository at [vercel.com](https://vercel.com)
+2. Add the environment variables from [`.env.example`](.env.example) in the project settings
+3. Deploy — every push to `main` triggers a production build
+
+The App Router static/SSR pages can deploy to any Next.js-compatible host (Netlify, Railway, etc.).
+
+## Project Structure
 
 ```
 src/
 ├── app/                    # Next.js App Router pages
-│   ├── about/             # About page
-│   ├── contact/           # Contact page with form
-│   ├── projects/          # Project showcase
-│   ├── research/          # Research topics
-│   └── layout.tsx         # Root layout with metadata
-├── components/            # React components
-│   ├── Terminal/          # Interactive terminal
-│   │   ├── Terminal.tsx   # Main terminal component
-│   │   ├── TourMode.ts    # Guided tour logic
-│   │   ├── commands/      # Terminal commands
-│   │   └── utils/         # Terminal utilities
-│   ├── MitreMatrix/       # MITRE ATT&CK matrix
-│   │   ├── MitreMatrix.tsx
-│   │   ├── TechniqueCard.tsx
-│   │   └── data/          # Coverage data
-│   └── ...                # Other components
-├── hooks/                 # Custom React hooks
-│   └── useGitHubStats.ts  # GitHub API integration
-├── lib/                   # Utility libraries
-│   └── constants.ts       # Application constants
-└── styles/                # Global styles
+│   ├── about/              # About / biography
+│   ├── contact/            # Contact form
+│   ├── projects/           # Security research projects
+│   ├── research/           # Research topics & writeups
+│   ├── tools/              # Tooling
+│   ├── layout.tsx          # Root layout + metadata
+│   └── page.tsx            # Homepage
+├── components/
+│   ├── Terminal/           # Interactive terminal (commands, tour, attack-sim)
+│   ├── MitreMatrix/        # MITRE ATT&CK coverage visualization
+│   └── ...                 # Hero, sections, footers
+├── hooks/                  # Custom hooks (useGitHubStats)
+└── lib/                    # Constants and utilities
 ```
 
-## 🚀 Deployment
+## Documentation
 
-### Vercel (Recommended)
+- **[Architecture](docs/ARCHITECTURE.md)** — technical decisions and system design
+- **[Security](docs/SECURITY.md)** — threat model, security architecture, defensive measures
+- **[Terminal Commands](docs/TERMINAL-COMMANDS.md)** — complete command reference
+- **[Performance](docs/PERFORMANCE.md)** — optimization strategy and performance budgets
+- **[QA Report](docs/QA-REPORT.md)** — testing methodology and results
+- **[Lessons Learned](docs/LESSONS-LEARNED.md)** — challenges and insights
+- **[Changelog](CHANGELOG.md)** — version history
+- **[Contributing](CONTRIBUTING.md)** — contribution guidelines
 
-1. **Push to GitHub**
-   ```bash
-   git add .
-   git commit -m "Initial commit"
-   git push origin main
-   ```
+## License
 
-2. **Deploy to Vercel**
-   - Go to [vercel.com](https://vercel.com)
-   - Import your GitHub repository
-   - Add environment variables in dashboard
-   - Deploy automatically
+[MIT](LICENSE)
 
-3. **Environment Variables in Vercel**
-   - `NEXT_PUBLIC_FORMSPREE_ID`: Your Formspree form ID
-   - `NEXT_PUBLIC_GITHUB_USERNAME`: Your GitHub username
-   - `NEXT_PUBLIC_GA_ID`: Your Google Analytics measurement ID
-   - `NEXT_PUBLIC_BASE_URL`: Your production URL (e.g., `https://darriusgrate.com`)
+## Connect
 
-### Other Platforms
-
-The app can be deployed to any platform that supports Next.js:
-- **Netlify**: Use `npm run build && npm run export`
-- **Railway**: Direct deployment from GitHub
-- **DigitalOcean App Platform**: Node.js app with build command `npm run build`
-
-## 🧪 Testing
-
-### Manual Testing Checklist
-
-- [ ] **Homepage loads** - Videos play, terminal initializes
-- [ ] **Tour mode** - Completes all 9 steps without errors
-- [ ] **Navigation** - All links work (Projects, Research, About, Contact)
-- [ ] **Contact form** - Submits successfully
-- [ ] **GitHub stats** - Display correctly and auto-refresh
-- [ ] **MITRE Matrix** - Interactive features work
-- [ ] **Mobile responsive** - Layout works on phone viewport
-- [ ] **Accessibility** - Keyboard navigation, screen reader support
-
-### Performance Testing
-
-- [ ] **Lighthouse audit** - 90+ on all metrics
-- [ ] **Video loading** - Compressed files load quickly
-- [ ] **Terminal responsiveness** - Commands execute smoothly
-- [ ] **Cross-browser** - Chrome, Firefox, Safari compatibility
-
-## 🔒 Security Features
-
-- **Security Headers**: X-Frame-Options, CSP, X-Content-Type-Options
-- **Input Sanitization**: All user inputs properly handled
-- **API Rate Limiting**: GitHub API calls respect rate limits
-- **Environment Variables**: Sensitive data not exposed in client code
-- **Error Boundaries**: Graceful error handling for production
-
-## 🎯 Key Commands
-
-### Terminal Commands
-```bash
-help          # Show all available commands
-whoami        # Display developer information
-projects      # List all projects
-skills        # Show technical skills
-contact       # Display contact information
-tour          # Start guided tour
-attack-sim    # Run attack simulations
-clear         # Clear terminal
-history       # Show command history
-```
-
-### Attack Simulations
-```bash
-attack-sim kerberoast    # Kerberoasting demonstration
-attack-sim golden-ticket # Golden Ticket attack
-attack-sim asrep         # AS-REP Roasting
-attack-sim dcsync        # DCSync attack
-```
-
-## 📈 Performance Metrics
-
-- **Lighthouse Score**: 95+ (Performance, Accessibility, Best Practices, SEO)
-- **Largest Contentful Paint**: < 2.5s
-- **First Input Delay**: < 100ms
-- **Cumulative Layout Shift**: < 0.1
-- **Bundle Size**: Optimized with code splitting
-
-## 🤝 Contributing
-
-This is a personal portfolio project, but suggestions and improvements are welcome:
-
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
-
-## 📖 Documentation
-
-Comprehensive technical documentation is available in the [`docs/`](docs/) folder:
-
-### Core Documentation
-- **[QA Report](docs/QA-REPORT.md)** - Comprehensive testing methodology and results (3-layer testing)
-- **[Security](docs/SECURITY.md)** - Threat model, security architecture, and defensive measures
-- **[Architecture](docs/ARCHITECTURE.md)** - Technical decisions, trade-offs, and system design
-- **[Terminal Commands](docs/TERMINAL-COMMANDS.md)** - Complete command reference and usage guide
-- **[Performance](docs/PERFORMANCE.md)** - Optimization strategies and performance budgets
-- **[Lessons Learned](docs/LESSONS-LEARNED.md)** - Technical challenges, insights, and growth
-
-### Project Management
-- **[Changelog](CHANGELOG.md)** - Version history and release notes
-- **[Contributing](CONTRIBUTING.md)** - Guidelines for contributors and collaborators
-- **[License](LICENSE)** - MIT License terms and conditions
-
-### Setup & Configuration
-- **[Environment Variables](.env.example)** - Configuration template and setup instructions
-
-This documentation demonstrates professional development practices, systematic thinking, and security-first architecture - key qualities for red team operations.
-
-## 📄 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## 🔗 Connect
-
-- **Portfolio**: [darriusgrate.vercel.app](https://darriusgrate.vercel.app)
+- **Site**: [azraelsecurity.vercel.app](https://azraelsecurity.vercel.app)
 - **GitHub**: [github.com/ForeverLX](https://github.com/ForeverLX)
 - **LinkedIn**: [linkedin.com/in/darrius-grate](https://www.linkedin.com/in/darrius-grate)
-- **Twitter**: [@DarriusGrate](https://x.com/DarriusGrate)
-- **Email**: [contact@darriusgrate.com](mailto:contact@darriusgrate.com)
+- **Email**: [Darrius.G@proton.me](mailto:Darrius.G@proton.me)
 
-## 🙏 Acknowledgments
+## Acknowledgments
 
-- **MITRE ATT&CK Framework** - For the comprehensive security framework
-- **xterm.js** - For the excellent terminal emulator
-- **Next.js Team** - For the amazing React framework
-- **Tailwind CSS** - For the utility-first CSS framework
-- **Framer Motion** - For smooth animations
-
----
-
-**Built with ❤️ and lots of ☕ by [Darrius Grate](https://github.com/ForeverLX)**
+- [MITRE ATT&CK](https://attack.mitre.org/) — framework and navigation
+- [xterm.js](https://xtermjs.org/) — terminal emulator
+- [Next.js](https://nextjs.org/) / [Tailwind CSS](https://tailwindcss.com/) / [Framer Motion](https://www.framer.com/motion/) — the stack this site is built on

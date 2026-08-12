@@ -227,7 +227,7 @@ The portfolio website is fully functional, responsive, and ready for production 
 #### ✅ Build & Environment Verification
 - **Production Build**: Clean build with no TypeScript errors ✅
 - **Linting**: No ESLint errors found ✅
-- **Deployment**: Site accessible at https://darriusgrate.vercel.app (HTTP 200) ✅
+- **Deployment**: Site accessible at https://azraelsecurity.vercel.app (HTTP 200) ✅
 - **Bundle Size**: Optimized (160kB first load JS for homepage) ✅
 - **Code Quality**: All imports valid, no broken references ✅
 - **Environment Variables**: All have proper fallbacks ✅
@@ -341,7 +341,7 @@ The portfolio website is fully functional, responsive, and ready for production 
 
 **Confidence Level**: 100% - All systems operational  
 **Deployment Status**: ✅ LIVE AND FUNCTIONAL  
-**Site URL**: https://darriusgrate.com | https://darriusgrate.vercel.app  
+**Site URL**: https://azraelsecurity.vercel.app  
 **Next Review**: As needed for content updates or feature additions
 
 ### **Production Deployment Summary**

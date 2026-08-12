@@ -280,7 +280,7 @@ Local Development → Git Push → GitHub → Vercel Build → Production
 ### Deployment Strategy
 
 **Environment**:
-- Production: https://darriusgrate.vercel.app
+- Production: https://azraelsecurity.vercel.app
 - Preview: Automatic for all pull requests
 - Local: npm run dev
 
