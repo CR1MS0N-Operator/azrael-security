@@ -32,7 +32,7 @@
 1. Go to [GitHub](https://github.com) and sign in
 2. Click "New repository"
 3. Repository name: `red-team-portfolio` (or your preferred name)
-4. Description: "Professional red team operator portfolio showcasing projects, research, and services"
+4. Description: "Azrael Security portfolio — offensive security research powering the CR1MS0N continuous adversarial validation platform"
 5. Choose: **Public** (recommended for portfolio)
 6. **Do NOT** initialize with README, .gitignore, or license (we have these)
 7. Click "Create repository"

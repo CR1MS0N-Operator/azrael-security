@@ -2,6 +2,8 @@
 
 > Offensive security research, red team infrastructure, and vulnerability analysis.
 > Personal portfolio of **Darrius Grate** (ForeverLX), built with Next.js and Tailwind CSS.
+> This site is the **public-facing presence of Azrael Security**, which builds the
+> CR1MS0N continuous adversarial validation platform.
 
 [![Next.js](https://img.shields.io/badge/Next.js-14.2.33-black?style=flat-square&logo=next.js)](https://nextjs.org/)
 [![React](https://img.shields.io/badge/React-18-61DAFB?style=flat-square&logo=react)](https://react.dev/)
@@ -18,6 +20,27 @@
 ## Live Site
 
 **Production:** [azraelsecurity.vercel.app](https://azraelsecurity.vercel.app)
+
+---
+
+## CR1MS0N Continuous Adversarial Validation
+
+This portfolio is the **public representation of Azrael Security**, which develops the
+[CR1MS0N continuous adversarial validation platform](https://github.com/CR1MS0N-Operator/veil).
+CR1MS0N turns attack-surface research into a standing validation loop — *exposure is
+continuously validated, not tested point-in-time*:
+
+| Platform component | Role |
+|---|---|
+| [NightForge](https://github.com/CR1MS0N-Operator/nightforge) | **Measurement + mobilization layer** — turns findings into proposals, gates, and measured benefit |
+| [Veil](https://github.com/CR1MS0N-Operator/veil) | **Validation substrate** — homelab infrastructure that continuously discovers, attacks, and scores operator-owned exposure |
+| [C4](https://github.com/CR1MS0N-Operator/c4) | **Validation engine** |
+| [Lantern](https://github.com/CR1MS0N-Operator/ACLGuard-Active-Directory-Permission-Auditor) | **Identity exposure validation** |
+
+This site showcases the research, techniques, and strategy behind that platform; the
+[security-research corpus](https://github.com/CR1MS0N-Operator/security-research) publishes
+the underlying findings. It is a personal portfolio — not platform documentation — and
+represents Azrael Security's work publicly.
 
 ---
 
