@@ -6,7 +6,7 @@ import Link from 'next/link'
 const researchTopics = [
   {
     title: 'Container Boundary Research',
-    description: 'CVE-2025-23266 — OCI hook isolation failures in the NVIDIA Container Toolkit. Flagship research into container boundary weaknesses and escape vectors.',
+    description: 'Analysis of the CVE-2024-0132 → CVE-2025-23359 → CVE-2025-23266 chain — OCI hook isolation failures in the NVIDIA Container Toolkit. Original research into container boundary weaknesses.',
     tags: ['CVE-2025-23266', 'Container Security', 'NVIDIA'],
     href: '/research/ad-attack-paths',
     featured: true,
