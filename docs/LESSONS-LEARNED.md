@@ -1,6 +1,6 @@
 # Lessons Learned
 
-This document captures key insights, challenges overcome, and growth experiences from building the Darrius Grate Red Team Portfolio. It demonstrates self-reflection, problem-solving skills, and continuous improvement mindset.
+This document captures key insights, challenges overcome, and growth experiences from building the CR1MS0N-Operator Red Team Portfolio. It demonstrates self-reflection, problem-solving skills, and continuous improvement mindset.
 
 ## Technical Challenges Overcome
 

@@ -6,64 +6,44 @@ import { MitreMatrix } from '@/components/MitreMatrix/MitreMatrix'
 
 const projects = [
   {
-    id: 'veil',
-    title: 'Veil',
-    status: 'Active Development',
-    statusColor: 'bg-[#8B6FEF]',
-    tech: ['C2', 'Infrastructure', 'Go'],
-    description: 'Red team command and control infrastructure designed for resilient operations in contested environments.',
-    link: '/projects/veil',
-    icon: '👁️'
-  },
-  {
-    id: 'euphrates',
-    title: 'Euphrates',
-    status: 'Active Development',
-    statusColor: 'bg-[#8B6FEF]',
-    tech: ['CVE Pipeline', 'Automation', 'Python'],
-    description: 'Automated CVE pipeline — ingests, correlates, and prioritizes vulnerability intelligence for operational relevance.',
-    link: '/projects/euphrates',
-    icon: '🌊'
-  },
-  {
     id: 'nightforge',
     title: 'NightForge',
-    status: 'Nightly Build',
+    status: 'Flagship',
     statusColor: 'bg-indigo-500',
-    tech: ['Kali Linux', 'Tooling', 'Automation'],
-    description: 'Operator workstation image — hardened, pre-configured, and rebuilt nightly for consistent field deployments.',
+    tech: ['Omarchy', 'Go', 'Podman'],
+    description: 'The Kali Linux of the Agentic AI age — a reproducible Omarchy-based operator workstation where red team operations meet AI agent orchestration. Automated harness validation, rootless Podman profiles, and a 10-layer observability stack.',
     link: '/projects/nightforge',
     icon: '⚒️'
   },
   {
-    id: 'aclguard',
-    title: 'ACLGuard v2.0',
+    id: 'v3il',
+    title: 'V3IL',
+    status: 'Active Development',
+    statusColor: 'bg-[#8B6FEF]',
+    tech: ['WireGuard', 'Mythic C2', 'Go'],
+    description: 'Production-grade red team infrastructure as code — multi-node WireGuard mesh with Mythic C2, automated threat scoring, and OPSEC built in.',
+    link: '/projects/v3il',
+    icon: '👁️'
+  },
+  {
+    id: 'lant3rn',
+    title: 'Lant3rn (ACLGuard)',
     status: 'Active Development',
     statusColor: 'bg-[#8B6FEF]',
     tech: ['C', 'LDAP', 'Active Directory'],
-    description: 'Active Directory ACL auditing and risky permission detection to surface escalation paths and misconfigurations.',
+    description: 'Lightweight Active Directory permission auditor — LDAP enumeration, MITRE ATT&CK-mapped risk scoring, deterministic JSON/CSV output.',
     link: '/projects/aclguard',
     icon: '🛡️'
   },
   {
-    id: 'azrael-ops-dashboard',
-    title: 'Azrael Ops Dashboard',
-    status: 'In Progress',
-    statusColor: 'bg-amber-500',
-    tech: ['Metrics', 'Monitoring', 'React'],
-    description: 'Infrastructure monitoring dashboard providing real-time visibility into active operations infrastructure.',
-    link: '/projects/azrael-ops-dashboard',
-    icon: '📊'
-  },
-  {
-    id: 'security-research',
-    title: 'Security Research',
-    status: 'Ongoing',
+    id: 'c4',
+    title: 'c4',
+    status: 'Active Development',
     statusColor: 'bg-[#8B6FEF]',
-    tech: ['Container Boundaries', 'Kernel', 'Exploration'],
-    description: 'Investigating container boundary weaknesses and escape vectors across runtimes and kernel configurations.',
-    link: '/projects/security-research',
-    icon: '🔬'
+    tech: ['C2', 'Mythic', 'Sliver'],
+    description: 'C2 Control Center — deploy, manage, and destroy C2 frameworks from one CLI.',
+    link: '/projects/c4',
+    icon: '🎯'
   },
 ]
 
@@ -96,7 +76,7 @@ export default function ProjectsPage() {
             spanning red team operations, vulnerability intelligence, and defensive tooling.
           </motion.p>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {projects.map((project, index) => (
               <motion.div
                 key={project.id}

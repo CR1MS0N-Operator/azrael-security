@@ -1,7 +1,7 @@
 # Azrael Security — Below the Abstraction
 
 > Offensive security research, red team infrastructure, and vulnerability analysis.
-> Personal portfolio of **Darrius Grate** (ForeverLX), built with Next.js and Tailwind CSS.
+> Personal portfolio of **CR1MS0N-Operator**, built with Next.js and Tailwind CSS.
 > This site is the **public-facing presence of Azrael Security**, which builds the
 > CR1MS0N continuous adversarial validation platform.
 
@@ -175,10 +175,8 @@ src/
 ## Documentation
 
 - **[Architecture](docs/ARCHITECTURE.md)** — technical decisions and system design
-- **[Security](docs/SECURITY.md)** — threat model, security architecture, defensive measures
 - **[Terminal Commands](docs/TERMINAL-COMMANDS.md)** — complete command reference
 - **[Performance](docs/PERFORMANCE.md)** — optimization strategy and performance budgets
-- **[QA Report](docs/QA-REPORT.md)** — testing methodology and results
 - **[Lessons Learned](docs/LESSONS-LEARNED.md)** — challenges and insights
 - **[Changelog](CHANGELOG.md)** — version history
 - **[Contributing](CONTRIBUTING.md)** — contribution guidelines
@@ -190,9 +188,8 @@ src/
 ## Connect
 
 - **Site**: [azraelsecurity.vercel.app](https://azraelsecurity.vercel.app)
-- **GitHub**: [github.com/ForeverLX](https://github.com/ForeverLX)
+- **GitHub**: [github.com/CR1MS0N-Operator](https://github.com/CR1MS0N-Operator)
 - **LinkedIn**: [linkedin.com/in/darrius-grate](https://www.linkedin.com/in/darrius-grate)
-- **Email**: [Darrius.G@proton.me](mailto:Darrius.G@proton.me)
 
 ## Acknowledgments
 

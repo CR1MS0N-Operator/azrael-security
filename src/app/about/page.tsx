@@ -21,7 +21,7 @@ const skills = [
 const achievements = [
   { metric: '6', title: 'Portfolio Projects', description: 'Security tools and infrastructure projects across red team ops and vulnerability research' },
   { metric: '4', title: 'Technical Writeups', description: 'Research publications covering AD attack paths, kernel exploitation, C2 implants, and container boundaries' },
-  { metric: '3', title: 'Professional Certifications', description: 'AD-RTS + CAPT + COSJ — with OCO-AI, CRT-ID, and ROPS-RT1 in active pursuit' },
+  { metric: '3', title: 'Professional Certifications', description: 'AD-RTS + CAPT + COSJ — with CRTA, CRT-ID, and ROPS-RT1 in active pursuit' },
   { metric: '4', title: 'Focus Domains', description: 'AD security, EDR evasion, cloud attack paths, kernel exploitation' },
 ]
 
@@ -41,8 +41,7 @@ export default function AboutPage() {
                 About Darrius Grate
               </h1>
               <p className="text-xl text-gray-300 max-w-3xl mx-auto">
-                Offensive security practitioner focused on AD attack paths, cloud exploitation, 
-                and defensive evasion research
+                Offensive security researcher and tool developer focused on AD attack paths, container boundary analysis, and red team infrastructure — building the tooling that makes offensive operations faster, stealthier, and more automated.
               </p>
             </motion.div>
           </div>
@@ -156,9 +155,9 @@ export default function AboutPage() {
                   <div>
                     <h3 className="text-xl font-semibold text-white mb-4">In Progress</h3>
                     <ul className="space-y-2 text-gray-300">
-                      <li className="text-sm md:text-base break-all">• OCO-AI — Offensive Cyber Operations with AI (CyberWarfare Labs)</li>
+                      <li className="text-sm md:text-base break-all">• CRTA — Certified Red Team Analyst (CyberWarfare Labs)</li>
+                      <li className="text-sm md:text-base break-all">• ROPS-RT1 — Red Team Operator Specialist (Rogue Labs)</li>
                       <li className="text-sm md:text-base break-all">• CRT-ID — Red Team Infra Developer (CyberWarfare Labs)</li>
-                      <li className="text-sm md:text-base break-all">• ROPS-RT1 — Rogue Operator Suite (Rogue Labs)</li>
                     </ul>
                   </div>
                   <div>
@@ -194,17 +193,33 @@ export default function AboutPage() {
                   className="w-40 h-40 rounded-full border-2 border-[#8B6FEF]/30 object-cover mx-auto mb-6"
                 />
                 <p className="text-lg text-gray-300 mb-4">
-                  I'm <strong className="text-white">Darrius Grate</strong>, an offensive security practitioner 
-                  focused on Active Directory attack paths, cloud exploitation, and defensive evasion research.
+                  I'm <strong className="text-white">Darrius Grate</strong>, an offensive security researcher and tool developer
+                  focused on AD attack paths, container boundary analysis, and red team infrastructure.
                 </p>
                 <p className="text-lg text-gray-300 mb-6">
                   With a build-first methodology and a disciplined approach to capability development, I produce 
                   original research, custom tooling, and detailed technical publications that serve both offensive operators 
                   and defensive teams seeking to understand real adversary capabilities.
                 </p>
+                <div className="text-left max-w-xl mx-auto space-y-4 mb-6">
+                  <div className="flex items-start space-x-3">
+                    <span className="text-[#8B6FEF] mt-1">▸</span>
+                    <div>
+                      <p className="text-white font-medium">TSMC Arizona — Manufacturing Specialist</p>
+                      <p className="text-gray-400 text-sm">Semiconductor manufacturing operations, systems troubleshooting, 24/7 shift discipline</p>
+                    </div>
+                  </div>
+                  <div className="flex items-start space-x-3">
+                    <span className="text-[#8B6FEF] mt-1">▸</span>
+                    <div>
+                      <p className="text-white font-medium">OWASP Las Vegas — Chapter Leader</p>
+                      <p className="text-gray-400 text-sm">Dec 2025 – Mar 2026 · Community leadership and security awareness</p>
+                    </div>
+                  </div>
+                </div>
                 <div className="flex justify-center space-x-6">
                   <a
-                    href="https://github.com/ForeverLX"
+                    href="https://github.com/CR1MS0N-Operator"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-gray-400 hover:text-[#8B6FEF] transition-colors duration-300"

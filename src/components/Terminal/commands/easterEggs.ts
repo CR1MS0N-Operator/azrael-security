@@ -59,7 +59,7 @@ is exactly what I bring to offensive security research.
 Want to discuss how I can ${colors.cyan}ethically${colors.reset} break things for your 
 organization instead?
 
-Type ${colors.yellow}'contact'${colors.reset} or ${colors.yellow}'ssh Darrius.G@proton.me'${colors.reset}
+Type ${colors.yellow}'contact'${colors.reset} or ${colors.yellow}'ssh CR1MS0N-Operator'${colors.reset}
 `;
     return { output };
   }
@@ -168,18 +168,18 @@ ${colors.yellow}Hint:${colors.reset} Try ${colors.cyan}'wget resume.pdf'${colors
 }
 
 export function ssh(args: string[]): CommandResult {
-  // Check for Darrius.G@proton.me
-  if (args.some(arg => arg.includes('Darrius.G@proton.me'))) {
+  // Check for CR1MS0N-Operator
+  if (args.some(arg => arg.includes('CR1MS0N-Operator'))) {
     const output = `
-${colors.cyan}Connecting to Darrius.G@proton.me...${colors.reset}
+${colors.cyan}Connecting to CR1MS0N-Operator...${colors.reset}
 Host key fingerprint is SHA256:deadbeef1337c0ffee...
 The authenticity of host can't be established.
 Are you sure you want to continue connecting? ${colors.green}yes${colors.reset}
 
-Warning: Permanently added 'Darrius.G@proton.me' (ED25519) to the list of known hosts.
+Warning: Permanently added 'CR1MS0N-Operator' (ED25519) to the list of known hosts.
 
 ${colors.bold}${colors.green}╔════════════════════════════════════════════════════════════╗
-║  Welcome to Darrius Grate's Career Opportunities Portal!  ║
+║  Welcome to CR1MS0N-Operator's Career Opportunities Portal!  ║
 ╚════════════════════════════════════════════════════════════╝${colors.reset}
 
 ${colors.yellow}${colors.bold}OPEN POSITIONS:${colors.reset}
@@ -195,18 +195,18 @@ ${colors.yellow}${colors.bold}COLLABORATION OPPORTUNITIES:${colors.reset}
 ${colors.yellow}${colors.bold}CURRENT STATUS:${colors.reset}
   ${colors.green}▸${colors.reset} Independent security researcher
   ${colors.green}▸${colors.reset} Building production-ready offensive tools
-  ${colors.green}▸${colors.reset} Active on GitHub: @ForeverLX
+  ${colors.green}▸${colors.reset} Active on GitHub: @CR1MS0N-Operator
 
 ${colors.cyan}─────────────────────────────────────────────────────────────${colors.reset}
 
 Type ${colors.yellow}'contact'${colors.reset} for more information or reach out via:
 
-  ${colors.bold}Email:${colors.reset}    Darrius.G@proton.me
+  ${colors.bold}Contact:${colors.reset}    GitHub Issues
   ${colors.bold}LinkedIn:${colors.reset} linkedin.com/in/darrius-grate
-  ${colors.bold}GitHub:${colors.reset}   github.com/ForeverLX
+  ${colors.bold}GitHub:${colors.reset}   github.com/CR1MS0N-Operator
   ${colors.bold}Twitter:${colors.reset}  @DarriusGrate
 
-${colors.green}Connection to Darrius.G@proton.me closed.${colors.reset}
+${colors.green}Connection to CR1MS0N-Operator closed.${colors.reset}
 `;
     return { output };
   }
@@ -216,7 +216,7 @@ ${colors.green}Connection to Darrius.G@proton.me closed.${colors.reset}
   const output = `
 ${colors.red}ssh: connect to host ${target} port 22: Connection refused${colors.reset}
 
-${colors.yellow}Hint:${colors.reset} Try ${colors.cyan}'ssh Darrius.G@proton.me'${colors.reset} instead!
+${colors.yellow}Hint:${colors.reset} Try ${colors.cyan}'ssh CR1MS0N-Operator'${colors.reset} instead!
 `;
   return { output };
 }

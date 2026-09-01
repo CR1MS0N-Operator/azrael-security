@@ -90,7 +90,7 @@ export const journeyMilestones: JourneyMilestone[] = [
     week: 7,
     title: "Content Pre-Production",
     dateRange: "Oct 13-19",
-    status: "current",
+    status: "completed",
     description: "Preparing long-form walkthrough content",
     details: [
       "Script outlines and demo plans",

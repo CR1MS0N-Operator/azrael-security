@@ -13,10 +13,10 @@ const contactMethods = [
   },
   {
     platform: 'GitHub',
-    value: 'github.com/ForeverLX',
+    value: 'github.com/CR1MS0N-Operator',
     icon: '💻',
     description: 'Research repositories, tooling, and security writeups',
-    link: 'https://github.com/ForeverLX'
+    link: 'https://github.com/CR1MS0N-Operator'
   },
   {
     platform: 'LinkedIn',
@@ -283,8 +283,7 @@ export default function ContactPage() {
                           <h3 className="text-lg font-semibold text-white">{method.platform}</h3>
                           <a 
                             href={method.link} 
-                            target="_blank" 
-                            rel="noopener noreferrer"
+                            {...(!method.link.startsWith('mailto') && { target: "_blank", rel: "noopener noreferrer" })}
                             className="text-[#8B6FEF] font-medium hover:text-[#9B7FF5] transition-colors"
                           >
                             {method.value}

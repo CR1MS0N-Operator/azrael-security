@@ -30,9 +30,9 @@ export const metadata: Metadata = {
   },
   description: 'Proactive offensive security research. Red team infrastructure, adversarial robustness evaluation, and container boundary analysis. Operating before adversaries execute.',
   keywords: ['red team', 'offensive security', 'cybersecurity', 'security researcher', 'Active Directory', 'reverse engineering', 'AI security', 'adversarial robustness', 'container boundary analysis', 'C2 infrastructure'],
-  authors: [{ name: 'Darrius Grate', url: 'https://azraelsecurity.vercel.app' }],
-  creator: 'Darrius Grate',
-  publisher: 'Darrius Grate',
+  authors: [{ name: 'CR1MS0N-Operator', url: 'https://azraelsecurity.vercel.app' }],
+  creator: 'CR1MS0N-Operator',
+  publisher: 'CR1MS0N-Operator',
   openGraph: {
     type: 'website',
     locale: 'en_US',

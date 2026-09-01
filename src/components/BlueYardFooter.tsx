@@ -63,8 +63,8 @@ export default function BlueYardFooter() {
               </span>
             </div>
             <p className="text-gray-400 text-base max-w-md leading-relaxed">
-              Showcasing offensive security research, tooling, and writeups.
-              Focused on Active Directory security, C programming, and reverse engineering.
+              Offensive security research, tooling, and community leadership.
+              Focused on AD security, container boundary research, and red team infrastructure.
             </p>
           </motion.div>
 
@@ -96,6 +96,14 @@ export default function BlueYardFooter() {
                   Projects
                 </Link>
               </li>
+              <li>
+                <Link 
+                  href="/contact"
+                  className="text-gray-400 hover:text-[#8B6FEF] transition-colors duration-200"
+                >
+                  Contact
+                </Link>
+              </li>
             </ul>
           </motion.div>
 
@@ -105,7 +113,7 @@ export default function BlueYardFooter() {
             <ul className="space-y-3">
               <li>
                 <a
-                  href="mailto:Darrius.G@proton.me"
+                 href="mailto:Darrius.G@proton.me"
                   className="text-gray-400 hover:text-[#8B6FEF] transition-colors duration-200"
                 >
                   Email
@@ -113,7 +121,7 @@ export default function BlueYardFooter() {
               </li>
               <li>
                 <a
-                  href="https://github.com/ForeverLX"
+                  href="https://github.com/CR1MS0N-Operator"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-gray-400 hover:text-[#8B6FEF] transition-colors duration-200"

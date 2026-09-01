@@ -8,49 +8,49 @@ export interface PortfolioContent {
 export const portfolioContent: PortfolioContent[] = [
   // Projects content
   {
-    file: "https://github.com/ForeverLX/veil",
+    file: "https://github.com/CR1MS0N-Operator/veil",
     line: 1,
     content: "Veil \u2014 Three-node WireGuard mesh red team infrastructure. Mythic C2 on declarative NixOS, Alpine redirector, self-hosted service stack.",
     category: "projects"
   },
   {
-    file: "https://github.com/ForeverLX/veil",
+    file: "https://github.com/CR1MS0N-Operator/veil",
     line: 2,
     content: "Veil \u2014 WireGuard-only C2 access model. nftables rate limiting, Cowrie honeypot, Suricata IDS.",
     category: "projects"
   },
   {
-    file: "https://github.com/ForeverLX/euphrates (local project)",
+    file: "https://github.com/CR1MS0N-Operator/euphrates (local project)",
     line: 1,
     content: "euphrates (local) — Go-based CVE research pipeline with multi-source feed ingestion and LLM-enriched triage via OpenRouter API.",
     category: "projects"
   },
   {
-    file: "https://github.com/ForeverLX/euphrates (local project)",
+    file: "https://github.com/CR1MS0N-Operator/euphrates (local project)",
     line: 2,
     content: "euphrates (local) — Behavioral baselining via TLS fingerprinting, header analysis, and CVE-to-surface mapping.",
     category: "projects"
   },
   {
-    file: "https://github.com/ForeverLX/nightforge",
+    file: "https://github.com/CR1MS0N-Operator/nightforge",
     line: 1,
     content: "NightForge \u2014 Arch Linux workstation for red team ops. Niri compositor, Quickshell UI, Matugen dynamic theming.",
     category: "projects"
   },
   {
-    file: "https://github.com/ForeverLX/ACLGuard-Active-Directory-Permission-Auditor",
+    file: "https://github.com/CR1MS0N-Operator/ACLGuard-Active-Directory-Permission-Auditor",
     line: 1,
     content: "ACLGuard \u2014 C-based AD ACL analyzer identifying DACL misconfigurations and privilege escalation paths.",
     category: "projects"
   },
   {
-    file: "https://github.com/ForeverLX/security-research",
+    file: "https://github.com/CR1MS0N-Operator/security-research",
     line: 1,
     content: "security-research \u2014 Container boundary investigation. OCI hook execution in rootless Podman deployments.",
     category: "projects"
   },
   {
-    file: "https://github.com/ForeverLX/security-research",
+    file: "https://github.com/CR1MS0N-Operator/security-research",
     line: 2,
     content: "Container whitepaper \u2014 Published CVE-2025-23266 analysis. GPU multi-tenant threat model.",
     category: "projects"
@@ -90,7 +90,7 @@ export const portfolioContent: PortfolioContent[] = [
   {
     file: "./research/azrael-security-q3-2026.md",
     line: 1,
-    content: "Azrael Security \u2014 Building towards Q3 2026 launch. Independent researcher until engagement gate.",
+    content: "Azrael Security — Offensive security research, tool development, and community leadership.",
     category: "research"
   },
 
@@ -178,7 +178,7 @@ export const portfolioContent: PortfolioContent[] = [
   {
     file: "./about.txt",
     line: 6,
-    content: "Building Azrael Security for Q3 2026 launch",
+    content: "Building the CR1MS0N continuous adversarial validation platform",
     category: "about"
   }
 ];

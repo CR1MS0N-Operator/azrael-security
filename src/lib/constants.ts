@@ -21,7 +21,7 @@ export const TOUR_CONFIG = {
 
 // GitHub Integration
 export const GITHUB_CONFIG = {
-  USERNAME: 'ForeverLX',
+  USERNAME: 'CR1MS0N-Operator',
   REFRESH_INTERVAL: 5 * 60 * 1000, // 5 minutes in milliseconds
   API_BASE_URL: 'https://api.github.com',
 } as const
@@ -65,9 +65,9 @@ export const CONTENT_CONFIG = {
     CERTIFICATIONS: 3,
   },
   SOCIAL_LINKS: {
-    GITHUB: 'https://github.com/ForeverLX',
+    GITHUB: 'https://github.com/CR1MS0N-Operator',
     LINKEDIN: 'https://www.linkedin.com/in/darrius-grate',
-    EMAIL: 'Darrius.G@proton.me',
+    EMAIL: 'CR1MS0N-Operator',
   },
 } as const
 

@@ -6,40 +6,40 @@ import Link from 'next/link'
 export default function ToolsSection() {
   const projects = [
     {
-      id: 'aclguard',
-      title: 'ACLGuard v2.0',
-      description: 'Advanced Active Directory ACL analysis and privilege escalation detection tool with real-time monitoring capabilities.',
-      icon: '🔐',
+      id: 'nightforge',
+      title: 'NightForge',
+      description: 'The Kali Linux of the Agentic AI age — a reproducible Omarchy-based operator workstation where red team operations meet AI agent orchestration.',
+      icon: '⚒️',
       color: 'purple',
-      tech: ['C', 'Active Directory', 'WinAPI'],
+      tech: ['Omarchy', 'Go', 'Podman'],
+      status: 'Flagship',
+      stars: 0,
+      forks: 0,
+      link: '/projects/nightforge'
+    },
+    {
+      id: 'v3il',
+      title: 'V3IL',
+      description: 'Production-grade red team infrastructure as code — multi-node WireGuard mesh with Mythic C2, automated threat scoring, and OPSEC built in.',
+      icon: '👁️',
+      color: 'purple',
+      tech: ['WireGuard', 'Mythic C2', 'Go'],
+      status: 'Active Development',
+      stars: 0,
+      forks: 0,
+      link: '/projects/v3il'
+    },
+    {
+      id: 'lant3rn',
+      title: 'Lant3rn (ACLGuard)',
+      description: 'Lightweight Active Directory permission auditor — LDAP enumeration, MITRE ATT&CK-mapped risk scoring, deterministic JSON/CSV output.',
+      icon: '🛡️',
+      color: 'purple',
+      tech: ['C', 'Active Directory', 'LDAP'],
       status: 'Active Development',
       stars: 0,
       forks: 0,
       link: '/projects/aclguard'
-    },
-    {
-      id: 'youtube-channel',
-      title: 'YouTube Channel',
-      description: 'Coming soon: deep-dive walkthroughs of offensive workflows and tooling decisions.',
-      icon: '🎬',
-      color: 'blue',
-      tech: ['Walkthroughs', 'Tradecraft', 'Tooling'],
-      status: 'Coming Soon',
-      stars: 0,
-      forks: 0,
-      link: '/projects/c2-framework'
-    },
-    {
-      id: 'reverse-engineering',
-      title: 'Reverse Engineering & Binary Exploitation',
-      description: 'Writeups and walkthroughs focused on reversing, shellcode, and exploitation fundamentals.',
-      icon: '🧩',
-      color: 'purple',
-      tech: ['GDB', 'Assembly', 'CTF Writeups'],
-      status: 'Active',
-      stars: 0,
-      forks: 0,
-      link: '/projects/linux-rootkit'
     }
   ]
 

@@ -43,7 +43,7 @@ export default function WriteupsSpotlightPost() {
           </p>
           <div className="mt-4">
             <a
-              href="https://github.com/ForeverLX/security-research"
+              href="https://github.com/CR1MS0N-Operator/security-research"
               className="text-red-400 hover:text-red-300 underline"
             >
                Open research repo →

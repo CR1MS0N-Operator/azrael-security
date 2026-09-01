@@ -1,6 +1,6 @@
 # Terminal Commands Reference
 
-This document provides a comprehensive reference for all terminal commands available in the Darrius Grate Red Team Portfolio interactive terminal.
+This document provides a comprehensive reference for all terminal commands available in the CR1MS0N-Operator Red Team Portfolio interactive terminal.
 
 ## Overview
 
@@ -20,7 +20,7 @@ The portfolio features a fully functional terminal emulator with 25+ commands, a
 **Usage**: `whoami`  
 **Output**: 
 ```
-User: ForeverLX
+User: CR1MS0N-Operator
 Role: Red Team Operator
 Location: Building the future, one exploit at a time
 Status: Currently focused on offensive security projects and writeups
@@ -185,11 +185,11 @@ Current Projects:
 **Usage**: `sudo [command]`  
 **Output**: 
 ```
-[sudo] password for ForeverLX: 
+[sudo] password for CR1MS0N-Operator: 
 Sorry, try again.
-[sudo] password for ForeverLX: 
+[sudo] password for CR1MS0N-Operator: 
 Sorry, try again.
-[sudo] password for ForeverLX: 
+[sudo] password for CR1MS0N-Operator: 
 sudo: 3 incorrect password attempts
 ```
 
@@ -239,7 +239,7 @@ The authenticity of host 'example.com (93.184.216.34)' can't be established.
 ECDSA key fingerprint is SHA256:abcd1234...
 Are you sure you want to continue connecting (yes/no/[fingerprint])? yes
 Warning: Permanently added 'example.com' to the list of known hosts.
-foreverlx@example.com's password: 
+cr1ms0n@example.com's password: 
 Permission denied, please try again.
 ```
 
@@ -253,7 +253,7 @@ Connected to example.com.
 Escape character is '^]'.
 
 Welcome to Example Server
-login: foreverlx
+login: cr1ms0n
 Password: 
 Login incorrect
 ```

@@ -75,7 +75,7 @@ export class TourMode {
   private readonly steps: TourStep[] = [
     {
       type: 'narrative',
-      narrative: `Welcome to my portfolio! I'm Darrius (ForeverLX), founder of Azrael Security. My philosophy is proactive offensive security — operating before adversaries execute. I build production-ready tools and publish research on AD attack paths, C2 infrastructure, and vulnerability research. Let me show you around.`,
+      narrative: `Welcome to my portfolio! I'm CR1MS0N-Operator, founder of Azrael Security. My philosophy is proactive offensive security — operating before adversaries execute. I build production-ready tools and publish research on AD attack paths, C2 infrastructure, and vulnerability research. Let me show you around.`,
       nextStep: 1
     },
     {

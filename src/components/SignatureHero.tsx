@@ -263,7 +263,7 @@ export default function SignatureHero() {
           style={{ y: useTransform(scrollYProgress, [0, 1], ["0%", "30%"]), opacity }}
         >
           <h2 className="text-2xl lg:text-3xl font-light text-gray-300 mb-4">
-            Offensive Security Researcher | Red Team Infrastructure · Threat Intelligence · Vulnerability Research
+            Offensive Security Researcher & Tool Developer
           </h2>
           <motion.p
             className="text-lg text-gray-400 max-w-4xl mx-auto leading-relaxed"

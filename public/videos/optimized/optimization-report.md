@@ -12,12 +12,12 @@ Generated: Tue Oct 14 10:22:49 AM PDT 2025
 
 ## Recommendations
 
-### For Sunrise (DARRIUS GRATE):
+### For Sunrise:
 - Look for warm golden/orange tones
 - Clear sun visibility
 - Smooth, professional feel
 
-### For Sunset (FOREVERLX):
+### For Sunset:
 - Look for deep oranges, purples, reds
 - Dramatic lighting
 - Cinematic quality

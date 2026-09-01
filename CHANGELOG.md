@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to the Darrius Grate Red Team Portfolio project will be documented in this file.
+All notable changes to the CR1MS0N-Operator Red Team Portfolio project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
@@ -96,9 +96,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Enhanced error logging for debugging
 
 - **Contact Information Consistency**
-  - Updated all email references to Darrius.G@proton.me
-  - Corrected Twitter handle to @DarriusGrate
-  - Updated GitHub username to ForeverLX
+  - Updated all contact references to CR1MS0N-Operator
+  - Updated GitHub username to CR1MS0N-Operator
   - Fixed all social media links
 
 - **Navigation and Links**

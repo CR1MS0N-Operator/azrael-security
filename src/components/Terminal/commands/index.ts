@@ -62,12 +62,12 @@ ${colors.yellow}Tip: Try 'sudo make me a sandwich' for a surprise!${colors.reset
 
 export function whoami(args: string[]): CommandResult {
   const output = `
-${colors.bold}${colors.blue}Darrius Grate${colors.reset} ${colors.magenta}(ForeverLX)${colors.reset}
+${colors.bold}${colors.blue}Darrius Grate${colors.reset} ${colors.magenta}(CR1MS0N-Operator)${colors.reset}
 ${colors.yellow}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━${colors.reset}
 
-${colors.purple}▸${colors.reset} Azrael Security — Independent Security Researcher
-${colors.purple}▸${colors.reset} Building Azrael Security — target Q3 2026
-${colors.purple}▸${colors.reset} Active projects: 6
+${colors.purple}▸${colors.reset} Azrael Security — Offensive Security Researcher & Tool Developer
+${colors.purple}▸${colors.reset} Building the CR1MS0N platform
+${colors.purple}▸${colors.reset} Active projects: 4
 ${colors.purple}▸${colors.reset} Published writeups: 4
 ${colors.purple}▸${colors.reset} Completed certifications: 3
 ${colors.purple}▸${colors.reset} CVE: CVE-2025-23266
@@ -83,7 +83,7 @@ ${colors.cyan}Type 'about' to learn more about my research${colors.reset}
 
 export function about(args: string[]): CommandResult {
   const output = `
-${colors.bold}${colors.purple}About Darrius Grate (ForeverLX)${colors.reset}
+${colors.bold}${colors.purple}About CR1MS0N-Operator${colors.reset}
 ${colors.yellow}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━${colors.reset}
 
 ${colors.purple}The Philosophy:${colors.reset}
@@ -109,7 +109,7 @@ development. Currently strengthening reverse engineering and vulnerability
 research skills.
 
 ${colors.cyan}Follow the work:${colors.reset}
-  ${colors.blue}GitHub${colors.reset}: github.com/ForeverLX
+  ${colors.blue}GitHub${colors.reset}: github.com/CR1MS0N-Operator
   ${colors.blue}Twitter${colors.reset}: @DarriusGrate
   ${colors.blue}LinkedIn${colors.reset}: linkedin.com/in/darrius-grate
   ${colors.blue}Site${colors.reset}: azraelsecurity.vercel.app
@@ -133,27 +133,27 @@ ${colors.blue}1. ACLGuard${colors.reset} — AD ACL risk discovery
    ${colors.purple}▸${colors.reset} Tech: C, LDAP, Active Directory
    ${colors.purple}▸${colors.reset} Purpose: AD permissions auditing & attack surface
    ${colors.purple}▸${colors.reset} Features: Risky ACE detection, mock/LDAP modes
-   ${colors.purple}▸${colors.reset} URL: github.com/ForeverLX/ACLGuard-Active-Directory-Permission-Auditor
+   ${colors.purple}▸${colors.reset} URL: github.com/CR1MS0N-Operator/ACLGuard-Active-Directory-Permission-Auditor
 
 ${colors.blue}2. Veil${colors.reset} — C2 red team infrastructure
    ${colors.purple}▸${colors.reset} Status: Active
    ${colors.purple}▸${colors.reset} Stack: WireGuard mesh, Mythic C2, NixOS
    ${colors.purple}▸${colors.reset} Features: Alpine redirector, nftables rate limiting, Cowrie honeypot
-   ${colors.purple}▸${colors.reset} URL: github.com/ForeverLX/veil
+   ${colors.purple}▸${colors.reset} URL: github.com/CR1MS0N-Operator/veil
 
 ${colors.blue}3. NightForge${colors.reset} — Arch Linux workstation
    ${colors.purple}▸${colors.reset} Status: Active
    ${colors.purple}▸${colors.reset} Stack: Niri compositor, Quickshell UI, Matugen theming
-   ${colors.purple}▸${colors.reset} URL: github.com/ForeverLX/nightforge
+   ${colors.purple}▸${colors.reset} URL: github.com/CR1MS0N-Operator/nightforge
 
 ${colors.blue}4. security-research${colors.reset} — Vulnerability research
    ${colors.purple}▸${colors.reset} Status: Active (CVE-2025-23266)
    ${colors.purple}▸${colors.reset} Focus: Container boundaries, OCI hooks, GPU multi-tenant
-   ${colors.purple}▸${colors.reset} URL: github.com/ForeverLX/security-research
+   ${colors.purple}▸${colors.reset} URL: github.com/CR1MS0N-Operator/security-research
 
 ${colors.blue}5. Azrael Security${colors.reset} — This portfolio
    ${colors.purple}▸${colors.reset} Status: Active
-   ${colors.purple}▸${colors.reset} URL: github.com/ForeverLX/azrael-security
+   ${colors.purple}▸${colors.reset} URL: github.com/CR1MS0N-Operator/azrael-security
 
 ${colors.blue}6. euphrates${colors.reset} — CVE research pipeline (local)
    ${colors.purple}▸${colors.reset} Status: Active Development
@@ -225,10 +225,10 @@ Open to:
   ${colors.purple}•${colors.reset} Conference talks
 
 ${colors.purple}Contact Methods:${colors.reset}
-  ${colors.blue}Email${colors.reset}:    Darrius.G@proton.me
+  ${colors.blue}Email${colors.reset}:    CR1MS0N-Operator
   ${colors.blue}Twitter${colors.reset}:  @DarriusGrate
   ${colors.blue}LinkedIn${colors.reset}: linkedin.com/in/darrius-grate
-  ${colors.blue}GitHub${colors.reset}:   github.com/ForeverLX
+  ${colors.blue}GitHub${colors.reset}:   github.com/CR1MS0N-Operator
 
 ${colors.cyan}Type 'projects' to see my work${colors.reset}
 ${colors.cyan}Or visit /contact on the site to send a message${colors.reset}
@@ -272,17 +272,17 @@ ${colors.purple}███████║   ██║   ██████╔╝�
 ${colors.purple}██╔══██║   ██║   ██╔══██╗██╔══██║██╔══╝  ██║     
 ${colors.purple}██║  ██║   ██║   ██║  ██║██║  ██║███████╗██████╗
 ${colors.purple}╚═╝  ╚═╝   ╚═╝   ╚═╝  ╚═╝╚═╝  ╚═╝╚══════╝╚═════╝
-${colors.bold}${colors.blue}Darrius Grate (ForeverLX)${colors.reset}
+${colors.bold}${colors.blue}CR1MS0N-Operator${colors.reset}
 ${colors.yellow}────────────────────────────────────────────${colors.reset}
 ${colors.magenta}OS:${colors.reset} Arch Linux x86_64
-${colors.magenta}Kernel:${colors.reset} Linux 7.0.9-zen1-1-zen
+${colors.magenta}Kernel:${colors.reset} Linux (Arch)
 ${colors.magenta}Uptime:${colors.reset} WireGuard mesh online
 ${colors.magenta}Shell:${colors.reset} Portfolio Terminal v1.0
 ${colors.magenta}Specialization:${colors.reset} AD Security, Vuln Research, C2 Infrastructure
 ${colors.magenta}Languages:${colors.reset} C, Python, Go, Bash
 ${colors.magenta}Current Build:${colors.reset} Writeups + Reverse Engineering
-${colors.magenta}Status:${colors.reset} Independent Security Research
-${colors.magenta}GitHub:${colors.reset} github.com/ForeverLX
+${colors.magenta}Status:${colors.reset} Offensive Security Research & Tool Development
+${colors.magenta}GitHub:${colors.reset} github.com/CR1MS0N-Operator
 ${colors.magenta}Site:${colors.reset} azraelsecurity.vercel.app
 `;
 
@@ -334,12 +334,11 @@ export function history(args: string[]): CommandResult {
 export function ps(args: string[]): CommandResult {
   const output = `
 ${colors.magenta}USER       PID  %CPU  %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND${colors.reset}
-${colors.purple}darrius   1337  35.0  18.0  2048M  512M pts/0    R+   Sep01   92:14 aclguard --ad-auditor --ace-detection${colors.reset}
-${colors.purple}darrius   2048  28.0  15.0  1536M  384M pts/1    S+   Sep15   76:23 veil-c2 --wireguard-mesh --mythic${colors.reset}
-${colors.purple}darrius   3141  20.0  12.0  1024M  256M pts/2    S+   Oct01   58:10 security-research --oci-hooks --container${colors.reset}
-${colors.white}darrius   4096  12.0   8.0   768M  128M pts/3    I    Sep20   31:45 nightforge --niri --quickshell${colors.reset}
-${colors.white}darrius   5926   5.0   4.0   512M   64M pts/4    S    Oct10   14:22 euphrates --cve-pipeline --llm-triage${colors.reset}
-${colors.white}darrius   7777   3.0   2.0   256M   32M pts/5    I    Oct15    6:18 portfolio-site --astro --react${colors.reset}
+${colors.purple}darrius   1337  35.0  18.0  2048M  512M pts/0    R+   Sep01   92:14 lant3rn --ad-auditor --ace-detection${colors.reset}
+${colors.purple}darrius   2048  28.0  15.0  1536M  384M pts/1    S+   Sep15   76:23 v3il --wireguard-mesh --mythic${colors.reset}
+${colors.purple}darrius   3141  20.0  12.0  1024M  256M pts/2    S+   Oct01   58:10 nightforge --omarchy --harnessd${colors.reset}
+${colors.white}darrius   4096  12.0   8.0   768M  128M pts/3    I    Sep20   31:45 c4 --mythic --sliver${colors.reset}
+${colors.white}darrius   7777   3.0   2.0   256M   32M pts/4    I    Oct15    6:18 portfolio-site --next.js --react${colors.reset}
 `;
 
   return { output };

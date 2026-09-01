@@ -1,6 +1,6 @@
 # Performance Documentation
 
-This document outlines the performance architecture, optimization strategies, and monitoring approach for the Darrius Grate Red Team Portfolio.
+This document outlines the performance architecture, optimization strategies, and monitoring approach for the CR1MS0N-Operator Red Team Portfolio.
 
 ## Performance Budgets
 

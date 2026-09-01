@@ -31,7 +31,7 @@ export const mitreCoverage: MitreTechnique[] = [
         name: 'ACLGuard',
         capability: 'Automated LDAP enumeration of all domain accounts',
         implementation: 'automated',
-        githubLink: 'https://github.com/ForeverLX/aclguard-v2',
+        githubLink: 'https://github.com/CR1MS0N-Operator/aclguard-v2',
         blogLink: '/research/ad-enumeration'
       }
     ],
@@ -55,7 +55,7 @@ export const mitreCoverage: MitreTechnique[] = [
         name: 'ACLGuard',
         capability: 'Automated Kerberoasting: SPN enumeration, TGS request, hash extraction',
         implementation: 'automated',
-        githubLink: 'https://github.com/ForeverLX/aclguard-v2',
+        githubLink: 'https://github.com/CR1MS0N-Operator/aclguard-v2',
         blogLink: '/research/kerberoasting-automation'
       }
     ],
@@ -78,7 +78,7 @@ export const mitreCoverage: MitreTechnique[] = [
         name: 'ACLGuard',
         capability: 'Automated AS-REP Roasting: Identify accounts with preauth disabled, request AS-REP, crack offline',
         implementation: 'automated',
-        githubLink: 'https://github.com/ForeverLX/aclguard-v2'
+        githubLink: 'https://github.com/CR1MS0N-Operator/aclguard-v2'
       }
     ],
     detectionOpportunities: [
@@ -100,7 +100,7 @@ export const mitreCoverage: MitreTechnique[] = [
         name: 'ACLGuard',
         capability: 'Automated DCSync: Exploit replication rights to dump NTLM hashes including KRBTGT',
         implementation: 'automated',
-        githubLink: 'https://github.com/ForeverLX/aclguard-v2'
+        githubLink: 'https://github.com/CR1MS0N-Operator/aclguard-v2'
       }
     ],
     detectionOpportunities: [
@@ -122,7 +122,7 @@ export const mitreCoverage: MitreTechnique[] = [
         name: 'ACLGuard',
         capability: 'Golden Ticket generation after DCSync obtains KRBTGT hash',
         implementation: 'automated',
-        githubLink: 'https://github.com/ForeverLX/aclguard-v2'
+        githubLink: 'https://github.com/CR1MS0N-Operator/aclguard-v2'
       }
     ],
     detectionOpportunities: [

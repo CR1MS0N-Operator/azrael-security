@@ -249,7 +249,7 @@ export default function LiveGitHubStats() {
         <p className="text-gray-500 text-xs">
           Data updates every 5 minutes • 
           <a 
-            href="https://github.com/ForeverLX" 
+            href="https://github.com/CR1MS0N-Operator" 
             target="_blank" 
             rel="noopener noreferrer"
             className="text-red-400 hover:text-red-300 ml-1"

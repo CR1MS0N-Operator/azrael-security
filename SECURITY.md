@@ -1,6 +1,6 @@
 # Security Considerations
 
-This document outlines the security architecture, threat model, and defensive measures implemented in the Darrius Grate Red Team Portfolio.
+This document outlines the security architecture, threat model, and defensive measures implemented in the CR1MS0N-Operator Red Team Portfolio.
 
 ## Security Architecture
 
@@ -217,7 +217,7 @@ This is a static portfolio site with no authentication requirements. All content
 
 If you discover a security vulnerability in this portfolio, please report it responsibly:
 
-**Email**: Darrius.G@proton.me  
+**Contact**: [GitHub Issues](https://github.com/CR1MS0N-Operator/azrael-security/issues)  
 **Expected Response Time**: 48 hours  
 **Disclosure Policy**: 90-day coordinated disclosure
 
@@ -227,4 +227,4 @@ Please do not publicly disclose security issues until we've had a chance to addr
 
 **Document Version**: 1.0  
 **Last Updated**: January 18, 2025  
-**Next Review**: April 18, 2025
+**Next Review**: September 2026

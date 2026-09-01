@@ -1,6 +1,6 @@
 # Portfolio Architecture Documentation
 
-This document explains the technical architecture, design decisions, and trade-offs made in building the Darrius Grate Red Team Portfolio.
+This document explains the technical architecture, design decisions, and trade-offs made in building the CR1MS0N-Operator Red Team Portfolio.
 
 ## Overview
 
@@ -408,5 +408,5 @@ User → Contact Form → Formspree API → Email Notification
 
 **Document Version**: 1.0  
 **Last Updated**: January 18, 2025  
-**Author**: Darrius Grate  
+**Author**: CR1MS0N-Operator  
 **Next Review**: Major feature additions or framework updates

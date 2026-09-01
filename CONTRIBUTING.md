@@ -1,6 +1,6 @@
 # Contributing to Red Team Portfolio
 
-Thank you for your interest in contributing to the Darrius Grate Red Team Portfolio! This document provides guidelines for contributing to this project.
+Thank you for your interest in contributing to the CR1MS0N-Operator Red Team Portfolio! This document provides guidelines for contributing to this project.
 
 ## Table of Contents
 
@@ -51,7 +51,7 @@ This project adheres to a code of conduct that ensures a welcoming environment f
    ```
 3. Add the upstream repository:
    ```bash
-   git remote add upstream https://github.com/ForeverLX/red-team-portfolio.git
+    git remote add upstream https://github.com/CR1MS0N-Operator/azrael-security.git
    ```
 
 ## Development Setup
@@ -358,7 +358,7 @@ While not currently enforced, consider adding tests for:
 
 If you discover a security vulnerability, please report it responsibly:
 
-**Email**: Darrius.G@proton.me  
+**Contact**: [GitHub Issues](https://github.com/CR1MS0N-Operator/azrael-security/issues)  
 **Subject**: Security Vulnerability Report  
 **Response Time**: 48 hours
 
@@ -407,7 +407,7 @@ When making changes that affect:
 
 - **GitHub Issues**: For bug reports and feature requests
 - **Discussions**: For questions and general discussion
-- **Email**: Darrius.G@proton.me for private matters
+- **GitHub Issues**: For private matters
 
 ### Resources
 

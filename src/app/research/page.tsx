@@ -5,6 +5,13 @@ import Link from 'next/link'
 
 const researchTopics = [
   {
+    title: 'Container Boundary Research',
+    description: 'CVE-2025-23266 — OCI hook isolation failures in the NVIDIA Container Toolkit. Flagship research into container boundary weaknesses and escape vectors.',
+    tags: ['CVE-2025-23266', 'Container Security', 'NVIDIA'],
+    href: '/research/ad-attack-paths',
+    featured: true,
+  },
+  {
     title: 'Active Directory Security Research',
     description: 'Detailed analysis of Active Directory attack vectors, defensive techniques, and tool development insights.',
     tags: ['AD Security', 'Attack Paths', 'Defense'],

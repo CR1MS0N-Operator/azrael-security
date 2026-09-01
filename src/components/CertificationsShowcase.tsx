@@ -29,14 +29,18 @@ const certifications = [
 ]
 
 const inProgress = [
-  'MCRTA (Multi-Cloud Red Team Analyst)',
   'CRTA (Certified Red Team Analyst)',
+  'ROPS-RT1 (Red Team Operator Specialist)',
   'CRT-ID (Red Team Infra Dev)',
+]
+
+const planned = [
+  'MCRTA (Multi-Cloud Red Team Analyst)',
+  'OCO-AI (Offensive Cyber Operations with AI)',
   'BTF (Blue Team Fundamentals)',
   'PTF (Purple Teaming Fundamentals)',
   'CPIA (Process Injection Analyst)',
   'CRT-COI (CredOps Infiltrator)',
-  'CWSE (Certified Web Security Expert)'
 ]
 
 export default function CertificationsShowcase() {
@@ -116,7 +120,7 @@ export default function CertificationsShowcase() {
             transition={{ duration: 0.8, delay: 0.1 }}
             viewport={{ once: true }}
           >
-            <h3 className="text-xl font-semibold text-white mb-4">In Progress (8)</h3>
+            <h3 className="text-xl font-semibold text-white mb-4">In Progress ({inProgress.length})</h3>
             <ul className="space-y-2 text-gray-300">
               {inProgress.map((item) => (
                 <li key={item} className="flex items-start">
@@ -125,6 +129,19 @@ export default function CertificationsShowcase() {
                 </li>
               ))}
             </ul>
+            {planned.length > 0 && (
+              <>
+                <h3 className="text-xl font-semibold text-white mt-6 mb-4">Planned ({planned.length})</h3>
+                <ul className="space-y-2 text-gray-300">
+                  {planned.map((item) => (
+                    <li key={item} className="flex items-start">
+                      <span className="text-gray-500 mr-2">•</span>
+                      <span className="text-gray-400">{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
             <p className="text-gray-500 text-sm mt-6">
               All in-progress coursework is from CyberWarfare Labs.
             </p>

@@ -130,10 +130,10 @@ export default function ContactSection() {
                   <div>
                     <p className="text-white font-medium">Email</p>
                     <a 
-                      href="mailto:Darrius.G@proton.me"
+                      href="mailto:CR1MS0N-Operator"
                       className="text-gray-300 hover:text-[#8B6FEF] transition-colors duration-200"
                     >
-                      Darrius.G@proton.me
+                      CR1MS0N-Operator
                     </a>
                   </div>
                 </div>
@@ -147,12 +147,12 @@ export default function ContactSection() {
                   <div>
                     <p className="text-white font-medium">GitHub</p>
                     <a 
-                      href="https://github.com/ForeverLX"
+                     href="https://github.com/CR1MS0N-Operator"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-gray-300 hover:text-[#8B6FEF] transition-colors duration-200"
                     >
-                      github.com/ForeverLX
+                      github.com/CR1MS0N-Operator
                     </a>
                   </div>
                 </div>

@@ -26,7 +26,7 @@ module.exports = {
         'sunrise-yellow': '#f7931e',
         'sunrise-pink': '#ff9a9e',
         
-        // Sunset gradient colors (FOREVERLX)
+        // Sunset gradient colors (CR1MS0N-Operator)
         'sunset-red': '#ff0040',
         'sunset-purple': '#8b3a8b',
         'sunset-navy': '#1a1f3a',

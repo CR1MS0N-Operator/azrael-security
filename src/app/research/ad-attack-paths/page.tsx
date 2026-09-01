@@ -139,7 +139,7 @@ python3 MultiRelay.py -t target-ip -u ALL`
     {
       title: "Reverse Engineering Notes",
       excerpt: "Writeups focused on reversing patterns, tooling, and verification steps.",
-      date: "Feb 2026",
+      date: "Aug 2025",
       readTime: "3 min",
       tags: ["Reverse Engineering", "Writeups"]
     },
@@ -707,8 +707,8 @@ python3 MultiRelay.py -t target-ip -u ALL`
                     <span className="text-xl">👨‍💻</span>
                   </div>
                   <div>
-                    <h4 className="text-sm font-semibold text-white">Darrius Grate</h4>
-                    <p className="text-xs text-gray-400">Red Team Security Researcher</p>
+                    <h4 className="text-sm font-semibold text-white">CR1MS0N-Operator</h4>
+                    <p className="text-xs text-gray-400">Offensive Security Researcher & Tool Developer</p>
                   </div>
                 </div>
               </div>
