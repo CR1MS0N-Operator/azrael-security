@@ -6,6 +6,18 @@ Guidance for AI coding agents working in this repository.
 
 Portfolio website for CR1MS0N-Operator / Azrael Security. Built with Next.js, deployed to Vercel.
 
+## Language policy (operator rule, 2026-11-01, decision #289)
+
+Only Rust, Go and C/C++ ship first-party software:
+
+- **Big projects** — services, long-lived programs, substantial internal logic → **Rust**, as much as possible.
+- **Tools and scripts** — first-party CLIs, gates, helpers → **Go**, standard library only.
+- **C/C++** — only when a measurement shows a drastic difference; never a default, never a preference.
+
+**No tier applies — this repo is a Next.js/TypeScript website rendered in a browser, not shipped software.** The `TypeScript throughout` claim above conflicts with the ruling and is kept for a Lead decision.
+
+Authority: decision #289 and `~/Documents/ai-lab-vault/AGENTS.md` § "Language policy". Open point: existing shell glue is thin operator glue, not software, and stays until touched.
+
 ## Commands
 
 ```bash
