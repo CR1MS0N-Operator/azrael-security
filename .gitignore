@@ -2,6 +2,10 @@
 .*
 !/.gitignore
 !/.gitattributes
+# Workflows must be tracked: the `.*` rule above hid .github entirely, which is
+# why this repository had no CI. Unignoring the directory is enough - files
+# inside it do not start with a dot.
+!/.github/
 
 # Node.js
 node_modules/
