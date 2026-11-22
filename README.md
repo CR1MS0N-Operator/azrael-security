@@ -99,7 +99,7 @@ Expand any technique for automation level, associated tooling, and MITRE ATT&CK 
 
 ### Prerequisites
 
-- Node.js 18+
+- Node.js 26
 - npm (or your preferred package manager)
 
 ### Setup
