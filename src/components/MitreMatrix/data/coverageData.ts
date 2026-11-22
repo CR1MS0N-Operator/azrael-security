@@ -17,6 +17,9 @@ export interface ToolCoverage {
   blogLink?: string
 }
 
+const ACLGUARD_REPO_URL = 'https://github.com/CR1MS0N-Operator/Lant3rn'
+const ACLGUARD_DOCS_PATH = '/projects/aclguard'
+
 // Red Team Operations Toolkit Coverage
 export const mitreCoverage: MitreTechnique[] = [
   // DISCOVERY
@@ -31,8 +34,8 @@ export const mitreCoverage: MitreTechnique[] = [
         name: 'ACLGuard',
         capability: 'Automated LDAP enumeration of all domain accounts',
         implementation: 'automated',
-        githubLink: 'https://github.com/CR1MS0N-Operator/aclguard-v2',
-        blogLink: '/research/ad-enumeration'
+        githubLink: ACLGUARD_REPO_URL,
+        blogLink: ACLGUARD_DOCS_PATH
       }
     ],
     detectionOpportunities: [
@@ -55,8 +58,8 @@ export const mitreCoverage: MitreTechnique[] = [
         name: 'ACLGuard',
         capability: 'Automated Kerberoasting: SPN enumeration, TGS request, hash extraction',
         implementation: 'automated',
-        githubLink: 'https://github.com/CR1MS0N-Operator/aclguard-v2',
-        blogLink: '/research/kerberoasting-automation'
+        githubLink: ACLGUARD_REPO_URL,
+        blogLink: ACLGUARD_DOCS_PATH
       }
     ],
     detectionOpportunities: [
@@ -78,7 +81,7 @@ export const mitreCoverage: MitreTechnique[] = [
         name: 'ACLGuard',
         capability: 'Automated AS-REP Roasting: Identify accounts with preauth disabled, request AS-REP, crack offline',
         implementation: 'automated',
-        githubLink: 'https://github.com/CR1MS0N-Operator/aclguard-v2'
+        githubLink: ACLGUARD_REPO_URL
       }
     ],
     detectionOpportunities: [
@@ -100,7 +103,7 @@ export const mitreCoverage: MitreTechnique[] = [
         name: 'ACLGuard',
         capability: 'Automated DCSync: Exploit replication rights to dump NTLM hashes including KRBTGT',
         implementation: 'automated',
-        githubLink: 'https://github.com/CR1MS0N-Operator/aclguard-v2'
+        githubLink: ACLGUARD_REPO_URL
       }
     ],
     detectionOpportunities: [
@@ -122,7 +125,7 @@ export const mitreCoverage: MitreTechnique[] = [
         name: 'ACLGuard',
         capability: 'Golden Ticket generation after DCSync obtains KRBTGT hash',
         implementation: 'automated',
-        githubLink: 'https://github.com/CR1MS0N-Operator/aclguard-v2'
+        githubLink: ACLGUARD_REPO_URL
       }
     ],
     detectionOpportunities: [
