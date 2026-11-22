@@ -1,26 +1,7 @@
 import type { Metadata, Viewport } from 'next'
-import { Cinzel, Playfair_Display, Parisienne } from 'next/font/google'
 import './globals.css'
 import SimpleLayout from '@/components/SimpleLayout'
 import GoogleAnalytics from '@/components/GoogleAnalytics'
-
-const cinzel = Cinzel({ 
-  subsets: ['latin'],
-  weight: ['400', '600'],
-  variable: '--font-cinzel'
-})
-
-const playfair = Playfair_Display({
-  subsets: ['latin'],
-  weight: ['400', '600', '700'],
-  variable: '--font-playfair'
-})
-
-const parisienne = Parisienne({
-  subsets: ['latin'],
-  weight: ['400'],
-  variable: '--font-parisienne'
-})
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_BASE_URL || 'https://azraelsecurity.vercel.app'),
@@ -72,7 +53,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className="dark">
-      <body className={`antialiased ${cinzel.variable} ${playfair.variable} ${parisienne.variable}`}>
+      <body className="antialiased">
         <GoogleAnalytics />
         <SimpleLayout>
           {children}
