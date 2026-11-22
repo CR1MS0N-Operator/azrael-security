@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next'
+import { headers } from 'next/headers'
 import { Cinzel, Playfair_Display, Parisienne } from 'next/font/google'
 import './globals.css'
 import SimpleLayout from '@/components/SimpleLayout'
@@ -65,15 +66,16 @@ export const viewport: Viewport = {
   initialScale: 1,
 }
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode
 }) {
+  const nonce = (await headers()).get('x-nonce') ?? undefined
   return (
     <html lang="en" className="dark">
       <body className={`antialiased ${cinzel.variable} ${playfair.variable} ${parisienne.variable}`}>
-        <GoogleAnalytics />
+        <GoogleAnalytics nonce={nonce} />
         <SimpleLayout>
           {children}
         </SimpleLayout>

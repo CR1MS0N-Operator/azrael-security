@@ -34,10 +34,8 @@ const nextConfig = {
             key: 'Permissions-Policy',
             value: 'camera=(), microphone=(), geolocation=()',
           },
-          {
-            key: 'Content-Security-Policy',
-            value: "default-src 'self'; script-src 'self' 'unsafe-eval' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://api.github.com https://formspree.io https://www.google-analytics.com; media-src 'self';",
-          },
+          // Content-Security-Policy is set per-request in src/middleware.ts
+          // so script-src can carry a fresh nonce.
         ],
       },
     ];
