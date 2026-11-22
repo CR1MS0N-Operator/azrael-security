@@ -155,17 +155,17 @@ export default function AboutPage() {
                   <div>
                     <h3 className="text-xl font-semibold text-white mb-4">In Progress</h3>
                     <ul className="space-y-2 text-gray-300">
-                      <li className="text-sm md:text-base break-all">• CRTA — Certified Red Team Analyst (CyberWarfare Labs)</li>
-                      <li className="text-sm md:text-base break-all">• ROPS-RT1 — Red Team Operator Specialist (Rogue Labs)</li>
-                      <li className="text-sm md:text-base break-all">• CRT-ID — Red Team Infra Developer (CyberWarfare Labs)</li>
+                      <li className="text-sm md:text-base text-balance">• CRTA — Certified Red Team Analyst (CyberWarfare Labs)</li>
+                      <li className="text-sm md:text-base text-balance">• ROPS-RT1 — Red Team Operator Specialist (Rogue Labs)</li>
+                      <li className="text-sm md:text-base text-balance">• CRT-ID — Red Team Infra Developer (CyberWarfare Labs)</li>
                     </ul>
                   </div>
                   <div>
                     <h3 className="text-xl font-semibold text-white mb-4">Completed</h3>
                     <ul className="space-y-2 text-gray-300">
-                      <li className="text-sm md:text-base break-all">• Active Directory Red Team Specialist (CyberWarfare Labs)</li>
-                      <li className="text-sm md:text-base break-all">• Certified Associate Penetration Tester (HackViser)</li>
-                      <li className="text-sm md:text-base break-all">• Certified Offensive Security Junior (RedTeam Ops)</li>
+                      <li className="text-sm md:text-base text-balance">• Active Directory Red Team Specialist (CyberWarfare Labs)</li>
+                      <li className="text-sm md:text-base text-balance">• Certified Associate Penetration Tester (HackViser)</li>
+                      <li className="text-sm md:text-base text-balance">• Certified Offensive Security Junior (RedTeam Ops)</li>
                     </ul>
                   </div>
                 </div>
