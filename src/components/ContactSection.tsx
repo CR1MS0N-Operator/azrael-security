@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion'
 import { useState } from 'react'
+import { CONTENT_CONFIG } from '@/lib/constants'
 
 export default function ContactSection() {
   const [formData, setFormData] = useState({
@@ -130,10 +131,10 @@ export default function ContactSection() {
                   <div>
                     <p className="text-white font-medium">Email</p>
                     <a 
-                      href="mailto:CR1MS0N-Operator"
+                      href={`mailto:${CONTENT_CONFIG.SOCIAL_LINKS.EMAIL}`}
                       className="text-gray-300 hover:text-[#8B6FEF] transition-colors duration-200"
                     >
-                      CR1MS0N-Operator
+                      {CONTENT_CONFIG.SOCIAL_LINKS.EMAIL}
                     </a>
                   </div>
                 </div>
