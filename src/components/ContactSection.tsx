@@ -2,6 +2,8 @@
 
 import { motion } from 'framer-motion'
 import { useState } from 'react'
+import { CONTENT_CONFIG } from '@/lib/constants'
+import MotionLink from './MotionLink'
 
 export default function ContactSection() {
   const [formData, setFormData] = useState({
@@ -93,10 +95,8 @@ export default function ContactSection() {
           transition={{ duration: 0.8, delay: 0.3 }}
           viewport={{ once: true }}
         >
-          <motion.button
-            onClick={() => {
-              window.location.href = '/contact'
-            }}
+          <MotionLink
+            href="/contact"
             className="inline-flex items-center space-x-2 px-8 py-4 bg-[#8B6FEF] text-white font-medium rounded-lg hover:bg-[#7A5FE0] transition-colors duration-200"
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
@@ -105,7 +105,7 @@ export default function ContactSection() {
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
             </svg>
-          </motion.button>
+          </MotionLink>
         </motion.div>
         
         <div className="grid md:grid-cols-2 gap-12 max-w-4xl mx-auto">
@@ -130,10 +130,10 @@ export default function ContactSection() {
                   <div>
                     <p className="text-white font-medium">Email</p>
                     <a 
-                      href="mailto:CR1MS0N-Operator"
+                      href={`mailto:${CONTENT_CONFIG.SOCIAL_LINKS.EMAIL}`}
                       className="text-gray-300 hover:text-[#8B6FEF] transition-colors duration-200"
                     >
-                      CR1MS0N-Operator
+                      {CONTENT_CONFIG.SOCIAL_LINKS.EMAIL}
                     </a>
                   </div>
                 </div>

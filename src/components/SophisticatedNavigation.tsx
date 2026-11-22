@@ -76,7 +76,7 @@ export default function SophisticatedNavigation() {
               onClick={() => handleNavClick({ name: 'Home', href: '/', section: '#home' })}
               className="hover:opacity-80 transition-opacity"
             >
-              <TwoTreesLogo size="navigation" variant="transparent" />
+              <TwoTreesLogo size="navigation" variant="transparent" className="max-sm:w-[180px]" />
             </button>
           </motion.div>
 

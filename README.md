@@ -1,198 +1,116 @@
-# Azrael Security — Below the Abstraction
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/banner-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/banner-light.svg">
+  <img src="docs/assets/banner-light.svg" alt="Azrael Security — Below the abstraction." width="1200">
+</picture>
 
-> Offensive security research, red team infrastructure, and vulnerability analysis.
-> Personal portfolio of **CR1MS0N-Operator**, built with Next.js and Tailwind CSS.
-> This site is the **public-facing presence of Azrael Security**, which builds the
-> CR1MS0N continuous adversarial validation platform.
+# Azrael Security
 
-[![Next.js](https://img.shields.io/badge/Next.js-14.2.33-black?style=flat-square&logo=next.js)](https://nextjs.org/)
-[![React](https://img.shields.io/badge/React-18-61DAFB?style=flat-square&logo=react)](https://react.dev/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5-blue?style=flat-square&logo=typescript)](https://www.typescriptlang.org/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind-3.4.1-38B2AC?style=flat-square&logo=tailwind-css)](https://tailwindcss.com/)
-[![MIT License](https://img.shields.io/badge/License-MIT-green?style=flat-square)](LICENSE)
+**The public portfolio of [Darrius Grate / `@CR1MS0N-Operator`](https://github.com/CR1MS0N-Operator).**
 
-[![GitHub last commit](https://img.shields.io/github/last-commit/CR1MS0N-Operator/azrael-security?style=flat-square)](https://github.com/CR1MS0N-Operator/azrael-security)
-[![GitHub code size](https://img.shields.io/github/languages/code-size/CR1MS0N-Operator/azrael-security?style=flat-square)](https://github.com/CR1MS0N-Operator/azrael-security)
-[![GitHub stars](https://img.shields.io/github/stars/CR1MS0N-Operator/azrael-security?style=social)](https://github.com/CR1MS0N-Operator/azrael-security)
+Offensive security research, operator tooling, and the systems behind them. This repository builds the portfolio site: a place to explore the work through technical writeups, an interactive terminal, and a MITRE ATT&CK coverage explorer.
 
----
+[Visit the site](https://azraelsecurity.vercel.app) · [Read the raw research](https://github.com/CR1MS0N-Operator/security-research) · [Run locally](#run-locally) · [Architecture](docs/ARCHITECTURE.md)
 
-## Live Site
+## Explore the work
 
-**Production:** [azraelsecurity.vercel.app](https://azraelsecurity.vercel.app)
+### 01 / [Research & projects](https://azraelsecurity.vercel.app/research)
 
----
+Container boundary analysis, Active Directory security, and low-level systems research, alongside the tools built to investigate them. Browse the [project portfolio](https://azraelsecurity.vercel.app/projects) for the engineering side.
 
-## CR1MS0N Continuous Adversarial Validation
+The [security-research repository](https://github.com/CR1MS0N-Operator/security-research) is the source of record for raw findings and supporting material. Azrael Security is the public presentation layer, not the research archive or the tools' documentation.
 
-This portfolio is the **public representation of Azrael Security**, which develops the
-[CR1MS0N continuous adversarial validation platform](https://github.com/CR1MS0N-Operator/veil).
-CR1MS0N turns attack-surface research into a standing validation loop — *exposure is
-continuously validated, not tested point-in-time*:
+### 02 / [Interactive terminal](https://azraelsecurity.vercel.app)
 
-| Platform component | Role |
-|---|---|
-| [NightForge](https://github.com/CR1MS0N-Operator/nightforge) | **Measurement + mobilization layer** — turns findings into proposals, gates, and measured benefit |
-| [Veil](https://github.com/CR1MS0N-Operator/veil) | **Validation substrate** — homelab infrastructure that continuously discovers, attacks, and scores operator-owned exposure |
-| [C4](https://github.com/CR1MS0N-Operator/c4) | **Validation engine** |
-| [Lantern](https://github.com/CR1MS0N-Operator/ACLGuard-Active-Directory-Permission-Auditor) | **Identity exposure validation** |
+Explore the portfolio from a browser terminal. Start with `help`, follow `tour`, or use `projects` to navigate the work. Built-in attack simulations are educational walkthroughs inside the site.
 
-This site showcases the research, techniques, and strategy behind that platform; the
-[security-research corpus](https://github.com/CR1MS0N-Operator/security-research) publishes
-the underlying findings. It is a personal portfolio — not platform documentation — and
-represents Azrael Security's work publicly.
+![Azrael Security homepage with its interactive portfolio terminal](public/screenshots/homepage-terminal.png)
 
----
+[Terminal command reference](docs/TERMINAL-COMMANDS.md)
 
-## About
+### 03 / MITRE ATT&CK explorer
 
-Azrael Security is a build-first offensive security portfolio. The site documents a
-proactive research philosophy — *operating before adversaries execute* — with a focus on:
+Inspect the portfolio's technique-to-tool mappings, filter by coverage, and open technique details with links to MITRE's documentation.
 
-- **Red team infrastructure** — evasive C2 implants, WireGuard mesh, Mythic C2
-- **Active Directory** — attack path mapping and defensive analysis
-- **Container boundary analysis** — CVE-2025-23266 research
-- **Vulnerability research** — kernel exploitation and low-level systems analysis
+<details>
+<summary>See the coverage explorer</summary>
 
-## Highlights
+![MITRE ATT&CK explorer showing technique coverage and filters](public/screenshots/mitre-matrix.png)
 
-### Interactive Terminal
-![Interactive Terminal](public/screenshots/homepage-terminal.png)
+![Expanded technique card showing associated tooling and automation coverage](public/screenshots/mitre-technique-detail.png)
 
-A full-featured in-browser terminal with 20+ commands — `help`, `about`, `projects`,
-`skills`, `contact`, `whoami`, `tour`, `attack-sim`, `fastfetch`, `grep`, and more —
-plus a guided tour and attack simulations (Kerberoasting, Golden Ticket, AS-REP
-Roasting, DCSync), command history, and easter eggs.
+</details>
 
-### MITRE ATT&CK Coverage Matrix
-![MITRE ATT&CK Matrix](public/screenshots/mitre-matrix.png)
+## Part of the same toolkit
 
-Interactive visualization of 5 techniques mapped to tooling coverage, with
-proficiency-level filtering (Full / Partial / None) and canonical MITRE documentation links.
+The workstation, the control plane, and the public record of the work.
 
-### Technique Detail
-![Technique Detail](public/screenshots/mitre-technique-detail.png)
+| Project | Role |
+| --- | --- |
+| [NightForge](https://github.com/CR1MS0N-Operator/nightforge) | Reproducible operator workstation and AI agent orchestration environment. |
+| [C4](https://github.com/CR1MS0N-Operator/c4) | CLI for managing C2 infrastructure in adversary-emulation environments. |
+| **[Azrael Security](https://azraelsecurity.vercel.app)** | **Public portfolio, research presentation, and interactive exploration.** |
 
-Expand any technique for automation level, associated tooling, and MITRE ATT&CK integration.
+For Active Directory permission auditing, see [Lant3rn](https://github.com/CR1MS0N-Operator/Lant3rn). For the broader project index, see the [operator profile](https://github.com/CR1MS0N-Operator).
 
-## Features
+## Run locally
 
-- **Interactive terminal** — 20+ commands, guided tour, attack simulations, easter eggs, command history
-- **MITRE ATT&CK matrix** — 5 mapped techniques with coverage filtering and external references
-- **Live GitHub stats** — commit activity and profile metrics via the GitHub API
-- **Video background system** — optimized sunrise/sunset intro and homepage videos
-- **Research-driven content** — projects, writeups, certifications, and tooling pages
-- **Accessibility & responsiveness** — ARIA labels, keyboard navigation, mobile-first layout
-
-## Tech Stack
-
-| Layer | Technology |
-|---|---|
-| Framework | Next.js 14 (App Router), React 18, TypeScript 5 |
-| Styling | Tailwind CSS 3.4, PostCSS |
-| Terminal | xterm.js 5.5 (with fit + web-links addons) |
-| Animation | Framer Motion 11 |
-| Content | MDX (`@next/mdx`, `next-mdx-remote`) |
-| Integrations | Formspree (contact), Google Analytics 4 |
-
-## Getting Started
-
-### Prerequisites
-
-- Node.js 18+
-- npm (or your preferred package manager)
-
-### Setup
+Use **Node.js 26** and npm, matching the repository's [runtime requirement](package.json) and [build workflow](.github/workflows/build.yml).
 
 ```bash
-# 1. Clone the repository
-git clone git@github.com:CR1MS0N-Operator/azrael-security.git
+git clone https://github.com/CR1MS0N-Operator/azrael-security.git
 cd azrael-security
-
-# 2. Install dependencies
-npm install
-
-# 3. Configure environment variables
-cp .env.example .env.local
-#  → fill in your values (see below)
-
-# 4. Start the development server
+npm ci
 npm run dev
 ```
 
-The development server runs on **port 3001**: [http://localhost:3001](http://localhost:3001)
-
-### Environment Variables
-
-| Variable | Purpose | Required |
-|---|---|---|
-| `NEXT_PUBLIC_FORMSPREE_ID` | Formspree form ID for the contact form | Yes (contact form) |
-| `NEXT_PUBLIC_GITHUB_USERNAME` | GitHub username for live stats | Yes (stats section) |
-| `NEXT_PUBLIC_GA_ID` | Google Analytics 4 measurement ID | No |
-| `NEXT_PUBLIC_BASE_URL` | Production URL for metadata/SEO | No |
-
-See [`.env.example`](.env.example) for full details.
-
-### Useful Scripts
+Open the local URL printed by the development server. To verify a production build and serve it locally:
 
 ```bash
-npm run dev     # Development server (port 3001)
-npm run build   # Production build
-npm run start   # Serve production build (port 3001)
-npm run lint    # ESLint
+npm run build
+npm run start
 ```
 
-## Deployment
+### Optional integrations
 
-The site is deployed on **Vercel** and updates automatically on pushes to `main`.
+The site can build without local environment variables. To configure integrations, copy [`.env.example`](.env.example) to `.env.local` and replace the example values for the integrations you enable.
 
-1. Import the repository at [vercel.com](https://vercel.com)
-2. Add the environment variables from [`.env.example`](.env.example) in the project settings
-3. Deploy — every push to `main` triggers a production build
+| Variable | Purpose |
+| --- | --- |
+| `NEXT_PUBLIC_FORMSPREE_ID` | Contact form destination. |
+| `NEXT_PUBLIC_GA_ID` | Google Analytics measurement ID. |
+| `NEXT_PUBLIC_BASE_URL` | Canonical site URL for metadata and social sharing. |
 
-The App Router static/SSR pages can deploy to any Next.js-compatible host (Netlify, Railway, etc.).
+`npm run lint` invokes Next.js's ESLint integration. This checkout has no ESLint configuration; its first run opens a setup prompt rather than an unattended check.
 
-## Project Structure
+## Inside the repository
 
-```
-src/
-├── app/                    # Next.js App Router pages
-│   ├── about/              # About / biography
-│   ├── contact/            # Contact form
-│   ├── projects/           # Security research projects
-│   ├── research/           # Research topics & writeups
-│   ├── tools/              # Tooling
-│   ├── layout.tsx          # Root layout + metadata
-│   └── page.tsx            # Homepage
-├── components/
-│   ├── Terminal/           # Interactive terminal (commands, tour, attack-sim)
-│   ├── MitreMatrix/        # MITRE ATT&CK coverage visualization
-│   └── ...                 # Hero, sections, footers
-├── hooks/                  # Custom hooks (useGitHubStats)
-└── lib/                    # Constants and utilities
-```
+`Next.js App Router` · `React` · `TypeScript` · `Tailwind CSS` · `xterm.js` · `Framer Motion` · `MDX`
 
-## Documentation
+| Path | Contents |
+| --- | --- |
+| [`src/app/`](src/app/) | Routes, layouts, and portfolio pages. |
+| [`src/components/`](src/components/) | Shared UI, terminal commands, and ATT&CK explorer. |
+| [`src/lib/`](src/lib/) | Shared constants and utilities. |
+| [`public/`](public/) | Static images, certificates, and media. |
+| [`docs/`](docs/) | Architecture, command reference, and engineering notes. |
 
-- **[Architecture](docs/ARCHITECTURE.md)** — technical decisions and system design
-- **[Terminal Commands](docs/TERMINAL-COMMANDS.md)** — complete command reference
-- **[Performance](docs/PERFORMANCE.md)** — optimization strategy and performance budgets
-- **[Lessons Learned](docs/LESSONS-LEARNED.md)** — challenges and insights
-- **[Changelog](CHANGELOG.md)** — version history
-- **[Contributing](CONTRIBUTING.md)** — contribution guidelines
+The site deploys to **Vercel**. See [deployment guidance](DEPLOYMENT.md) for setup and configuration.
 
-## License
+## Documentation & contributions
 
-[MIT](LICENSE)
+- **[Architecture](docs/ARCHITECTURE.md)** — system structure and technical decisions.
+- **[Terminal commands](docs/TERMINAL-COMMANDS.md)** — commands, guided tours, and simulations.
+- **[Performance](docs/PERFORMANCE.md)** — optimization strategy and budgets.
+- **[Lessons learned](docs/LESSONS-LEARNED.md)** — engineering notes and tradeoffs.
+- **[Contributing](CONTRIBUTING.md)** — development and review workflow.
+- **[Security policy](SECURITY.md)** — vulnerability reporting guidance.
+- **[Changelog](CHANGELOG.md)** — release history.
 
-## Connect
+Built with [Next.js](https://nextjs.org/), [Tailwind CSS](https://tailwindcss.com/), [xterm.js](https://xtermjs.org/), and [Framer Motion](https://www.framer.com/motion/). Technique references use [MITRE ATT&CK](https://attack.mitre.org/).
 
-- **Site**: [azraelsecurity.vercel.app](https://azraelsecurity.vercel.app)
-- **GitHub**: [github.com/CR1MS0N-Operator](https://github.com/CR1MS0N-Operator)
-- **LinkedIn**: [linkedin.com/in/darrius-grate](https://www.linkedin.com/in/darrius-grate)
+[MIT License](LICENSE) · [GitHub](https://github.com/CR1MS0N-Operator) · [LinkedIn](https://www.linkedin.com/in/darrius-grate)
 
-## Acknowledgments
+---
 
-- [MITRE ATT&CK](https://attack.mitre.org/) — framework and navigation
-- [xterm.js](https://xtermjs.org/) — terminal emulator
-- [Next.js](https://nextjs.org/) / [Tailwind CSS](https://tailwindcss.com/) / [Framer Motion](https://www.framer.com/motion/) — the stack this site is built on
+<sub>Inspectable tooling. Traceable research. Below the abstraction.</sub>

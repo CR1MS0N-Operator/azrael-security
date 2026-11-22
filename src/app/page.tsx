@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useCallback } from 'react'
+import { useState, useCallback, useSyncExternalStore } from 'react'
 import SequentialIntro from '@/components/SequentialIntro'
 import HomepageVideoBackground from '@/components/HomepageVideoBackground'
 import SignatureHero from '@/components/SignatureHero'
@@ -13,18 +13,20 @@ import ResearchSection from '@/components/ResearchSection'
 import ToolsSection from '@/components/ToolsSection'
 import ContactSection from '@/components/ContactSection'
 
+const subscribeToNothing = () => () => {}
+const readHasSeenIntro = () => sessionStorage.getItem('hasSeenIntro') === 'true'
+const serverHasSeenIntro = () => false
+
 export default function Home() {
-  const [showMainContent, setShowMainContent] = useState(() => {
-    if (typeof window !== 'undefined') {
-      return sessionStorage.getItem('hasSeenIntro') === 'true'
-    }
-    return false
-  })
+  // The server cannot read sessionStorage: hydrate with its value (false), then use the stored flag
+  const hasSeenIntro = useSyncExternalStore(subscribeToNothing, readHasSeenIntro, serverHasSeenIntro)
+  const [introCompleted, setIntroCompleted] = useState(false)
+  const showMainContent = hasSeenIntro || introCompleted
 
   const handleIntroComplete = useCallback(() => {
     sessionStorage.setItem('hasSeenIntro', 'true')
     localStorage.setItem('introLastSeen', Date.now().toString())
-    setShowMainContent(true)
+    setIntroCompleted(true)
   }, [])
 
   return (
@@ -36,7 +38,7 @@ export default function Home() {
           <SignatureHero />
           
           {/* Interactive Terminal Section */}
-          <section className="py-16 px-4 sm:px-6 lg:px-8">
+          <section id="terminal" className="scroll-mt-20 py-16 px-4 sm:px-6 lg:px-8">
             <div className="max-w-7xl mx-auto">
               <div className="text-center mb-8">
                 <h2 className="text-3xl lg:text-4xl font-bold text-white mb-4">

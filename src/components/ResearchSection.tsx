@@ -1,6 +1,8 @@
 'use client'
 
 import { motion } from 'framer-motion'
+import MotionLink from './MotionLink'
+
 export default function ResearchSection() {
   return (
     <section className="relative min-h-screen py-20">
@@ -68,15 +70,13 @@ export default function ResearchSection() {
               <span className="px-3 py-1 bg-[#8B6FEF]/20 text-[#8B6FEF] text-sm rounded-full">Active Directory</span>
               <span className="px-3 py-1 bg-[#8B6FEF]/20 text-[#8B6FEF] text-sm rounded-full">Security Research</span>
             </div>
-            <motion.button
-              onClick={() => {
-                window.location.href = '/research/ad-attack-paths'
-              }}
-              className="text-[#8B6FEF] hover:text-[#9B7FF5] transition-colors duration-200 font-medium"
+            <MotionLink
+              href="/research/ad-attack-paths"
+              className="inline-block text-[#8B6FEF] hover:text-[#9B7FF5] transition-colors duration-200 font-medium"
               whileHover={{ scale: 1.05 }}
             >
               Read Research →
-            </motion.button>
+            </MotionLink>
           </motion.div>
           
           <motion.div
@@ -96,15 +96,13 @@ export default function ResearchSection() {
               <span className="px-3 py-1 bg-[#8B6FEF]/20 text-[#8B6FEF] text-sm rounded-full">Implant Dev</span>
               <span className="px-3 py-1 bg-[#8B6FEF]/20 text-[#8B6FEF] text-sm rounded-full">Evasion</span>
             </div>
-            <motion.button
-              onClick={() => {
-                window.location.href = '/research/evasive-c2-implants'
-              }}
-              className="text-[#8B6FEF] hover:text-[#9B7FF5] transition-colors duration-200 font-medium"
+            <MotionLink
+              href="/research/evasive-c2-implants"
+              className="inline-block text-[#8B6FEF] hover:text-[#9B7FF5] transition-colors duration-200 font-medium"
               whileHover={{ scale: 1.05 }}
             >
               Read Research →
-            </motion.button>
+            </MotionLink>
           </motion.div>
           
           <motion.div
@@ -124,15 +122,13 @@ export default function ResearchSection() {
               <span className="px-3 py-1 bg-[#8B6FEF]/20 text-[#8B6FEF] text-sm rounded-full">Exploitation</span>
               <span className="px-3 py-1 bg-[#8B6FEF]/20 text-[#8B6FEF] text-sm rounded-full">Low-Level</span>
             </div>
-            <motion.button
-              onClick={() => {
-                window.location.href = '/research/kernel-exploitation'
-              }}
-              className="text-[#8B6FEF] hover:text-[#9B7FF5] transition-colors duration-200 font-medium"
+            <MotionLink
+              href="/research/kernel-exploitation"
+              className="inline-block text-[#8B6FEF] hover:text-[#9B7FF5] transition-colors duration-200 font-medium"
               whileHover={{ scale: 1.05 }}
             >
               Read Research →
-            </motion.button>
+            </MotionLink>
           </motion.div>
         </div>
         
@@ -143,10 +139,8 @@ export default function ResearchSection() {
           transition={{ duration: 0.8, delay: 0.5 }}
           viewport={{ once: true }}
         >
-          <motion.button
-            onClick={() => {
-              window.location.href = '/research'
-            }}
+          <MotionLink
+            href="/research"
             className="inline-flex items-center space-x-2 px-8 py-4 bg-[#8B6FEF] text-white font-medium rounded-lg hover:bg-[#7A5FE0] transition-colors duration-200"
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
@@ -155,7 +149,7 @@ export default function ResearchSection() {
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
             </svg>
-          </motion.button>
+          </MotionLink>
         </motion.div>
       </div>
     </section>

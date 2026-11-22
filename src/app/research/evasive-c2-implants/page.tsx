@@ -9,7 +9,7 @@ export default function WriteupsSpotlightPost() {
     <DetailPageLayout
       title="Writeups Spotlight"
       subtitle="Reverse engineering and exploitation writeups"
-      breadcrumb={{ label: 'Research', href: '/#research' }}
+      breadcrumb={{ label: 'Research', href: '/research' }}
     >
       <div className="max-w-4xl mx-auto px-6 py-12">
         <motion.div

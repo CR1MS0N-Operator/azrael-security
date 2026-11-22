@@ -127,8 +127,6 @@ graph TD
     
     H --> P[MitreMatrix]
     P --> Q[TechniqueCard]
-    
-    F --> R[LiveGitHubStats]
 ```
 
 ### Key Components

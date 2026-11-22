@@ -44,7 +44,8 @@ export default function SequentialIntro({ onComplete }: SequentialIntroProps) {
     const now = Date.now()
     if (lastSeen && (now - parseInt(lastSeen)) < 300000) { // 5 minutes
       console.log('🔄 Intro seen recently, skipping to main content')
-      setTimeout(() => onCompleteRef.current(), 1000)
+      const skipTimer = setTimeout(() => onCompleteRef.current(), 1000)
+      return () => clearTimeout(skipTimer)
     }
   }, [])
 
@@ -189,8 +190,6 @@ export default function SequentialIntro({ onComplete }: SequentialIntroProps) {
   }
 
   const handleSkip = () => {
-    // Remember skip preference
-    localStorage.setItem('skipIntro', 'true')
     onCompleteRef.current()
   }
 

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-labelledby="title desc">
+  <title id="title">Azrael Security — Below the abstraction.</title>
+  <desc id="desc">A crimson research folio drawn as a systems blueprint on a light background.</desc>
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#d8dee6" stroke-width="0.6"/>
+    </pattern>
+    <radialGradient id="glow">
+      <stop stop-color="#b51f43" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#b51f43" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="320" rx="12" fill="#f6f8fa"/>
+  <rect x="1" y="1" width="1198" height="318" rx="11" fill="url(#grid)"/>
+  <ellipse cx="960" cy="160" rx="260" ry="200" fill="url(#glow)"/>
+  <path d="M44 30H128" stroke="#b51f43" stroke-width="3"/>
+  <g font-family="ui-monospace, 'DejaVu Sans Mono', monospace">
+    <text x="44" y="65" fill="#576170" font-size="15" letter-spacing="2.5">CR1MS0N / PUBLIC PORTFOLIO</text>
+    <text x="39" y="147" fill="#1f2328" font-size="72" font-weight="700" letter-spacing="-3">AZRAEL SECURITY<tspan fill="#b51f43">_</tspan></text>
+    <text x="44" y="210" fill="#1f2328" font-size="33" letter-spacing="-1">Below the abstraction.</text>
+    <text x="44" y="285" fill="#576170" font-size="15" letter-spacing="1.3">RESEARCH / TOOLING / SYSTEMS</text>
+  </g>
+  <g fill="none" stroke-linejoin="round">
+    <path d="M834 47H810V273H834M1118 47H1142V273H1118" stroke="#c08a9c"/>
+    <path d="M976 35V285M798 160H1154" stroke="#c08a9c" stroke-dasharray="3 7"/>
+    <rect x="882" y="89" width="200" height="182" rx="5" fill="#f1eaf0" stroke="#c08a9c"/>
+    <rect x="866" y="73" width="200" height="182" rx="5" fill="#f4e4eb" stroke="#c08a9c"/>
+    <path d="M850 57H1006L1050 101V239H850Z" fill="#f9dce5" stroke="#b51f43" stroke-width="1.5"/>
+    <path d="M1006 57V101H1050" stroke="#b51f43" stroke-width="1.5"/>
+    <path d="M876 86H947M876 100H925" stroke="#c08a9c" stroke-width="3"/>
+    <path d="M878 199H1022M878 215H980" stroke="#c08a9c" stroke-width="2"/>
+    <path d="M899 164L924 139L951 164L988 127L1012 151" stroke="#b51f43" stroke-width="2"/>
+    <path d="M899 164V182M924 139V182M951 164V182M988 127V182M1012 151V182" stroke="#c08a9c"/>
+    <path d="M1086 98H1110V74M842 258H826V276" stroke="#b51f43" stroke-width="2"/>
+  </g>
+  <g fill="#b51f43">
+    <circle cx="899" cy="164" r="3"/>
+    <circle cx="924" cy="139" r="3"/>
+    <circle cx="951" cy="164" r="3"/>
+    <circle cx="988" cy="127" r="4"/>
+    <circle cx="1012" cy="151" r="3"/>
+  </g>
+  <rect x="0.5" y="0.5" width="1199" height="319" rx="11.5" fill="none" stroke="#d0d7de"/>
+</svg>

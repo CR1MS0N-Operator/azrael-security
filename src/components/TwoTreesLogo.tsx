@@ -16,9 +16,9 @@ export default function TwoTreesLogo({
   
   // Size configurations
   const sizeConfig = {
-    hero: { width: 600, height: 80, textSize: 'text-4xl' },
-    navigation: { width: 350, height: 60, textSize: 'text-2xl' },
-    favicon: { width: 32, height: 32, textSize: 'text-xs' }
+    hero: { box: 'w-[600px] h-20', textSize: 'text-4xl' },
+    navigation: { box: 'w-[350px] h-[60px]', textSize: 'text-2xl' },
+    favicon: { box: 'w-8 h-8', textSize: 'text-xs' }
   }
 
   const config = sizeConfig[size]
@@ -33,8 +33,7 @@ export default function TwoTreesLogo({
   
   return (
         <motion.div 
-      className={`flex flex-col items-center justify-center ${backgroundVariants[variant]} ${className}`}
-      style={{ width: config.width, height: config.height }}
+      className={`flex flex-col items-center justify-center ${config.box} ${backgroundVariants[variant]} ${className}`}
       initial={{ opacity: 0, scale: 0.9 }}
       animate={{ opacity: 1, scale: 1 }}
       transition={{ duration: 0.5 }}
@@ -51,7 +50,7 @@ export default function TwoTreesLogo({
             width={size === 'hero' ? 600 : size === 'navigation' ? 180 : 30} 
             height={size === 'hero' ? 80 : size === 'navigation' ? 40 : 8} 
             viewBox="0 0 600 80"
-            className="drop-shadow-2xl"
+            className="drop-shadow-2xl max-w-full"
           >
             <defs>
               {/* Enhanced gradient with more color stops for richer effect */}

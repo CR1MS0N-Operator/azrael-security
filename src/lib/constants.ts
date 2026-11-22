@@ -67,7 +67,7 @@ export const CONTENT_CONFIG = {
   SOCIAL_LINKS: {
     GITHUB: 'https://github.com/CR1MS0N-Operator',
     LINKEDIN: 'https://www.linkedin.com/in/darrius-grate',
-    EMAIL: 'CR1MS0N-Operator',
+    EMAIL: 'Darrius.G@proton.me',
   },
 } as const
 

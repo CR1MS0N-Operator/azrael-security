@@ -1,0 +1,23 @@
+name: Build
+
+# This repository is the only application in the estate that had no CI at all.
+# The commit gate below proves the history is legible; this job proves it compiles.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  next-build:
+    name: Next.js build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '26'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
