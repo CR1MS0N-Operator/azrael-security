@@ -45,7 +45,7 @@ export default function ToolsSection() {
 
   return (
     <section className="relative min-h-screen py-20">
-      <div id="tools" className="absolute top-0 left-0 w-full h-1"></div>
+      <div id="projects" className="absolute top-0 left-0 w-full h-1"></div>
       
       <div className="max-w-7xl mx-auto px-6">
         <motion.div

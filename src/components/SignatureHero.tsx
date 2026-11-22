@@ -286,7 +286,7 @@ export default function SignatureHero() {
         >
           <motion.button
             onClick={() => {
-              const element = document.querySelector('#tools')
+              const element = document.querySelector('#terminal')
               if (element) {
                 element.scrollIntoView({ behavior: 'smooth' })
               }
