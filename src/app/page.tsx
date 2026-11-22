@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useCallback } from 'react'
+import { useState, useCallback, useEffect } from 'react'
 import SequentialIntro from '@/components/SequentialIntro'
 import HomepageVideoBackground from '@/components/HomepageVideoBackground'
 import SignatureHero from '@/components/SignatureHero'
@@ -14,12 +14,14 @@ import ToolsSection from '@/components/ToolsSection'
 import ContactSection from '@/components/ContactSection'
 
 export default function Home() {
-  const [showMainContent, setShowMainContent] = useState(() => {
-    if (typeof window !== 'undefined') {
-      return sessionStorage.getItem('hasSeenIntro') === 'true'
+  const [showMainContent, setShowMainContent] = useState(false)
+
+  // sessionStorage is client-only: read it after hydration so the first render matches the server HTML
+  useEffect(() => {
+    if (sessionStorage.getItem('hasSeenIntro') === 'true') {
+      setShowMainContent(true)
     }
-    return false
-  })
+  }, [])
 
   const handleIntroComplete = useCallback(() => {
     sessionStorage.setItem('hasSeenIntro', 'true')
