@@ -51,7 +51,7 @@ export default function TwoTreesLogo({
             width={size === 'hero' ? 600 : size === 'navigation' ? 180 : 30} 
             height={size === 'hero' ? 80 : size === 'navigation' ? 40 : 8} 
             viewBox="0 0 600 80"
-            className="drop-shadow-2xl"
+            className="drop-shadow-2xl max-w-full"
           >
             <defs>
               {/* Enhanced gradient with more color stops for richer effect */}

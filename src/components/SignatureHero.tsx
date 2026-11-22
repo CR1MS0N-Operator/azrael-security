@@ -25,7 +25,7 @@ export default function SignatureHero() {
   }, [])
 
   return (
-    <div ref={containerRef} className="relative min-h-screen flex items-center justify-center overflow-hidden">
+    <div ref={containerRef} className="relative min-h-screen py-24 flex items-center justify-center overflow-hidden">
       {/* Galaxy Base Background - Brighter but still subtle */}
       <div className="absolute inset-0 bg-gradient-to-br from-[#0D0F1A] via-[#1a1240]/80 to-black" />
       
@@ -231,7 +231,7 @@ export default function SignatureHero() {
       />
 
       {/* Main content */}
-      <div className="relative z-30 max-w-7xl mx-auto px-6 text-center">
+      <div className="relative z-30 min-w-0 max-w-7xl mx-auto px-6 text-center">
         {/* Logo - Centered and prominent */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -239,7 +239,7 @@ export default function SignatureHero() {
           transition={{ duration: 1, ease: "easeOut" }}
           className="mb-8 flex justify-center"
         >
-          <TwoTreesLogo size="hero" variant="transparent" />
+          <TwoTreesLogo size="hero" variant="transparent" className="max-w-full" />
         </motion.div>
 
         {/* Dual Identity Typography */}
@@ -344,27 +344,27 @@ export default function SignatureHero() {
             </motion.svg>
           </motion.button>
         </motion.div>
+      </div>
 
-        {/* Scroll Indicator */}
+      {/* Scroll Indicator */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.8, delay: 1.8 }}
+        className="absolute bottom-8 left-1/2 z-30 transform -translate-x-1/2"
+      >
         <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.8, delay: 1.8 }}
-          className="absolute bottom-8 left-1/2 transform -translate-x-1/2"
+          animate={{ y: [0, 10, 0] }}
+          transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+          className="w-6 h-10 border-2 border-gray-500 rounded-full flex justify-center"
         >
           <motion.div
-            animate={{ y: [0, 10, 0] }}
+            animate={{ y: [0, 12, 0] }}
             transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-            className="w-6 h-10 border-2 border-gray-500 rounded-full flex justify-center"
-          >
-            <motion.div
-              animate={{ y: [0, 12, 0] }}
-              transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-              className="w-1 h-3 bg-gray-400 rounded-full mt-2"
-            />
-          </motion.div>
+            className="w-1 h-3 bg-gray-400 rounded-full mt-2"
+          />
         </motion.div>
-      </div>
+      </motion.div>
     </div>
   )
 }
