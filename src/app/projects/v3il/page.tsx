@@ -185,7 +185,7 @@ ping -c 1 10.10.10.5  # Hermes`
           transition={{ duration: 0.8, delay: 0.4 }}
         >
           <h2 className="text-3xl font-bold text-white mb-8">Node Architecture</h2>
-          <div className="bg-gray-800/30 rounded-lg border border-gray-700/50 backdrop-blur-sm p-8">
+          <div className="bg-gray-800/30 rounded-lg border border-gray-700/50 backdrop-blur-sm p-4 sm:p-8">
             <div className="space-y-4">
               {nodes.map((node, index) => (
                 <motion.div
@@ -195,15 +195,17 @@ ping -c 1 10.10.10.5  # Hermes`
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ duration: 0.5, delay: 0.5 + index * 0.1 }}
                 >
-                  <div className="flex items-center justify-between mb-2">
-                    <div className="flex items-center space-x-3">
-                      <span className="text-[#8B6FEF] font-mono text-sm">{node.ip}</span>
-                      <h3 className="text-white font-semibold">{node.name}</h3>
+                  <div className="flex flex-col items-start gap-2 mb-2 sm:flex-row sm:items-center sm:justify-between">
+                    <div className="flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:gap-3">
+                      <div className="flex items-center gap-3">
+                        <span className="text-[#8B6FEF] font-mono text-sm">{node.ip}</span>
+                        <h3 className="text-white font-semibold">{node.name}</h3>
+                      </div>
                       <span className="px-2 py-1 bg-gray-700/50 text-gray-300 text-xs rounded">{node.role}</span>
                     </div>
                     <span className="text-gray-400 text-sm">{node.os}</span>
                   </div>
-                  <p className="text-gray-400 text-sm ml-16">{node.services}</p>
+                  <p className="text-gray-400 text-sm sm:ml-16">{node.services}</p>
                 </motion.div>
               ))}
             </div>
