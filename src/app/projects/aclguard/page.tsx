@@ -118,7 +118,7 @@ ACLGuardConfig config = {
     <DetailPageLayout 
       title="ACLGuard v2.0"
       subtitle="Advanced Active Directory ACL Monitoring & Privilege Escalation Detection"
-      breadcrumb={{ label: "Projects", href: "/#projects" }}
+      breadcrumb={{ label: "Projects", href: "/projects" }}
     >
       <div className="max-w-4xl mx-auto px-6 py-12">
 
