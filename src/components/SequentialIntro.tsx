@@ -189,8 +189,6 @@ export default function SequentialIntro({ onComplete }: SequentialIntroProps) {
   }
 
   const handleSkip = () => {
-    // Remember skip preference
-    localStorage.setItem('skipIntro', 'true')
     onCompleteRef.current()
   }
 
