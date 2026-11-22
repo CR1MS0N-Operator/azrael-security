@@ -36,7 +36,7 @@ This project adheres to a code of conduct that ensures a welcoming environment f
 
 ### Prerequisites
 
-- Node.js 18+ 
+- Node.js 26
 - npm or yarn
 - Git
 - Basic knowledge of React, TypeScript, and Next.js
