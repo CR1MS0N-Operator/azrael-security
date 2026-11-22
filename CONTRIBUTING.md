@@ -200,8 +200,6 @@ src/
 │       ├── Terminal.tsx
 │       ├── commands/
 │       └── utils/
-├── hooks/
-│   └── useGitHubStats.ts
 └── lib/
     └── constants.ts
 ```

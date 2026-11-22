@@ -86,7 +86,7 @@ The sunrise/sunset hero implementation is **COMPLETE** with fallback support!
 
 The implementation uses:
 - **VideoSunriseSunset Component**: Handles both intro and hero modes
-- **IntroScreen Component**: Manages intro experience and session storage
+- **SequentialIntro Component**: Plays the intro sequence
 - **Framer Motion**: Smooth 60fps animations
 - **CSS Masking**: `background-clip: text` for video-in-text effect
 - **Error Handling**: Graceful fallback to gradients

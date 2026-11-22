@@ -168,7 +168,6 @@ src/
 │   ├── Terminal/           # Interactive terminal (commands, tour, attack-sim)
 │   ├── MitreMatrix/        # MITRE ATT&CK coverage visualization
 │   └── ...                 # Hero, sections, footers
-├── hooks/                  # Custom hooks (useGitHubStats)
 └── lib/                    # Constants and utilities
 ```
 
