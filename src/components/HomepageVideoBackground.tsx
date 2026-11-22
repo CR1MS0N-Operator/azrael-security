@@ -11,7 +11,7 @@ export default function HomepageVideoBackground() {
   const [showControls, setShowControls] = useState(false)
   const [volume, setVolume] = useState(0.7)
   const videoRef = useRef<HTMLVideoElement>(null)
-  const controlsTimeoutRef = useRef<NodeJS.Timeout>()
+  const controlsTimeoutRef = useRef<NodeJS.Timeout | null>(null)
   const [isIntersecting, setIsIntersecting] = useState(false)
 
   // Check if we're on the client side

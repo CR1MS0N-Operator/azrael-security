@@ -1,7 +1,13 @@
 'use client'
 
 import { motion, useScroll, useTransform } from 'framer-motion'
+import type { Target } from 'framer-motion'
 import { useRef, useState } from 'react'
+
+// pathLength is a runtime-supported SVG draw prop; framer-motion's CustomValueType
+// rejects bare numbers, so the variants are asserted as Target.
+const drawHidden = { pathLength: 0 } as unknown as Target
+const drawShown = { pathLength: 1 } as unknown as Target
 
 const attackChain = [
   {
@@ -96,8 +102,8 @@ export default function AttackChainVisualizer() {
                 strokeWidth="6"
                 fill="none"
                 strokeDasharray="20,10"
-                initial={{ pathLength: 0 }}
-                whileInView={{ pathLength: 1 }}
+                initial={drawHidden}
+                whileInView={drawShown}
                 transition={{ duration: 4, delay: 0.5 }}
                 viewport={{ once: true }}
                 style={{
@@ -110,8 +116,8 @@ export default function AttackChainVisualizer() {
                 strokeWidth="6"
                 fill="none"
                 strokeDasharray="20,10"
-                initial={{ pathLength: 0 }}
-                whileInView={{ pathLength: 1 }}
+                initial={drawHidden}
+                whileInView={drawShown}
                 transition={{ duration: 4, delay: 1.5 }}
                 viewport={{ once: true }}
                 style={{
@@ -126,8 +132,8 @@ export default function AttackChainVisualizer() {
                 strokeWidth="3"
                 fill="none"
                 strokeDasharray="15,8"
-                initial={{ pathLength: 0 }}
-                whileInView={{ pathLength: 1 }}
+                initial={drawHidden}
+                whileInView={drawShown}
                 transition={{ duration: 3, delay: 2 }}
                 viewport={{ once: true }}
                 style={{
@@ -140,8 +146,8 @@ export default function AttackChainVisualizer() {
                 strokeWidth="3"
                 fill="none"
                 strokeDasharray="15,8"
-                initial={{ pathLength: 0 }}
-                whileInView={{ pathLength: 1 }}
+                initial={drawHidden}
+                whileInView={drawShown}
                 transition={{ duration: 3, delay: 2.2 }}
                 viewport={{ once: true }}
                 style={{
