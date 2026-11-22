@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useCallback, useEffect } from 'react'
+import { useState, useCallback, useSyncExternalStore } from 'react'
 import SequentialIntro from '@/components/SequentialIntro'
 import HomepageVideoBackground from '@/components/HomepageVideoBackground'
 import SignatureHero from '@/components/SignatureHero'
@@ -13,20 +13,20 @@ import ResearchSection from '@/components/ResearchSection'
 import ToolsSection from '@/components/ToolsSection'
 import ContactSection from '@/components/ContactSection'
 
-export default function Home() {
-  const [showMainContent, setShowMainContent] = useState(false)
+const subscribeToNothing = () => () => {}
+const readHasSeenIntro = () => sessionStorage.getItem('hasSeenIntro') === 'true'
+const serverHasSeenIntro = () => false
 
-  // sessionStorage is client-only: read it after hydration so the first render matches the server HTML
-  useEffect(() => {
-    if (sessionStorage.getItem('hasSeenIntro') === 'true') {
-      setShowMainContent(true)
-    }
-  }, [])
+export default function Home() {
+  // The server cannot read sessionStorage: hydrate with its value (false), then use the stored flag
+  const hasSeenIntro = useSyncExternalStore(subscribeToNothing, readHasSeenIntro, serverHasSeenIntro)
+  const [introCompleted, setIntroCompleted] = useState(false)
+  const showMainContent = hasSeenIntro || introCompleted
 
   const handleIntroComplete = useCallback(() => {
     sessionStorage.setItem('hasSeenIntro', 'true')
     localStorage.setItem('introLastSeen', Date.now().toString())
-    setShowMainContent(true)
+    setIntroCompleted(true)
   }, [])
 
   return (
