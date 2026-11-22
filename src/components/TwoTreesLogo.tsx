@@ -16,9 +16,9 @@ export default function TwoTreesLogo({
   
   // Size configurations
   const sizeConfig = {
-    hero: { width: 600, height: 80, textSize: 'text-4xl' },
-    navigation: { width: 180, height: 60, textSize: 'text-2xl' },
-    favicon: { width: 32, height: 32, textSize: 'text-xs' }
+    hero: { box: 'w-[600px] h-20', textSize: 'text-4xl' },
+    navigation: { box: 'w-[350px] h-[60px]', textSize: 'text-2xl' },
+    favicon: { box: 'w-8 h-8', textSize: 'text-xs' }
   }
 
   const config = sizeConfig[size]
@@ -33,8 +33,7 @@ export default function TwoTreesLogo({
   
   return (
         <motion.div 
-      className={`flex flex-col items-center justify-center ${backgroundVariants[variant]} ${className}`}
-      style={{ width: config.width, height: config.height }}
+      className={`flex flex-col items-center justify-center ${config.box} ${backgroundVariants[variant]} ${className}`}
       initial={{ opacity: 0, scale: 0.9 }}
       animate={{ opacity: 1, scale: 1 }}
       transition={{ duration: 0.5 }}
