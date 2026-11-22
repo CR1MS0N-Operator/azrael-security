@@ -17,7 +17,7 @@ export default function TwoTreesLogo({
   // Size configurations
   const sizeConfig = {
     hero: { width: 600, height: 80, textSize: 'text-4xl' },
-    navigation: { width: 350, height: 60, textSize: 'text-2xl' },
+    navigation: { width: 180, height: 60, textSize: 'text-2xl' },
     favicon: { width: 32, height: 32, textSize: 'text-xs' }
   }
 
