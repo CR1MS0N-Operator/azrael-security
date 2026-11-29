@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { mitreCoverage, getTacticGroups, getCoverageStats } from './data/coverageData'
 import { TechniqueCard } from './TechniqueCard'
 
-function AnimatedNumber({ value, duration = 2 }: { value: number; duration?: number }) {
+function AnimatedNumber({ value, duration = 2, suffix = '' }: { value: number; duration?: number; suffix?: string }) {
   return (
     <motion.span
       initial={{ opacity: 0 }}
@@ -17,7 +17,7 @@ function AnimatedNumber({ value, duration = 2 }: { value: number; duration?: num
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration, ease: "easeOut" }}
       >
-        {value.toLocaleString()}
+        {value.toLocaleString()}{suffix}
       </motion.span>
     </motion.span>
   )
@@ -83,7 +83,7 @@ export function MitreMatrix() {
             </div>
             <div className="bg-black/30 border border-red-500/30 rounded-lg p-4 text-center">
               <div className="text-2xl font-bold text-red-400 mb-1">
-                <AnimatedNumber value={stats.coveragePercentage} />
+                <AnimatedNumber value={stats.coveragePercentage} suffix="%" />
               </div>
               <div className="text-gray-300 text-xs">Coverage Rate</div>
             </div>
