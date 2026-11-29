@@ -1,5 +1,6 @@
 'use client'
 
+import { useId } from 'react'
 import { motion } from 'framer-motion'
 
 interface TwoTreesLogoProps {
@@ -13,7 +14,12 @@ export default function TwoTreesLogo({
   size = 'navigation',
   className = '' 
 }: TwoTreesLogoProps) {
-  
+  // The logo renders several times per page (nav, footer, home hero), so its SVG ids must be per instance
+  const id = useId()
+  const gradientId = `${id}-gradient`
+  const glowId = `${id}-glow`
+  const shadowId = `${id}-shadow`
+
   // Size configurations
   const sizeConfig = {
     hero: { box: 'w-[600px] h-20', textSize: 'text-4xl' },
@@ -54,7 +60,7 @@ export default function TwoTreesLogo({
           >
             <defs>
               {/* Enhanced gradient with more color stops for richer effect */}
-              <linearGradient id="enhancedTextGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+              <linearGradient id={gradientId} x1="0%" y1="0%" x2="100%" y2="0%">
                 <stop offset="0%" stopColor="#ff0000" />
                 <stop offset="15%" stopColor="#ff4500" />
                 <stop offset="30%" stopColor="#ff6b35" />
@@ -66,7 +72,7 @@ export default function TwoTreesLogo({
               </linearGradient>
               
               {/* Glow effect */}
-              <filter id="glow">
+              <filter id={glowId}>
                 <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
                 <feMerge> 
                   <feMergeNode in="coloredBlur"/>
@@ -75,7 +81,7 @@ export default function TwoTreesLogo({
               </filter>
               
               {/* Shadow effect */}
-              <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%">
+              <filter id={shadowId} x="-50%" y="-50%" width="200%" height="200%">
                 <feDropShadow dx="2" dy="2" stdDeviation="4" floodColor="#000000" floodOpacity="0.3"/>
               </filter>
             </defs>
@@ -85,11 +91,11 @@ export default function TwoTreesLogo({
               x="300" 
               y={size === 'hero' ? 50 : size === 'navigation' ? 40 : 6} 
               textAnchor="middle" 
-              fill="url(#enhancedTextGradient)" 
+              fill={`url(#${gradientId})`} 
               fontSize={size === 'hero' ? 36 : size === 'navigation' ? 28 : 8} 
               fontFamily="serif" 
               fontWeight="600"
-              filter="url(#shadow)"
+              filter={`url(#${shadowId})`}
               className="select-none"
             >
               Below the abstraction
@@ -100,11 +106,11 @@ export default function TwoTreesLogo({
               x="300" 
               y={size === 'hero' ? 50 : size === 'navigation' ? 40 : 6} 
               textAnchor="middle" 
-              fill="url(#enhancedTextGradient)" 
+              fill={`url(#${gradientId})`} 
               fontSize={size === 'hero' ? 36 : size === 'navigation' ? 28 : 8} 
               fontFamily="serif" 
               fontWeight="600"
-              filter="url(#glow)"
+              filter={`url(#${glowId})`}
               opacity="0.3"
               className="select-none"
             >
