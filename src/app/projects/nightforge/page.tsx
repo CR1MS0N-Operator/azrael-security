@@ -95,9 +95,7 @@ harnessd sessions --last 10
 mitre log --technique T1078 --status active`
 
   return (
-    <DetailPageLayout 
-      title="NightForge"
-      subtitle="The Kali Linux of the Agentic AI Age"
+    <DetailPageLayout
       breadcrumb={{ label: "Projects", href: "/projects" }}
     >
       <div className="max-w-4xl mx-auto px-6 py-12">

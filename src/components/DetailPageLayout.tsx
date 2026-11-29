@@ -7,7 +7,7 @@ import { useEffect } from 'react'
 
 interface DetailPageLayoutProps {
   children: React.ReactNode
-  title: string
+  title?: string
   subtitle?: string
   breadcrumb?: {
     label: string
@@ -41,7 +41,7 @@ export default function DetailPageLayout({
       <main className="pt-20">
         {/* Page Header */}
         <motion.section 
-          className="py-16 px-6"
+          className={title ? 'py-16 px-6' : 'pt-16 px-6'}
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.2 }}
@@ -58,16 +58,18 @@ export default function DetailPageLayout({
                 <span>{breadcrumb.label}</span>
               </Link>
             )}
-            <motion.h1 
-              className="text-4xl md:text-6xl font-bold mb-4"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.3 }}
-            >
-              <span className="bg-gradient-to-r from-red-500 via-purple-600 to-red-500 bg-clip-text text-transparent">
-                {title}
-              </span>
-            </motion.h1>
+            {title && (
+              <motion.h1 
+                className="text-4xl md:text-6xl font-bold mb-4"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.3 }}
+              >
+                <span className="bg-gradient-to-r from-red-500 via-purple-600 to-red-500 bg-clip-text text-transparent">
+                  {title}
+                </span>
+              </motion.h1>
+            )}
             {subtitle && (
               <motion.p 
                 className="text-xl text-gray-300 max-w-2xl mx-auto"
