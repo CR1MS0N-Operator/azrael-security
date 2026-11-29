@@ -42,10 +42,12 @@ const projects = [
     statusColor: 'bg-[#8B6FEF]',
     tech: ['C2', 'Mythic', 'Sliver'],
     description: 'C2 Control Center — deploy, manage, and destroy C2 frameworks from one CLI.',
-    link: '/projects/c4',
+    link: 'https://github.com/CR1MS0N-Operator/c4',
     icon: '🎯'
   },
 ]
+
+const isExternal = (href: string) => href.startsWith('https://')
 
 export default function ProjectsPage() {
   return (
@@ -103,13 +105,16 @@ export default function ProjectsPage() {
                     </span>
                   ))}
                 </div>
-                <Link href={project.link} passHref>
+                <Link
+                  href={project.link}
+                  {...(isExternal(project.link) && { target: '_blank', rel: 'noopener noreferrer' })}
+                >
                   <motion.button
                     className="mt-auto w-full bg-gradient-to-r from-[#8B6FEF] to-[#6B5FCF] text-white font-semibold py-3 px-6 rounded-lg hover:from-[#7B5FDF] hover:to-[#5B4FBF] transition-all duration-300 transform hover:scale-105"
                     whileHover={{ scale: 1.02 }}
                     whileTap={{ scale: 0.98 }}
                   >
-                    View Details
+                    {isExternal(project.link) ? 'View on GitHub' : 'View Details'}
                   </motion.button>
                 </Link>
               </motion.div>
