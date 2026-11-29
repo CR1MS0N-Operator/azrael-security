@@ -49,10 +49,14 @@
 
 .terminalBody {
   background: #0a0a0a;
-  padding: 1rem;
   height: 700px; /* Increased height for better display */
   width: 100%; /* Ensure full width */
   overflow: auto;
+}
+
+/* Pad the xterm element itself: FitAddon subtracts its padding, not the parent's */
+.terminalBody :global(.xterm) {
+  padding: 1rem;
 }
 
 /* Custom scrollbar */
@@ -91,7 +95,10 @@
   
   .terminalBody {
     font-size: 12px;
-    padding: 0.75rem;
     min-height: 300px;
+  }
+
+  .terminalBody :global(.xterm) {
+    padding: 0.75rem;
   }
 }
