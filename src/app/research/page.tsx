@@ -8,7 +8,7 @@ const researchTopics = [
     title: 'Container Boundary Research',
     description: 'Analysis of the CVE-2024-0132 → CVE-2025-23359 → CVE-2025-23266 chain — OCI hook isolation failures in the NVIDIA Container Toolkit. Original research into container boundary weaknesses.',
     tags: ['CVE-2025-23266', 'Container Security', 'NVIDIA'],
-    href: '/research/ad-attack-paths',
+    href: 'https://github.com/CR1MS0N-Operator/security-research',
     featured: true,
   },
   {
