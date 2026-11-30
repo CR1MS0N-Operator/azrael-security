@@ -1,4 +1,4 @@
-.terminal-container {
+.terminalContainer {
   background: #1a1a1a;
   border: 2px solid #2a2a2a;
   border-radius: 12px;
@@ -8,7 +8,7 @@
   margin: 0 auto;
 }
 
-.terminal-header {
+.terminalHeader {
   background: #0d0d0d;
   padding: 0.75rem 1rem;
   display: flex;
@@ -17,59 +17,63 @@
   border-bottom: 1px solid #2a2a2a;
 }
 
-.terminal-buttons {
+.terminalButtons {
   display: flex;
   gap: 0.5rem;
 }
 
-.terminal-button {
+.terminalButton {
   width: 12px;
   height: 12px;
   border-radius: 50%;
   display: block;
 }
 
-.terminal-button.close {
+.terminalButton.close {
   background: #ff5f56;
 }
 
-.terminal-button.minimize {
+.terminalButton.minimize {
   background: #ffbd2e;
 }
 
-.terminal-button.maximize {
+.terminalButton.maximize {
   background: #27c93f;
 }
 
-.terminal-title {
+.terminalTitle {
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.875rem;
   color: #a0a0a0;
 }
 
-.terminal-body {
+.terminalBody {
   background: #0a0a0a;
-  padding: 1rem;
   height: 700px; /* Increased height for better display */
   width: 100%; /* Ensure full width */
   overflow: auto;
 }
 
+/* Pad the xterm element itself: FitAddon subtracts its padding, not the parent's */
+.terminalBody :global(.xterm) {
+  padding: 1rem;
+}
+
 /* Custom scrollbar */
-.terminal-body::-webkit-scrollbar {
+.terminalBody::-webkit-scrollbar {
   width: 8px;
 }
 
-.terminal-body::-webkit-scrollbar-track {
+.terminalBody::-webkit-scrollbar-track {
   background: #0a0a0a;
 }
 
-.terminal-body::-webkit-scrollbar-thumb {
+.terminalBody::-webkit-scrollbar-thumb {
   background: #ff0040;
   border-radius: 4px;
 }
 
-.terminal-body::-webkit-scrollbar-thumb:hover {
+.terminalBody::-webkit-scrollbar-thumb:hover {
   background: #ff4d6d;
 }
 
@@ -79,27 +83,22 @@
   51%, 100% { opacity: 0; }
 }
 
-.terminal-cursor {
+.terminalCursor {
   animation: blink 1s infinite;
 }
 
 /* Responsive */
 @media (max-width: 768px) {
-  .terminal-container {
+  .terminalContainer {
     border-radius: 8px;
-    display: none; /* Hide on mobile for now */
   }
   
-  .terminal-body {
+  .terminalBody {
     font-size: 12px;
-    padding: 0.75rem;
     min-height: 300px;
   }
-}
 
-/* Desktop styles */
-@media (min-width: 769px) {
-  .terminal-container {
-    display: block;
+  .terminalBody :global(.xterm) {
+    padding: 0.75rem;
   }
 }
