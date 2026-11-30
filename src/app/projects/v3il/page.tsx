@@ -74,9 +74,7 @@ ping -c 1 10.10.10.4  # Tairn
 ping -c 1 10.10.10.5  # Hermes`
 
   return (
-    <DetailPageLayout 
-      title="V3IL"
-      subtitle="Continuous Adversarial Validation Infrastructure"
+    <DetailPageLayout
       breadcrumb={{ label: "Projects", href: "/projects" }}
     >
       <div className="max-w-4xl mx-auto px-6 py-12">

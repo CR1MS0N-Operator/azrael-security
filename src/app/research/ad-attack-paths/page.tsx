@@ -160,9 +160,7 @@ python3 MultiRelay.py -t target-ip -u ALL`
   ]
 
   return (
-    <DetailPageLayout 
-      title="Active Directory Attack Paths"
-      subtitle="Comprehensive Guide to AD Privilege Escalation Techniques"
+    <DetailPageLayout
       breadcrumb={{ label: "Research", href: "/research" }}
     >
       <div className="max-w-6xl mx-auto px-6 py-12">
