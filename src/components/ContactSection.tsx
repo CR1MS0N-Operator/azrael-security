@@ -108,7 +108,7 @@ export default function ContactSection() {
           </MotionLink>
         </motion.div>
         
-        <div className="grid md:grid-cols-2 gap-12 max-w-4xl mx-auto">
+        <div className="grid md:grid-cols-2 gap-12 max-w-4xl mx-auto text-left">
           {/* Contact Information */}
           <motion.div
             className="space-y-8"
