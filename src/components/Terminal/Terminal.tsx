@@ -55,20 +55,20 @@ export function Terminal() {
       term = new XTerm({
         cursorBlink: true,
         fontSize: 14,
-        fontFamily: 'JetBrains Mono, monospace',
+        fontFamily: 'IBM Plex Mono, monospace',
         theme: {
           background: '#0a0a0a',       // Pure black
           foreground: '#e0e0e0',       // Light gray text
           cursor: '#ff0040',           // Site RED
           
-          // ANSI colors - RED & PURPLE ONLY (Professional)
+          // Crimson accents and neutral links match the site's visual system.
           black: '#0a0a0a',            // Pure black
           red: '#ff0040',              // RED - errors, section headers
           green: '#ff0040',            // RED - bullet points
           yellow: '#ff0040',           // RED - warnings, separators
-          blue: '#7b2cbf',             // PURPLE - links, paths
+          blue: '#c4b3bd',             // Muted neutral - links, paths
           magenta: '#ff0040',          // RED - special text
-          cyan: '#7b2cbf',             // PURPLE - prompts, commands
+          cyan: '#c4b3bd',             // Muted neutral - prompts, commands
           white: '#e0e0e0',            // Light gray
           
           // Bright variants - same philosophy
@@ -76,9 +76,9 @@ export function Terminal() {
           brightRed: '#ff0040',        // RED (no lighter variant)
           brightGreen: '#ff0040',      // RED
           brightYellow: '#ff0040',     // RED
-          brightBlue: '#9333ea',       // SLIGHTLY LIGHTER PURPLE
+          brightBlue: '#edece8',       // Paper - highlighted links
           brightMagenta: '#ff0040',    // RED
-          brightCyan: '#9333ea',       // SLIGHTLY LIGHTER PURPLE
+          brightCyan: '#edece8',       // Paper - highlighted commands
           brightWhite: '#ffffff',      // Pure white
         },
         cols: TERMINAL_CONFIG.WIDTH + 25, // Explicit columns for proper text wrapping

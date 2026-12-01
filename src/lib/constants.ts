@@ -50,8 +50,8 @@ export const BREAKPOINTS = {
 
 // Color Themes
 export const THEME_COLORS = {
-  PRIMARY: '#8B6FEF', // azrael-brand-purple
-  SECONDARY: '#C8D0DC', // azrael-brand-light-gray
+  PRIMARY: '#F03553', // azrael-brand-crimson
+  SECONDARY: '#EDECE8', // azrael-brand-paper
   SUCCESS: '#10b981', // emerald-500
   WARNING: '#f59e0b', // amber-500
   ERROR: '#ef4444', // red-500
@@ -79,4 +79,3 @@ export const SECURITY_HEADERS = {
   REFERRER_POLICY: 'strict-origin-when-cross-origin',
   PERMISSIONS_POLICY: 'camera=(), microphone=(), geolocation=()',
 } as const
-

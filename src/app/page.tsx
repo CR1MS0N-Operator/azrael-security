@@ -1,88 +1,92 @@
-'use client'
-
-import { useState, useCallback, useSyncExternalStore } from 'react'
-import SequentialIntro from '@/components/SequentialIntro'
-import HomepageVideoBackground from '@/components/HomepageVideoBackground'
-import SignatureHero from '@/components/SignatureHero'
-import FeaturedProjectSpotlight from '@/components/FeaturedProjectSpotlight'
-import Terminal from '@/components/Terminal/ClientTerminal'
-import { TerminalErrorBoundary } from '@/components/Terminal/TerminalErrorBoundary'
-import CallToAction from '@/components/CallToAction'
-import AboutSection from '@/components/AboutSection'
-import ResearchSection from '@/components/ResearchSection'
-import ToolsSection from '@/components/ToolsSection'
-import ContactSection from '@/components/ContactSection'
-
-const subscribeToNothing = () => () => {}
-const readHasSeenIntro = () => sessionStorage.getItem('hasSeenIntro') === 'true'
-const serverHasSeenIntro = () => false
+import Link from "next/link";
+import Hero from "@/components/design/Hero";
+import Arrow from "@/components/design/Arrow";
+import { ProjectCard, ResearchRow } from "@/components/design/PortfolioCards";
+import { projects, research } from "@/lib/portfolio";
+import TerminalSection from "@/components/design/TerminalSection";
 
 export default function Home() {
-  // The server cannot read sessionStorage: hydrate with its value (false), then use the stored flag
-  const hasSeenIntro = useSyncExternalStore(subscribeToNothing, readHasSeenIntro, serverHasSeenIntro)
-  const [introCompleted, setIntroCompleted] = useState(false)
-  const showMainContent = hasSeenIntro || introCompleted
-
-  const handleIntroComplete = useCallback(() => {
-    sessionStorage.setItem('hasSeenIntro', 'true')
-    localStorage.setItem('introLastSeen', Date.now().toString())
-    setIntroCompleted(true)
-  }, [])
-
   return (
     <>
-      {!showMainContent && <SequentialIntro onComplete={handleIntroComplete} />}
-      {showMainContent && (
-        <>
-          <HomepageVideoBackground />
-          <SignatureHero />
-          
-          {/* Interactive Terminal Section */}
-          <section id="terminal" className="scroll-mt-20 py-16 px-4 sm:px-6 lg:px-8">
-            <div className="max-w-7xl mx-auto">
-              <div className="text-center mb-8">
-                <h2 className="text-3xl lg:text-4xl font-bold text-white mb-4">
-                  Explore Our <span className="text-[#8B6FEF]">Research</span>
-                </h2>
-                <p className="text-gray-400 text-lg">
-                  Use the terminal below to explore Azrael Security's research areas and projects
-                </p>
-              </div>
-              
-              {/* Prominent Tour Callout */}
-              <div className="mb-8 flex justify-center">
-                <div className="bg-gradient-to-r from-[#8B6FEF]/20 to-[#C8D0DC]/20 border border-[#8B6FEF]/30 rounded-lg p-4 max-w-md">
-                  <div className="flex items-center justify-center space-x-3">
-                    <span className="text-2xl">🎯</span>
-                    <div className="text-center">
-                      <p className="text-white font-semibold text-lg">
-                        New here?
-                      </p>
-                      <p className="text-gray-300 text-sm">
-                        Type <code className="bg-gray-800 px-2 py-1 rounded text-[#8B6FEF]">tour</code> for a guided experience!
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              
-              <TerminalErrorBoundary>
-                <Terminal />
-              </TerminalErrorBoundary>
-              <p className="text-center text-gray-400 mt-4 text-sm">
-                <span className="text-[#8B6FEF]">Hint:</span> Type <code className="bg-gray-800 px-2 py-1 rounded text-[#8B6FEF]">help</code> to see available commands
-              </p>
+      <Hero />
+      <section className="section container" aria-labelledby="work-title">
+        <div className="section-heading">
+          <div>
+            <span className="eyebrow">
+              <span className="accent">01 /</span> BUILT, NOT JUST DOCUMENTED
+            </span>
+            <h2 id="work-title">
+              Tools for the
+              <br />
+              work that matters<span className="accent">.</span>
+            </h2>
+          </div>
+          <Link href="/projects" className="text-link">
+            All projects <Arrow diagonal />
+          </Link>
+        </div>
+        <div className="project-grid">
+          {projects.slice(0, 2).map((project, index) => (
+            <ProjectCard key={project.slug} project={project} index={index} />
+          ))}
+        </div>
+      </section>
+      <section className="research-section">
+        <div className="container section">
+          <div className="section-heading">
+            <div>
+              <span className="eyebrow">
+                <span className="accent">02 /</span> QUESTION THE BOUNDARY
+              </span>
+              <h2>
+                Research with
+                <br />
+                operational context<span className="accent">.</span>
+              </h2>
             </div>
-          </section>
-          
-          <FeaturedProjectSpotlight />
-          <CallToAction />
-          <AboutSection />
-          <ResearchSection />
-          <ToolsSection />
-          <ContactSection />
-        </>
-      )}
+            <div className="section-aside">
+              <p>
+                Selected analysis from below the surface.
+                <br />
+                Raw evidence stays open on GitHub.
+              </p>
+              <Link href="/research" className="text-link">
+                All research <Arrow diagonal />
+              </Link>
+            </div>
+          </div>
+          <div className="research-list">
+            {research.slice(0, 3).map((item) => (
+              <ResearchRow key={item.number} item={item} />
+            ))}
+          </div>
+        </div>
+      </section>
+      <section className="container philosophy">
+        <span className="eyebrow">
+          <span className="accent">03 /</span> THE OPERATING PRINCIPLE
+        </span>
+        <div>
+          <h2>
+            Security isn’t a layer.
+            <br />
+            It’s an understanding
+            <br />
+            of what’s <em>underneath.</em>
+          </h2>
+          <div className="philosophy-bottom">
+            <p>
+              I’m Darrius Grate — CR1MS0N-Operator. I build tools to test
+              assumptions, trace attack paths, and turn research into
+              capabilities defenders can use.
+            </p>
+            <Link href="/about" className="text-link">
+              Behind the work <Arrow diagonal />
+            </Link>
+          </div>
+        </div>
+      </section>
+      <TerminalSection />
     </>
-  )
+  );
 }

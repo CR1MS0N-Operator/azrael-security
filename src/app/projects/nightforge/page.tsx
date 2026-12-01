@@ -108,7 +108,7 @@ mitre log --technique T1078 --status active`
           transition={{ duration: 0.8 }}
         >
           <div className="flex items-center justify-center mb-6">
-            <div className="w-20 h-20 bg-indigo-500/20 rounded-lg flex items-center justify-center border border-indigo-500/30 mr-6">
+            <div className="w-20 h-20 bg-rose-500/20 rounded-lg flex items-center justify-center border border-rose-500/30 mr-6">
               <span className="text-4xl">⚒️</span>
             </div>
             <div>
@@ -123,8 +123,8 @@ mitre log --technique T1078 --status active`
 
           <div className="flex items-center justify-center space-x-4 mb-8">
             <div className="flex items-center space-x-2">
-              <div className="w-3 h-3 bg-indigo-500 rounded-full"></div>
-              <span className="text-indigo-400 text-sm font-medium">Flagship</span>
+              <div className="w-3 h-3 bg-rose-500 rounded-full"></div>
+              <span className="text-rose-400 text-sm font-medium">Flagship</span>
             </div>
             <div className="text-gray-500">·</div>
             <span className="text-sm text-gray-400">Omarchy · Go · Podman</span>
@@ -174,7 +174,7 @@ mitre log --technique T1078 --status active`
             {features.map((feature, index) => (
               <motion.div
                 key={feature.title}
-                className="bg-gray-800/30 rounded-lg border border-gray-700/50 backdrop-blur-sm p-6 hover:border-indigo-500/30 transition-colors"
+                className="bg-gray-800/30 rounded-lg border border-gray-700/50 backdrop-blur-sm p-6 hover:border-rose-500/30 transition-colors"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.4 + index * 0.1 }}
@@ -217,7 +217,7 @@ mitre log --technique T1078 --status active`
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ duration: 0.5, delay: 0.5 + index * 0.05 }}
                 >
-                  <span className="text-sm font-mono text-indigo-400 w-8">{layer.layer}</span>
+                  <span className="text-sm font-mono text-rose-400 w-8">{layer.layer}</span>
                   <span className="text-white font-medium w-48">{layer.name}</span>
                   <span className="text-gray-400 text-sm">{layer.desc}</span>
                 </motion.div>
