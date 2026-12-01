@@ -97,12 +97,12 @@ export default function ProjectReel() {
           {enhanced && (
             <div className="mb-5 flex items-center justify-between font-mono text-[9px] uppercase tracking-widest text-[var(--muted)]">
               <span>Scroll to inspect the toolset →</span>
-              <a
+              <Link
                 href="#research"
                 className="text-link inline-flex items-center whitespace-nowrap text-[length:10px] gap-[10px] min-[641px]:text-[length:12px] min-[641px]:gap-[18px]"
               >
                 Skip to research ↓
-              </a>
+              </Link>
             </div>
           )}
         </div>

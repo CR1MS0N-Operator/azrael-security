@@ -103,12 +103,12 @@ export default function Hero() {
             </span>{" "}
             OPEN-SOURCE TOOLING
           </span>
-          <a href="#terminal">
+          <Link href="#terminal">
             <span className="index-number text-[var(--crimson)] mr-[6px] inline-block min-w-[39px] min-[641px]:min-w-[initial] min-[1051px]:mr-[15px] min-[641px]:inline">
               03 —
             </span>{" "}
             INTERACTIVE TERMINAL <span aria-hidden="true">↓</span>
-          </a>
+          </Link>
         </div>
       </section>
     </div>
