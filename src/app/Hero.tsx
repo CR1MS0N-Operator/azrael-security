@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import FragmentLink from "@/components/design/FragmentLink";
 import { useRef } from "react";
 import Arrow from "@/components/design/Arrow";
 import BoundaryGraphic from "@/components/design/BoundaryGraphic";
@@ -103,12 +104,12 @@ export default function Hero() {
             </span>{" "}
             OPEN-SOURCE TOOLING
           </span>
-          <Link href="#terminal">
+          <FragmentLink href="#terminal">
             <span className="index-number text-[var(--crimson)] mr-[6px] inline-block min-w-[39px] min-[641px]:min-w-[initial] min-[1051px]:mr-[15px] min-[641px]:inline">
               03 —
             </span>{" "}
             INTERACTIVE TERMINAL <span aria-hidden="true">↓</span>
-          </Link>
+          </FragmentLink>
         </div>
       </section>
     </div>

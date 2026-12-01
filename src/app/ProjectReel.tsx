@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import FragmentLink from "@/components/design/FragmentLink";
 import { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { ProjectCard } from "@/components/design/PortfolioCards";
@@ -98,12 +99,12 @@ export default function ProjectReel() {
           {enhanced && (
             <div className="mb-5 flex items-center justify-between font-mono text-[9px] uppercase tracking-widest text-[var(--muted)]">
               <span>Scroll to inspect the toolset →</span>
-              <Link
+              <FragmentLink
                 href="#research"
                 className="text-link inline-flex items-center whitespace-nowrap text-[length:10px] gap-[10px] min-[641px]:text-[length:12px] min-[641px]:gap-[18px]"
               >
                 Skip to research ↓
-              </Link>
+              </FragmentLink>
             </div>
           )}
         </div>

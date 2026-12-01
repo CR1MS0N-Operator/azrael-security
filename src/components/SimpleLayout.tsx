@@ -1,7 +1,7 @@
 "use client";
 
 import { ReactNode } from "react";
-import Link from "next/link";
+import FragmentLink from "./design/FragmentLink";
 import { MotionConfig } from "framer-motion";
 import SophisticatedNavigation from "./SophisticatedNavigation";
 import BlueYardFooter from "./BlueYardFooter";
@@ -14,12 +14,12 @@ export default function SimpleLayout({ children }: SimpleLayoutProps) {
   return (
     <MotionConfig reducedMotion="user">
       <div id="top" tabIndex={-1} className="site-shell overflow-clip">
-        <Link
+        <FragmentLink
           href="#main-content"
           className="skip-link fixed z-[200] top-[8px] left-[12px] py-[12px] px-[20px] text-[white]"
         >
           Skip to main content
-        </Link>
+        </FragmentLink>
         <SophisticatedNavigation />
         <main id="main-content" tabIndex={-1}>
           {children}

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import FragmentLink from "./design/FragmentLink";
 import Brand from "./design/Brand";
 import Arrow from "./design/Arrow";
 
@@ -61,7 +62,7 @@ export default function BlueYardFooter() {
         <div className="footer-bottom mono flex justify-between pt-[22px] pb-[22px] text-[#9e8fa3] flex-wrap text-[length:6px] gap-[14px] min-[641px]:text-[length:7px] min-[641px]:gap-[20px] min-[641px]:flex-nowrap">
           <span>© {new Date().getFullYear()} AZRAEL SECURITY</span>
           <span>CR1MS0N-OPERATOR / BELOW THE ABSTRACTION</span>
-          <Link href="#top">BACK TO TOP ↑</Link>
+          <FragmentLink href="#top">BACK TO TOP ↑</FragmentLink>
         </div>
       </div>
     </footer>

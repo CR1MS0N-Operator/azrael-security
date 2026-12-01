@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import FragmentLink from "@/components/design/FragmentLink";
 import { useRef } from "react";
 import {
   motion,
@@ -115,12 +115,12 @@ export default function LayerDive() {
             </h2>
           </div>
           {enhanced && (
-            <Link
+            <FragmentLink
               href="#selected-work"
               className="text-link inline-flex items-center whitespace-nowrap text-[length:10px] gap-[10px] min-[641px]:text-[length:12px] min-[641px]:gap-[18px]"
             >
               Skip to projects ↓
-            </Link>
+            </FragmentLink>
           )}
         </div>
         {enhanced ? (
