@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Arrow from "@/components/design/Arrow";
-import { certificates } from "@/lib/certificates";
+import { homepageCertificates } from "@/lib/certificates";
 
 export default function CertificateCards() {
   return (
@@ -27,7 +27,7 @@ export default function CertificateCards() {
         </Link>
       </div>
       <div className="grid gap-4 md:grid-cols-3">
-        {certificates.map((certificate) => (
+        {homepageCertificates.map((certificate) => (
           <a
             key={certificate.short}
             href={certificate.verification || certificate.image}

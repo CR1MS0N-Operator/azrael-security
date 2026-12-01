@@ -33,6 +33,20 @@ on About, with pause/manual controls and a reduced-motion static equivalent.
 This replaces the earlier slim-badge-row option. Use existing verification
 links where present; never invent credentials or verification destinations.
 
+**Follow-up — 2026-12-01:** The owner supplied verification pages for all
+three homepage credentials. Operation Cyberdyne — Capture the Flag (Rogue
+Labs) is an additional event credential on About only, including the full
+list and carousel. Its public issuer badge is stored locally. Keep exactly
+the original three homepage cards.
+
+## Accepted: retain the world background video
+
+**Decision — 2026-12-01:** Restore main's original world footage behind the
+homepage's crimson globe, with a crimson tint. This is the existing
+`/videos/homepage.mp4` clip, separate from the intro's sunrise/sunset assets.
+Keep text readable, provide a pause/play control, pause offscreen/in hidden
+tabs, and use a static frame for reduced-motion and no-JavaScript visitors.
+
 ## Accepted: geometric Azrael wings mark
 
 **Decision — 2026-12-01:** Replace the peak mark with a new geometric mark

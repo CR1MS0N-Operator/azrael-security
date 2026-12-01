@@ -3,6 +3,7 @@ import Image from "next/image";
 import PageIntro from "@/components/design/PageIntro";
 import Arrow from "@/components/design/Arrow";
 import CertificateCarousel from "./CertificateCarousel";
+import { certificates } from "@/lib/certificates";
 
 const capabilities = [
   {
@@ -145,17 +146,15 @@ export default function AboutPage() {
         </div>
         <div>
           <div className="credential-group pb-[30px] mb-[30px]">
-            <h3>Completed certifications</h3>
-            <p>
-              Active Directory Red Team Specialist{" "}
-              <span>CyberWarfare Labs</span>
-            </p>
-            <p>
-              Certified Associate Penetration Tester <span>HackViser</span>
-            </p>
-            <p>
-              Certified Offensive Security Junior <span>RedTeam Ops</span>
-            </p>
+            <h3>Completed credentials</h3>
+            {certificates.map((certificate) => (
+              <p key={certificate.short}>
+                <a href={certificate.verification} target="_blank" rel="noopener noreferrer">
+                  {certificate.title} ↗
+                </a>
+                <span>{certificate.issuer}</span>
+              </p>
+            ))}
           </div>
           <div className="credential-group pb-[30px] mb-[30px]">
             <h3>In progress</h3>

@@ -39,7 +39,7 @@ export default function CertificateCarousel() {
       ref={section}
       role="region"
       aria-roledescription="carousel"
-      aria-label="Completed certificates"
+      aria-label="Completed credentials"
       className="container pb-16 md:pb-24 ml-[auto] mr-[auto] w-[calc(100%_-_40px)] min-[641px]:w-[calc(100%_-_64px)] min-[1051px]:w-[min(1280px,_calc(100%_-_112px))]"
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
@@ -51,7 +51,7 @@ export default function CertificateCarousel() {
     >
       <div className="mb-5 flex flex-wrap items-center justify-between gap-4 font-mono text-[10px] uppercase tracking-wider">
         <span className="text-[var(--muted)]">
-          Certificates / {String(selected + 1).padStart(2, "0")} of 03
+          Credentials / {String(selected + 1).padStart(2, "0")} of {String(certificates.length).padStart(2, "0")}
         </span>
         <div className="flex gap-3">
           {!reduced && (
