@@ -11,9 +11,10 @@ import '@xterm/xterm/css/xterm.css';
 
 interface TerminalProps {
   autoFocus?: boolean;
+  onEscape?: () => void;
 }
 
-export function Terminal({ autoFocus = false }: TerminalProps) {
+export function Terminal({ autoFocus = false, onEscape }: TerminalProps) {
   const terminalRef = useRef<HTMLDivElement>(null);
   const [isReady, setIsReady] = useState(false);
   const [isClient, setIsClient] = useState(false);
@@ -46,6 +47,16 @@ export function Terminal({ autoFocus = false }: TerminalProps) {
     let term: any = null;
     let fitAddon: any = null;
     let mounted = true;
+
+    // Tour callbacks render a prompt immediately, before React effects run.
+    const updateTourMode = (mode: TourMode | null) => {
+      tourModeRef.current = mode;
+      setTourMode(mode);
+    };
+    const updateTourActive = (active: boolean) => {
+      isTourActiveRef.current = active;
+      setIsTourActive(active);
+    };
 
     // Dynamically import xterm.js only on client side
     const initTerminal = async () => {
@@ -97,6 +108,17 @@ export function Terminal({ autoFocus = false }: TerminalProps) {
 
       // Open terminal first
       term.open(terminalRef.current!);
+
+      // Keep shell Tab completion while giving keyboard users a visible,
+      // documented way out of xterm's Tab handling.
+      term.attachCustomKeyEventHandler((event: KeyboardEvent) => {
+        if (event.key !== 'Escape' || !onEscape) return true;
+        if (event.type === 'keydown') {
+          event.preventDefault();
+          onEscape();
+        }
+        return false;
+      });
 
       // Add keydown event listener to prevent browser default behavior
       const handleKeyDown = (e: KeyboardEvent) => {
@@ -359,7 +381,7 @@ export function Terminal({ autoFocus = false }: TerminalProps) {
               tempHistoryIndex = -1;
               setHistoryIndex(-1);
               
-              handleCommand(term, currentLine.trim(), prompt, renderPrompt, tourModeRef.current, isTourActiveRef.current, setTourMode, setIsTourActive);
+              handleCommand(term, currentLine.trim(), prompt, renderPrompt, tourModeRef.current, isTourActiveRef.current, updateTourMode, updateTourActive);
             }
           } else {
             // Handle empty input for tour mode
@@ -447,7 +469,7 @@ export function Terminal({ autoFocus = false }: TerminalProps) {
       mounted = false;
       if (term) term.dispose();
     };
-  }, [isClient, autoFocus]);
+  }, [isClient, autoFocus, onEscape]);
 
   return (
     <div className={styles.terminalContainer}>
@@ -468,6 +490,7 @@ export function Terminal({ autoFocus = false }: TerminalProps) {
       />
       <div id="terminal-description" className="sr-only">
         Interactive terminal with commands to explore the portfolio. Type &apos;help&apos; to see available commands, &apos;tour&apos; for a guided walkthrough, or &apos;whoami&apos; to learn about the developer.
+        {onEscape && ' Press Escape to leave the terminal and return to site navigation. Tab completes commands.'}
       </div>
     </div>
   );

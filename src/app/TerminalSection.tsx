@@ -1,11 +1,14 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useRef, useState } from "react";
+import Link from "next/link";
 import Terminal from "@/components/Terminal/ClientTerminal";
 import { TerminalErrorBoundary } from "@/components/Terminal/TerminalErrorBoundary";
 
 export default function TerminalSection() {
   const [active, setActive] = useState(false);
+  const contactLink = useRef<HTMLAnchorElement>(null);
+  const leaveTerminal = useCallback(() => contactLink.current?.focus(), []);
   return (
     <section
       id="terminal"
@@ -31,6 +34,11 @@ export default function TerminalSection() {
           No installation. No connection to your machine.
         </p>
       </div>
+      {active && (
+        <p className="mb-4 text-xs text-[var(--muted)]">
+          Tab completes commands. Escape returns to site navigation.
+        </p>
+      )}
       <div className="terminal-frame min-w-[0]">
         {!active && (
           <div className="terminal-toolbar flex items-center justify-between py-[14px] px-[20px] text-[#8c818f]">
@@ -47,7 +55,7 @@ export default function TerminalSection() {
         )}
         {active ? (
           <TerminalErrorBoundary>
-            <Terminal autoFocus />
+            <Terminal autoFocus onEscape={leaveTerminal} />
           </TerminalErrorBoundary>
         ) : (
           <div className="terminal-invitation py-[25px] px-[18px] text-[length:10px] min-[641px]:p-[42px] min-[641px]:text-[length:12px]">
@@ -77,6 +85,15 @@ export default function TerminalSection() {
           </div>
         )}
       </div>
+      {active && (
+        <Link
+          ref={contactLink}
+          href="/contact"
+          className="mt-4 inline-flex min-h-11 items-center gap-3 text-sm text-[var(--paper)]"
+        >
+          Continue to contact <span aria-hidden="true">→</span>
+        </Link>
+      )}
       <p className="terminal-note mono flex justify-between text-[#9a899b] mt-[15px] flex-col text-[length:7px] gap-[6px] min-[641px]:text-[length:8px] min-[641px]:gap-[15px] min-[641px]:flex-row">
         A SIMULATED SHELL. REAL RESEARCH.{" "}
         <span>TRY: help · projects · about · tour</span>

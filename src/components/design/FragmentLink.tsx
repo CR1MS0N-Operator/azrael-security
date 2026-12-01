@@ -39,7 +39,7 @@ export default function FragmentLink({
         }
         // Focusing a tall pinned section without this would center the reel.
         destination.focus({ preventScroll: true });
-        destination.scrollIntoView({ block: "start" });
+        destination.scrollIntoView({ block: "start", behavior: "instant" });
       }}
     >
       {children}
