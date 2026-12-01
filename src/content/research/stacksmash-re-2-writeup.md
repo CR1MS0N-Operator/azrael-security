@@ -1,7 +1,5 @@
 # StackSmash CTF — re-2 Reverse Engineering
 
-![Analysis session: tracing the stripped re-2 binary through ltrace and gef-assisted gdb inspection. Session chrome and local paths redacted.](/research/stacksmash-re-2/analysis-session.png)
-
 ## Metadata
 - **Challenge:** re-2
 - **Platform:** StackSmash

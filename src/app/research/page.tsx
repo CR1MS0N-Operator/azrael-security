@@ -46,7 +46,7 @@ export default function ResearchPage() {
         {publications.publications.map((pub) => (
           <article
             key={pub.url}
-            className="research-row grid items-center py-[26px] px-[0] grid-cols-[20px_1fr_18px] gap-[10px] min-[641px]:py-[35px] min-[641px]:grid-cols-[35px_1fr_30px] min-[641px]:gap-[16px] min-[1051px]:grid-cols-[55px_1fr_160px] min-[1051px]:gap-[24px] border-t border-[var(--line)]"
+            className="research-row grid items-center py-[26px] px-[0] grid-cols-[auto_minmax(0,1fr)_auto] gap-x-[10px] gap-y-[12px] min-[641px]:py-[35px] min-[1051px]:gap-x-[24px] border-t border-[var(--line)]"
           >
             <span className="research-number mono text-[#7c727f] pt-[3px] text-[length:8px] min-[641px]:text-[length:initial]">
               {pub.published_at}

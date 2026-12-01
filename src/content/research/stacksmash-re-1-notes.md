@@ -3,6 +3,7 @@
 # StackSmash CTF — re-1 Reverse Engineering
 
 ## Metadata
+
 - **Challenge:** re-1
 - **Platform:** StackSmash
 - **Category:** Reverse Engineering
@@ -10,12 +11,13 @@
 - **Architecture:** ELF 32-bit (x86)
 - **Protections:** PIE, not stripped
 - **Date:** 2026-01-05
-- **Time Spent:** ~__ minutes
+- **Time Spent:** not recorded
 - **Tools:** file, strings, gdb, (planned) Binary Ninja
 
 ---
 
 ## Objective
+
 Identify the validation logic in the binary and determine the input that triggers the success condition (prints `correct!` / reveals the flag).
 
 ---
@@ -23,59 +25,58 @@ Identify the validation logic in the binary and determine the input that trigger
 ## Recon
 
 ### File information
+
 ```bash
 file ./re-1
 ls -lh ./re-1
+```
+
 Notable traits:
 
-32-bit PIE ELF
+- 32-bit PIE ELF
+- not stripped (symbols present)
+- interactive behavior (reads stdin)
 
-not stripped (symbols present)
+### Runtime behavior
 
-interactive behavior (reads stdin)
-
-Runtime behavior
 When executed, the program blocks waiting for input. After providing input, it returns to the host prompt without printing an obvious error message. This suggests early-exit validation logic (fail-fast without verbose errors).
 
-Current Status
+### Current Status
+
 This writeup currently captures early reconnaissance and investigation notes. Once the full solution/validation steps are documented, the Analysis and Outcome/Validation sections will be expanded.
 
-Analysis (WIP)
+### Analysis (WIP)
+
 Planned analysis path:
 
-Identify main and input-handling functions
+1. Identify `main` and input-handling functions
+2. Locate the "win condition" branch leading to `correct!`
+3. Determine what is compared/validated (string compare, byte checks, arithmetic transform, etc.)
+4. Reconstruct the expected input and verify locally
 
-Locate the “win condition” branch leading to correct!
+### Outcome / Validation (WIP)
 
-Determine what is compared/validated (string compare, byte checks, arithmetic transform, etc.)
-
-Reconstruct the expected input and verify locally
-
-Outcome / Validation (WIP)
 To finalize:
 
-Record the exact input used
+1. Record the exact input used
+2. Show the local success output (`correct!` and/or flag)
+3. Confirm the same input works against the remote challenge (if applicable)
 
-Show the local success output (correct! and/or flag)
+### Key Takeaways (so far)
 
-Confirm the same input works against the remote challenge (if applicable)
+- Silent termination after input can indicate early mismatch exits without error paths.
+- "Not stripped" binaries reduce friction: symbols and strings often provide quick anchors (`main`, libc calls, success text).
 
-Key Takeaways (so far)
-Silent termination after input can indicate early mismatch exits without error paths.
+### Appendix — Early Notes (raw log)
 
-“Not stripped” binaries reduce friction: symbols and strings often provide quick anchors (main, libc calls, success text).
+These were initial observations before deeper analysis:
 
-Appendix — Early Notes (raw log)
-These were my initial observations before deeper analysis:
+- File info: `re-1: ELF 32-bit LSB pie executable ... not stripped`
+- Size: ~15 KB
+- Observed behavior: blocks on input; exits immediately after input is provided
+- Interesting strings: `correct!`, `main`, `simple.c`, `puts`, `printf`
+- Open questions at the time: what is checked / where is the win condition
 
-File info: re-1: ELF 32-bit LSB pie executable ... not stripped
+### Next steps planned
 
-Size: ~15 KB
-
-Observed behavior: blocks on input; exits immediately after input is provided
-
-Interesting strings: correct!, main, simple.c, puts, printf
-
-Open questions at the time: what is checked / where is the win condition
-
-Next steps planned: open in Binary Ninja; locate main; analyze logic
+Open in Binary Ninja; locate `main`; analyze logic.
