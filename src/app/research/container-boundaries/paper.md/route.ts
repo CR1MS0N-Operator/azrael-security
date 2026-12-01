@@ -1,7 +1,7 @@
 import { readFileSync } from "fs";
 import path from "path";
 
-export const dynamic = "force-static";
+export const dynamic = "force-dynamic";
 
 export function GET() {
   const source = readFileSync(

@@ -1,7 +1,9 @@
 // Compile the research Markdown documents to static HTML while the Next.js
 // config loads, so research pages serve precompiled markup and never compile
 // Markdown per request. Runs on every Next command; it is idempotent and fast.
-try {
+// A failure here throws and fails the build: serving stale checked-in HTML
+// alongside freshly read Markdown sources would publish two editions.
+{
   const { readFileSync, writeFileSync } = require('fs');
   const path = require('path');
   const { unified } = require('unified');
@@ -40,8 +42,6 @@ try {
       .replace(/<\/table>/g, '</table></div>');
     writeFileSync(path.join(__dirname, 'src/content/research', `${name}.html`), html);
   }
-} catch (error) {
-  console.warn('research markdown compile skipped:', error.message);
 }
 
 /** @type {import('next').NextConfig} */
