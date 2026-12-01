@@ -28,7 +28,7 @@ function postProcess(html) {
       `<figure><img ${before}alt="${alt}"${after}><figcaption>${alt}</figcaption></figure>`
   );
   // Tables get a horizontal scroll wrapper for narrow viewports.
-  html = html.replace(/<table>/g, '<div class="table-scroll"><table>').replace(/<\/table>/g, "</table></div>");
+  html = html.replace(/<table>/g, '<div class="table-scroll" tabindex="0"><table>').replace(/<\/table>/g, "</table></div>");
   return html;
 }
 
