@@ -1,33 +1,51 @@
-import type { Metadata, Viewport } from 'next'
-import { headers } from 'next/headers'
-import './globals.css'
-import SimpleLayout from '@/components/SimpleLayout'
-import GoogleAnalytics from '@/components/GoogleAnalytics'
+import type { Metadata, Viewport } from "next";
+import { headers } from "next/headers";
+import "./globals.css";
+import SimpleLayout from "@/components/SimpleLayout";
+import GoogleAnalytics from "@/components/GoogleAnalytics";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_BASE_URL || 'https://azraelsecurity.vercel.app'),
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_BASE_URL || "https://azraelsecurity.vercel.app",
+  ),
   title: {
-    default: 'Azrael Security \u2014 Below the Abstraction',
-    template: '%s | Azrael Security'
+    default: "Azrael Security \u2014 Below the Abstraction",
+    template: "%s | Azrael Security",
   },
-  description: 'Proactive offensive security research. Red team infrastructure, adversarial robustness evaluation, and container boundary analysis. Operating before adversaries execute.',
-  keywords: ['red team', 'offensive security', 'cybersecurity', 'security researcher', 'Active Directory', 'reverse engineering', 'AI security', 'adversarial robustness', 'container boundary analysis', 'C2 infrastructure'],
-  authors: [{ name: 'CR1MS0N-Operator', url: 'https://azraelsecurity.vercel.app' }],
-  creator: 'CR1MS0N-Operator',
-  publisher: 'CR1MS0N-Operator',
+  description:
+    "Proactive offensive security research. Red team infrastructure, adversarial robustness evaluation, and container boundary analysis. Operating before adversaries execute.",
+  keywords: [
+    "red team",
+    "offensive security",
+    "cybersecurity",
+    "security researcher",
+    "Active Directory",
+    "reverse engineering",
+    "AI security",
+    "adversarial robustness",
+    "container boundary analysis",
+    "C2 infrastructure",
+  ],
+  authors: [
+    { name: "CR1MS0N-Operator", url: "https://azraelsecurity.vercel.app" },
+  ],
+  creator: "CR1MS0N-Operator",
+  publisher: "CR1MS0N-Operator",
   openGraph: {
-    type: 'website',
-    locale: 'en_US',
-    url: 'https://azraelsecurity.vercel.app',
-    title: 'Azrael Security \u2014 Below the Abstraction',
-    description: 'Proactive offensive security research. Red team infrastructure, adversarial robustness evaluation, and container boundary analysis. Operating before adversaries execute.',
-    siteName: 'Azrael Security',
+    type: "website",
+    locale: "en_US",
+    url: "https://azraelsecurity.vercel.app",
+    title: "Azrael Security \u2014 Below the Abstraction",
+    description:
+      "Proactive offensive security research. Red team infrastructure, adversarial robustness evaluation, and container boundary analysis. Operating before adversaries execute.",
+    siteName: "Azrael Security",
   },
   twitter: {
-    card: 'summary_large_image',
-    title: 'Azrael Security \u2014 Below the Abstraction',
-    description: 'Proactive offensive security research. Red team infrastructure, adversarial robustness evaluation, and container boundary analysis. Operating before adversaries execute.',
-    creator: '@DarriusGrate'
+    card: "summary_large_image",
+    title: "Azrael Security \u2014 Below the Abstraction",
+    description:
+      "Proactive offensive security research. Red team infrastructure, adversarial robustness evaluation, and container boundary analysis. Operating before adversaries execute.",
+    creator: "@DarriusGrate",
   },
   robots: {
     index: true,
@@ -35,33 +53,46 @@ export const metadata: Metadata = {
     googleBot: {
       index: true,
       follow: true,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
     },
   },
-}
+};
 
 export const viewport: Viewport = {
-  width: 'device-width',
+  width: "device-width",
   initialScale: 1,
-}
+};
 
 export default async function RootLayout({
   children,
 }: {
-  children: React.ReactNode
+  children: React.ReactNode;
 }) {
-  const nonce = (await headers()).get('x-nonce') ?? undefined
+  const nonce = (await headers()).get("x-nonce") ?? undefined;
   return (
     <html lang="en" className="dark">
+      <head>
+        <link
+          rel="preload"
+          href="/fonts/barlow-condensed-bold.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
+        />
+        <link
+          rel="preload"
+          href="/fonts/inter.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
+        />
+      </head>
       <body className="antialiased">
         <GoogleAnalytics nonce={nonce} />
-        <SimpleLayout>
-          {children}
-        </SimpleLayout>
+        <SimpleLayout>{children}</SimpleLayout>
       </body>
     </html>
-  )
+  );
 }
-

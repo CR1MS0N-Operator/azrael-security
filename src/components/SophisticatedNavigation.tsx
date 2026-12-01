@@ -1,185 +1,148 @@
-'use client'
+"use client";
 
-import { motion, useScroll, useTransform } from 'framer-motion'
-import { useState, useEffect } from 'react'
-import Link from 'next/link'
-import { usePathname, useRouter } from 'next/navigation'
-import TwoTreesLogo from './TwoTreesLogo'
+import { useRef } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import Brand from "./design/Brand";
+import Arrow from "./design/Arrow";
+
+const links = [
+  {
+    href: "/research",
+    title: "Research",
+    description: "Findings, analysis & attack paths",
+  },
+  {
+    href: "/projects",
+    title: "Projects",
+    description: "Operator-built, open-source tools",
+  },
+  {
+    href: "/about",
+    title: "About",
+    description: "The researcher behind the work",
+  },
+  { href: "/contact", title: "Contact", description: "Start a conversation" },
+];
 
 export default function SophisticatedNavigation() {
-  const [isScrolled, setIsScrolled] = useState(false)
-  const [isOpen, setIsOpen] = useState(false)
-  const { scrollY } = useScroll()
-  const pathname = usePathname()
-  const router = useRouter()
-  
-  const backgroundColor = useTransform(scrollY, [0, 100], ['rgba(10, 10, 10, 0)', 'rgba(10, 10, 10, 0.95)'])
-  const borderColor = useTransform(scrollY, [0, 100], ['rgba(139, 111, 239, 0)', 'rgba(139, 111, 239, 0.2)'])
-  
-  const isHomepage = pathname === '/'
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50)
-    }
-    window.addEventListener('scroll', handleScroll)
-    return () => window.removeEventListener('scroll', handleScroll)
-  }, [])
-
-  const navItems = [
-    { name: 'Home', href: '/', section: '#home' },
-    { name: 'About', href: '/about', section: '#about' },
-    { name: 'Projects', href: '/projects', section: '#projects' },
-    { name: 'Research', href: '/research', section: '#research' },
-    { name: 'Contact', href: '/contact', section: '#contact' },
-  ]
-
-  const scrollToSection = (section: string) => {
-    if (section === '#home') {
-      window.scrollTo({ top: 0, behavior: 'smooth' })
-      return
-    }
-    
-    const element = document.querySelector(section)
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' })
-    }
-  }
-
-  const handleNavClick = (item: typeof navItems[0]) => {
-    if (isHomepage && item.href === '/') {
-      // On homepage: scroll to top
-      scrollToSection(item.section)
-    } else {
-      // For all other pages: navigate using Next.js router
-      router.push(item.href)
-    }
-  }
-
+  const pathname = usePathname();
+  const dialog = useRef<HTMLDialogElement>(null);
+  const close = () => dialog.current?.close();
   return (
-    <motion.nav
-      className="fixed top-0 left-0 right-0 z-50 backdrop-blur-md"
-      style={{ backgroundColor, borderBottom: `1px solid ${borderColor}` }}
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      transition={{ duration: 0.6, ease: "easeOut" }}
-    >
-      <div className="max-w-7xl mx-auto px-6">
-        <div className="flex items-center justify-between h-20">
-          {/* Animated Tree Logo */}
-          <motion.div
-            className="flex-shrink-0"
-            whileHover={{ scale: 1.05 }}
-            transition={{ type: "spring", stiffness: 300, damping: 20 }}
+    <>
+      <header className="site-header sticky top-[0] z-[40] h-[72px] min-[641px]:h-[88px]">
+        <div className="container nav-inner ml-[auto] mr-[auto] w-[calc(100%_-_40px)] min-[641px]:w-[calc(100%_-_64px)] min-[1051px]:w-[min(1280px,_calc(100%_-_112px))] flex items-center justify-between h-[100%] gap-[30px]">
+          <Link href="/" aria-label="Azrael Security home" data-intro-dock>
+            <Brand />
+          </Link>
+          <nav
+            className="desktop-nav items-center text-[length:12px] gap-[22px] hidden min-[641px]:flex min-[1051px]:gap-[30px]"
+            aria-label="Main navigation"
           >
-            <button 
-              onClick={() => handleNavClick({ name: 'Home', href: '/', section: '#home' })}
-              className="hover:opacity-80 transition-opacity"
+            {links.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                aria-current={
+                  pathname.startsWith(link.href) ? "page" : undefined
+                }
+              >
+                {link.title}
+              </Link>
+            ))}
+          </nav>
+          <div className="nav-actions flex items-center text-[length:12px] gap-[20px] min-[1051px]:gap-[30px]">
+            <a
+              className="nav-github items-center gap-[8px] hidden min-[1051px]:flex"
+              href="https://github.com/CR1MS0N-Operator"
+              target="_blank"
+              rel="noopener noreferrer"
             >
-              <TwoTreesLogo size="navigation" variant="transparent" className="max-sm:w-[180px]" />
-            </button>
-          </motion.div>
-
-          {/* Desktop Navigation */}
-          <motion.div
-            className="hidden lg:block"
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-          >
-            <div className="flex items-center space-x-8">
-              {navItems.map((item, index) => (
-                <motion.div
-                  key={item.name}
-                  initial={{ opacity: 0, y: -20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: 0.3 + index * 0.1 }}
-                >
-                  <button
-                    onClick={() => handleNavClick(item)}
-                    className="relative text-gray-300 hover:text-[#8B6FEF] transition-colors duration-200 font-medium group"
-                  >
-                    {item.name}
-                    <motion.div
-                      className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-[#8B6FEF] to-[#C8D0DC] group-hover:w-full transition-all duration-300"
-                      whileHover={{ width: "100%" }}
-                    />
-                  </button>
-                </motion.div>
-              ))}
-            </div>
-          </motion.div>
-
-          {/* Mobile menu button */}
-          <motion.div
-            className="lg:hidden"
-            initial={{ opacity: 1 }}
-            animate={{ opacity: 1 }}
-          >
+              GitHub <Arrow diagonal />
+            </a>
             <button
-              onClick={() => setIsOpen(!isOpen)}
-              aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
-              aria-expanded={isOpen}
-              className="text-white hover:text-[#8B6FEF] transition-colors duration-200 p-2 bg-gray-900/50 rounded-lg"
+              type="button"
+              className="menu-toggle flex items-center text-[var(--paper)] min-h-[42px] py-[8px] px-[12px] gap-[22px] text-[length:10px] min-[641px]:min-h-[initial] min-[641px]:py-[9px] min-[641px]:px-[14px] min-[641px]:gap-[24px] min-[641px]:text-[length:11px]"
+              onClick={() => {
+                dialog.current?.showModal();
+                document.body.style.overflow = "hidden";
+              }}
+              aria-label="Open site index"
+              aria-haspopup="dialog"
+              aria-controls="site-index"
             >
-              <svg
-                className="h-6 w-6"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
-                {isOpen ? (
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M6 18L18 6M6 6l12 12"
-                  />
-                ) : (
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M4 6h16M4 12h16M4 18h16"
-                  />
-                )}
-              </svg>
+              Index <span aria-hidden="true">+</span>
             </button>
-          </motion.div>
+          </div>
         </div>
-      </div>
-
-      {/* Mobile Navigation */}
-      <motion.div
-        className={`lg:hidden ${isOpen ? 'block' : 'hidden'}`}
-        initial={{ opacity: 0, height: 0 }}
-        animate={{
-          opacity: isOpen ? 1 : 0,
-          height: isOpen ? 'auto' : 0,
+      </header>
+      <dialog
+        id="site-index"
+        className="site-index w-[100vw] max-w-[none] h-[100dvh] max-h-[none] m-[0] p-[0] text-[var(--paper)]"
+        ref={dialog}
+        onClose={() => {
+          document.body.style.overflow = "";
         }}
-        transition={{ duration: 0.3, ease: "easeInOut" }}
+        aria-labelledby="index-title"
       >
-        <div className="px-6 py-4 bg-gray-900/95 backdrop-blur-md border-t border-[#8B6FEF]/20">
-          {navItems.map((item, index) => (
-            <motion.div
-              key={item.name}
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: isOpen ? 1 : 0, x: isOpen ? 0 : -20 }}
-              transition={{ duration: 0.3, delay: index * 0.1 }}
+        <div className="container ml-[auto] mr-[auto] w-[calc(100%_-_40px)] min-[641px]:w-[calc(100%_-_64px)] min-[1051px]:w-[min(1280px,_calc(100%_-_112px))]">
+          <div className="index-header flex items-center justify-between h-[85px] mb-[45px] min-[641px]:h-[110px] min-[641px]:mb-[50px]">
+            <Link href="/" onClick={close} aria-label="Azrael Security home">
+              <Brand />
+            </Link>
+            <button
+              type="button"
+              className="menu-toggle flex items-center text-[var(--paper)] min-h-[42px] py-[8px] px-[12px] gap-[22px] text-[length:10px] min-[641px]:min-h-[initial] min-[641px]:py-[9px] min-[641px]:px-[14px] min-[641px]:gap-[24px] min-[641px]:text-[length:11px]"
+              onClick={close}
+              autoFocus
+              aria-label="Close site index"
             >
-              <button
-                onClick={() => {
-                  handleNavClick(item)
-                  setIsOpen(false)
-                }}
-                className="block py-3 text-gray-300 hover:text-[#8B6FEF] transition-colors duration-200 font-medium w-full text-left"
+              Close <span aria-hidden="true">×</span>
+            </button>
+          </div>
+          <div
+            className="eyebrow font-normal block text-[#b2adb3] leading-[1.8] text-[length:8px] tracking-[0.09em] min-[641px]:text-[length:10px] min-[641px]:tracking-[0.13em]"
+            id="index-title"
+          >
+            EXPLORE AZRAEL / SITE INDEX
+          </div>
+          <nav aria-label="Site index">
+            {links.map((link, i) => (
+              <Link
+                href={link.href}
+                key={link.href}
+                onClick={close}
+                className="index-link grid items-center py-[20px] px-[0] grid-cols-[20px_1fr_20px] gap-[15px] pt-[24px] pb-[24px] min-[641px]:grid-cols-[65px_1fr_1fr_30px] min-[641px]:gap-[20px] min-[641px]:pt-[20px] min-[641px]:pb-[20px]"
+                aria-current={
+                  pathname.startsWith(link.href) ? "page" : undefined
+                }
               >
-                {item.name}
-              </button>
-            </motion.div>
-          ))}
+                <span className="mono accent text-[var(--crimson)]">
+                  0{i + 1}
+                </span>
+                <span className="index-link-title uppercase leading-[1.2] text-[length:52px] min-[641px]:text-[length:clamp(44px,_6vw,_80px)]">
+                  {link.title}
+                </span>
+                <span className="index-link-description text-[var(--muted)] text-[length:13px] hidden min-[641px]:inline">
+                  {link.description}
+                </span>
+                <Arrow diagonal />
+              </Link>
+            ))}
+          </nav>
+          <div className="index-footer flex justify-between gap-[20px] my-[35px] mx-[0] text-[var(--muted)] flex-col text-[length:11px] min-[641px]:text-[length:12px] min-[641px]:flex-row">
+            <span className="mono">BELOW THE ABSTRACTION.</span>
+            <a
+              href="https://github.com/CR1MS0N-Operator"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Source code & raw research ↗
+            </a>
+          </div>
         </div>
-      </motion.div>
-    </motion.nav>
-  )
+      </dialog>
+    </>
+  );
 }

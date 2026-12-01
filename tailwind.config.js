@@ -37,8 +37,9 @@ module.exports = {
         'galaxy-gradient': 'linear-gradient(135deg, #ff0040 0%, #8b3a8b 50%, #1a1f3a 100%)',
       },
       fontFamily: {
+        'display': ['var(--display)'],
         'sans': ['Inter', 'Helvetica', 'Arial', 'sans-serif'],
-        'mono': ['JetBrains Mono', 'Fira Code', 'monospace'],
+        'mono': ['var(--mono)'],
       },
       animation: {
         'float': 'float 6s ease-in-out infinite',
@@ -59,4 +60,3 @@ module.exports = {
   },
   plugins: [],
 }
-

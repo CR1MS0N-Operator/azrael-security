@@ -87,7 +87,7 @@ ping -c 1 10.10.10.5  # Hermes`
           transition={{ duration: 0.8 }}
         >
           <div className="flex items-center justify-center mb-6">
-            <div className="w-20 h-20 bg-[#8B6FEF]/20 rounded-lg flex items-center justify-center border border-[#8B6FEF]/30 mr-6">
+            <div className="w-20 h-20 bg-[#F03553]/20 rounded-lg flex items-center justify-center border border-[#F03553]/30 mr-6">
               <span className="text-4xl">👁️</span>
             </div>
             <div>
@@ -153,7 +153,7 @@ ping -c 1 10.10.10.5  # Hermes`
             {features.map((feature, index) => (
               <motion.div
                 key={feature.title}
-                className="bg-gray-800/30 rounded-lg border border-gray-700/50 backdrop-blur-sm p-6 hover:border-[#8B6FEF]/30 transition-colors"
+                className="bg-gray-800/30 rounded-lg border border-gray-700/50 backdrop-blur-sm p-6 hover:border-[#F03553]/30 transition-colors"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.4 + index * 0.1 }}
@@ -196,7 +196,7 @@ ping -c 1 10.10.10.5  # Hermes`
                   <div className="flex flex-col items-start gap-2 mb-2 sm:flex-row sm:items-center sm:justify-between">
                     <div className="flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:gap-3">
                       <div className="flex items-center gap-3">
-                        <span className="text-[#8B6FEF] font-mono text-sm">{node.ip}</span>
+                        <span className="text-[#F03553] font-mono text-sm">{node.ip}</span>
                         <h3 className="text-white font-semibold">{node.name}</h3>
                       </div>
                       <span className="px-2 py-1 bg-gray-700/50 text-gray-300 text-xs rounded">{node.role}</span>

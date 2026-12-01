@@ -1,88 +1,57 @@
-'use client'
-
-import { useState, useCallback, useSyncExternalStore } from 'react'
-import SequentialIntro from '@/components/SequentialIntro'
-import HomepageVideoBackground from '@/components/HomepageVideoBackground'
-import SignatureHero from '@/components/SignatureHero'
-import FeaturedProjectSpotlight from '@/components/FeaturedProjectSpotlight'
-import Terminal from '@/components/Terminal/ClientTerminal'
-import { TerminalErrorBoundary } from '@/components/Terminal/TerminalErrorBoundary'
-import CallToAction from '@/components/CallToAction'
-import AboutSection from '@/components/AboutSection'
-import ResearchSection from '@/components/ResearchSection'
-import ToolsSection from '@/components/ToolsSection'
-import ContactSection from '@/components/ContactSection'
-
-const subscribeToNothing = () => () => {}
-const readHasSeenIntro = () => sessionStorage.getItem('hasSeenIntro') === 'true'
-const serverHasSeenIntro = () => false
+import Link from "next/link";
+import OpeningScene from "./OpeningScene";
+import Arrow from "@/components/design/Arrow";
+import { ResearchRow } from "@/components/design/PortfolioCards";
+import { research } from "@/lib/portfolio";
+import TerminalSection from "./TerminalSection";
+import ProjectReel from "./ProjectReel";
+import LayerDive from "./LayerDive";
+import CertificateCards from "./CertificateCards";
 
 export default function Home() {
-  // The server cannot read sessionStorage: hydrate with its value (false), then use the stored flag
-  const hasSeenIntro = useSyncExternalStore(subscribeToNothing, readHasSeenIntro, serverHasSeenIntro)
-  const [introCompleted, setIntroCompleted] = useState(false)
-  const showMainContent = hasSeenIntro || introCompleted
-
-  const handleIntroComplete = useCallback(() => {
-    sessionStorage.setItem('hasSeenIntro', 'true')
-    localStorage.setItem('introLastSeen', Date.now().toString())
-    setIntroCompleted(true)
-  }, [])
-
   return (
     <>
-      {!showMainContent && <SequentialIntro onComplete={handleIntroComplete} />}
-      {showMainContent && (
-        <>
-          <HomepageVideoBackground />
-          <SignatureHero />
-          
-          {/* Interactive Terminal Section */}
-          <section id="terminal" className="scroll-mt-20 py-16 px-4 sm:px-6 lg:px-8">
-            <div className="max-w-7xl mx-auto">
-              <div className="text-center mb-8">
-                <h2 className="text-3xl lg:text-4xl font-bold text-white mb-4">
-                  Explore Our <span className="text-[#8B6FEF]">Research</span>
-                </h2>
-                <p className="text-gray-400 text-lg">
-                  Use the terminal below to explore Azrael Security's research areas and projects
-                </p>
-              </div>
-              
-              {/* Prominent Tour Callout */}
-              <div className="mb-8 flex justify-center">
-                <div className="bg-gradient-to-r from-[#8B6FEF]/20 to-[#C8D0DC]/20 border border-[#8B6FEF]/30 rounded-lg p-4 max-w-md">
-                  <div className="flex items-center justify-center space-x-3">
-                    <span className="text-2xl">🎯</span>
-                    <div className="text-center">
-                      <p className="text-white font-semibold text-lg">
-                        New here?
-                      </p>
-                      <p className="text-gray-300 text-sm">
-                        Type <code className="bg-gray-800 px-2 py-1 rounded text-[#8B6FEF]">tour</code> for a guided experience!
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              
-              <TerminalErrorBoundary>
-                <Terminal />
-              </TerminalErrorBoundary>
-              <p className="text-center text-gray-400 mt-4 text-sm">
-                <span className="text-[#8B6FEF]">Hint:</span> Type <code className="bg-gray-800 px-2 py-1 rounded text-[#8B6FEF]">help</code> to see available commands
-              </p>
+      <OpeningScene />
+      <LayerDive />
+      <ProjectReel />
+      <section id="research" tabIndex={-1} className="research-section">
+        <div className="container section ml-[auto] mr-[auto] w-[calc(100%_-_40px)] min-[641px]:w-[calc(100%_-_64px)] min-[1051px]:w-[min(1280px,_calc(100%_-_112px))] pt-[64px] pb-[64px] min-[641px]:pt-[100px] min-[641px]:pb-[100px]">
+          <div className="section-heading items-end justify-between gap-[32px] block mb-[28px] min-[641px]:flex min-[641px]:mb-[42px]">
+            <div>
+              <span className="eyebrow font-normal block text-[#b2adb3] leading-[1.8] text-[length:8px] tracking-[0.09em] min-[641px]:text-[length:10px] min-[641px]:tracking-[0.13em]">
+                <span className="accent text-[var(--crimson)]">03 /</span>{" "}
+                QUESTION THE BOUNDARY
+              </span>
+              <h2>
+                Research with
+                <br />
+                operational context
+                <span className="accent text-[var(--crimson)]">.</span>
+              </h2>
             </div>
-          </section>
-          
-          <FeaturedProjectSpotlight />
-          <CallToAction />
-          <AboutSection />
-          <ResearchSection />
-          <ToolsSection />
-          <ContactSection />
-        </>
-      )}
+            <div className="section-aside text-[length:12px] leading-[1.9] text-[var(--muted)]">
+              <p>
+                Selected analysis from below the surface.
+                <br />
+                Raw evidence stays open on GitHub.
+              </p>
+              <Link
+                href="/research"
+                className="text-link inline-flex items-center whitespace-nowrap text-[length:10px] gap-[10px] min-[641px]:text-[length:12px] min-[641px]:gap-[18px]"
+              >
+                All research <Arrow diagonal />
+              </Link>
+            </div>
+          </div>
+          <div className="research-list">
+            {research.slice(0, 3).map((item) => (
+              <ResearchRow key={item.number} item={item} />
+            ))}
+          </div>
+        </div>
+      </section>
+      <CertificateCards />
+      <TerminalSection />
     </>
-  )
+  );
 }

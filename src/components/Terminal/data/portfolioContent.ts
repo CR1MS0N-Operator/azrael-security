@@ -34,13 +34,13 @@ export const portfolioContent: PortfolioContent[] = [
   {
     file: "https://github.com/CR1MS0N-Operator/nightforge",
     line: 1,
-    content: "NightForge \u2014 Arch Linux workstation for red team ops. Niri compositor, Quickshell UI, Matugen dynamic theming.",
+    content: "NightForge \u2014 Omarchy-based Arch Linux workstation, rootless Podman toolchains, and the Go-backed TETHER monitoring harness.",
     category: "projects"
   },
   {
-    file: "https://github.com/CR1MS0N-Operator/ACLGuard-Active-Directory-Permission-Auditor",
+    file: "https://github.com/CR1MS0N-Operator/Lant3rn",
     line: 1,
-    content: "ACLGuard \u2014 C-based AD ACL analyzer identifying DACL misconfigurations and privilege escalation paths.",
+    content: "ACLGuard \u2014 C-based read-only LDAP auditing with group-membership heuristics and risk scores. Lantern Go rewrite and raw ACE parsing are planned.",
     category: "projects"
   },
   {

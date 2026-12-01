@@ -9,7 +9,12 @@ import { TERMINAL_CONFIG, TOUR_CONFIG } from '@/lib/constants';
 import styles from './Terminal.module.css';
 import '@xterm/xterm/css/xterm.css';
 
-export function Terminal() {
+interface TerminalProps {
+  autoFocus?: boolean;
+  onEscape?: () => void;
+}
+
+export function Terminal({ autoFocus = false, onEscape }: TerminalProps) {
   const terminalRef = useRef<HTMLDivElement>(null);
   const [isReady, setIsReady] = useState(false);
   const [isClient, setIsClient] = useState(false);
@@ -43,6 +48,16 @@ export function Terminal() {
     let fitAddon: any = null;
     let mounted = true;
 
+    // Tour callbacks render a prompt immediately, before React effects run.
+    const updateTourMode = (mode: TourMode | null) => {
+      tourModeRef.current = mode;
+      setTourMode(mode);
+    };
+    const updateTourActive = (active: boolean) => {
+      isTourActiveRef.current = active;
+      setIsTourActive(active);
+    };
+
     // Dynamically import xterm.js only on client side
     const initTerminal = async () => {
       const { Terminal: XTerm } = await import('@xterm/xterm');
@@ -55,20 +70,20 @@ export function Terminal() {
       term = new XTerm({
         cursorBlink: true,
         fontSize: 14,
-        fontFamily: 'JetBrains Mono, monospace',
+        fontFamily: 'IBM Plex Mono, monospace',
         theme: {
           background: '#0a0a0a',       // Pure black
           foreground: '#e0e0e0',       // Light gray text
           cursor: '#ff0040',           // Site RED
           
-          // ANSI colors - RED & PURPLE ONLY (Professional)
+          // Crimson accents and neutral links match the site's visual system.
           black: '#0a0a0a',            // Pure black
           red: '#ff0040',              // RED - errors, section headers
           green: '#ff0040',            // RED - bullet points
           yellow: '#ff0040',           // RED - warnings, separators
-          blue: '#7b2cbf',             // PURPLE - links, paths
+          blue: '#c4b3bd',             // Muted neutral - links, paths
           magenta: '#ff0040',          // RED - special text
-          cyan: '#7b2cbf',             // PURPLE - prompts, commands
+          cyan: '#c4b3bd',             // Muted neutral - prompts, commands
           white: '#e0e0e0',            // Light gray
           
           // Bright variants - same philosophy
@@ -76,9 +91,9 @@ export function Terminal() {
           brightRed: '#ff0040',        // RED (no lighter variant)
           brightGreen: '#ff0040',      // RED
           brightYellow: '#ff0040',     // RED
-          brightBlue: '#9333ea',       // SLIGHTLY LIGHTER PURPLE
+          brightBlue: '#edece8',       // Paper - highlighted links
           brightMagenta: '#ff0040',    // RED
-          brightCyan: '#9333ea',       // SLIGHTLY LIGHTER PURPLE
+          brightCyan: '#edece8',       // Paper - highlighted commands
           brightWhite: '#ffffff',      // Pure white
         },
         cols: TERMINAL_CONFIG.WIDTH + 25, // Explicit columns for proper text wrapping
@@ -93,6 +108,17 @@ export function Terminal() {
 
       // Open terminal first
       term.open(terminalRef.current!);
+
+      // Keep shell Tab completion while giving keyboard users a visible,
+      // documented way out of xterm's Tab handling.
+      term.attachCustomKeyEventHandler((event: KeyboardEvent) => {
+        if (event.key !== 'Escape' || !onEscape) return true;
+        if (event.type === 'keydown') {
+          event.preventDefault();
+          onEscape();
+        }
+        return false;
+      });
 
       // Add keydown event listener to prevent browser default behavior
       const handleKeyDown = (e: KeyboardEvent) => {
@@ -119,9 +145,10 @@ export function Terminal() {
 
       // Prompt function
       const prompt = () => {
-        if (isTourActive && tourMode) {
-          const step = tourMode.getCurrentStep();
-          const total = tourMode.getTotalSteps();
+        const activeTour = tourModeRef.current;
+        if (isTourActiveRef.current && activeTour) {
+          const step = activeTour.getCurrentStep();
+          const total = activeTour.getTotalSteps();
           term.write(`\x1b[1;33m[TOUR MODE - Step ${step}/${total}]\x1b[0m \x1b[1;36moperator@azrael-security\x1b[0m:\x1b[1;34m~\x1b[0m$ `);
         } else {
           term.write('\x1b[1;36mguest@azrael-security\x1b[0m:\x1b[1;34m~\x1b[0m$ ');
@@ -154,6 +181,11 @@ export function Terminal() {
         prompt();
 
         setIsReady(true);
+        // Explicit launch removes its button. Focus the ready prompt only if
+        // the visitor has not moved to another control during lazy loading.
+        if (autoFocus && document.activeElement === document.body) {
+          term.focus();
+        }
       }, 150);
 
       // Handle input (outside setTimeout so it's always available)
@@ -349,7 +381,7 @@ export function Terminal() {
               tempHistoryIndex = -1;
               setHistoryIndex(-1);
               
-              handleCommand(term, currentLine.trim(), prompt, renderPrompt, tourMode, isTourActive, setTourMode, setIsTourActive);
+              handleCommand(term, currentLine.trim(), prompt, renderPrompt, tourModeRef.current, isTourActiveRef.current, updateTourMode, updateTourActive);
             }
           } else {
             // Handle empty input for tour mode
@@ -437,7 +469,7 @@ export function Terminal() {
       mounted = false;
       if (term) term.dispose();
     };
-  }, [isClient]);
+  }, [isClient, autoFocus, onEscape]);
 
   return (
     <div className={styles.terminalContainer}>
@@ -457,7 +489,8 @@ export function Terminal() {
         aria-describedby="terminal-description"
       />
       <div id="terminal-description" className="sr-only">
-        Interactive terminal with commands to explore the portfolio. Type 'help' to see available commands, 'tour' for a guided walkthrough, or 'whoami' to learn about the developer.
+        Interactive terminal with commands to explore the portfolio. Type &apos;help&apos; to see available commands, &apos;tour&apos; for a guided walkthrough, or &apos;whoami&apos; to learn about the developer.
+        {onEscape && ' Press Escape to leave the terminal and return to site navigation. Tab completes commands.'}
       </div>
     </div>
   );

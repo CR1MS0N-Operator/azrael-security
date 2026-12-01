@@ -7,8 +7,8 @@ import Callout from '@/components/Callout'
 export default function WriteupsSpotlightPost() {
   return (
     <DetailPageLayout
-      title="Writeups Spotlight"
-      subtitle="Reverse engineering and exploitation writeups"
+      title="StackSmash re-2"
+      subtitle="Executive report / Tracing a stripped 64-bit ELF validator"
       breadcrumb={{ label: 'Research', href: '/research' }}
     >
       <div className="max-w-4xl mx-auto px-6 py-12">
@@ -22,31 +22,33 @@ export default function WriteupsSpotlightPost() {
             type="info"
             title="Focus"
           >
-            This slot now highlights reverse engineering and binary exploitation writeups with clear reasoning, evidence, and mitigations.
+            A constraints-first investigation of a stripped 64-bit Linux binary: trace format checks, hex decoding, and a custom XOR/OR comparison, then validate the result. The published source retains the evidence and redacted challenge material.
           </Callout>
         </motion.div>
 
         <section className="bg-gray-800/30 border border-gray-700/50 rounded-xl p-8 mb-8">
-          <h2 className="text-2xl font-semibold text-white mb-4">What to expect</h2>
+          <h2 className="text-2xl font-semibold text-white mb-4">What the analysis establishes</h2>
           <ul className="text-gray-300 space-y-3">
-            <li>• GDB‑driven analysis and strings‑first triage</li>
-            <li>• Shellcode challenges with ABI‑aware reasoning</li>
-            <li>• Verification steps and proof artifacts</li>
-            <li>• Defensive takeaways when applicable</li>
+            <li>• Static reconnaissance identifies early format constraints.</li>
+            <li>• Dynamic tracing connects decoding, buffer construction, and comparison.</li>
+            <li>• The final input is validated; the challenge flag remains redacted.</li>
+            <li>• Stripping increases effort but does not protect deterministic client-side validation.</li>
           </ul>
         </section>
 
         <section className="bg-gray-800/30 border border-gray-700/50 rounded-xl p-8">
           <h2 className="text-2xl font-semibold text-white mb-4">Where to read</h2>
           <p className="text-gray-300 leading-relaxed">
-            The full collection lives in the security‑portfolio repository alongside other writeups and lab notes.
+            The complete writeup, screenshots, and defensive notes live in the security-research repository. This overview does not replace the original technical record.
           </p>
           <div className="mt-4">
             <a
-              href="https://github.com/CR1MS0N-Operator/security-research"
+              href="https://github.com/CR1MS0N-Operator/security-research/blob/main/techniques/linux/re/re-2/README.md"
+              target="_blank"
+              rel="noopener noreferrer"
               className="text-red-400 hover:text-red-300 underline"
             >
-               Open research repo →
+               Read the full writeup ↗
             </a>
           </div>
         </section>
