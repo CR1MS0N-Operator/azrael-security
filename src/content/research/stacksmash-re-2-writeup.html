@@ -17,11 +17,11 @@
 <h3>Binary identification</h3>
 <pre><code>file ./re-2
 </code></pre>
-<p><img src="/research/stacksmash-re-2/binary-identification.png" alt=""></p>
+<figure><img src="/research/stacksmash-re-2/binary-identification.png" alt=""><figcaption></figcaption></figure>
 <h3>Embedded strings</h3>
 <pre><code>strings ./re-2
 </code></pre>
-<p><img src="/research/stacksmash-re-2/strings-output.png" alt=""></p>
+<figure><img src="/research/stacksmash-re-2/strings-output.png" alt=""><figcaption></figcaption></figure>
 <p>Key observations from strings:</p>
 <ul>
 <li>The expected wrapper begins with <code>flag{</code></li>
@@ -31,22 +31,22 @@
 <h3>Dynamic reconnaissance</h3>
 <pre><code>ltrace -f ./re-2
 </code></pre>
-<p><img src="/research/stacksmash-re-2/ltrace-output.png" alt=""></p>
+<figure><img src="/research/stacksmash-re-2/ltrace-output.png" alt=""><figcaption></figcaption></figure>
 <p>Observation: input is rejected unless it begins with the <code>flag{</code> prefix, confirming an early prefix gate before deeper validation occurs.</p>
 <hr>
 <h2>Analysis</h2>
 <h3>Hex decoding and buffer construction</h3>
 <p>After passing format checks, the binary decodes each pair of hex characters into a byte and writes decoded bytes into a local buffer for later validation.</p>
-<p><img src="/research/stacksmash-re-2/decoded-hex-buffer.png" alt=""></p>
+<figure><img src="/research/stacksmash-re-2/decoded-hex-buffer.png" alt=""><figcaption></figcaption></figure>
 <h3>XOR-based comparison</h3>
 <p>Instead of calling <code>memcmp</code>, the binary compares buffers using XOR/OR operations across chunks, implementing a custom equality check.</p>
-<p><img src="/research/stacksmash-re-2/xor-comparison.png" alt=""></p>
+<figure><img src="/research/stacksmash-re-2/xor-comparison.png" alt=""><figcaption></figcaption></figure>
 <h3>Length constraint</h3>
 <p>The validator enforces an exact decoded length of <strong>25 bytes</strong>, implying <strong>50 hex characters</strong> inside <code>flag{...}</code>.</p>
 <hr>
 <h2>Outcome / Validation</h2>
 <p>Submitting the correct <code>flag{hex}</code> input produces the expected success message.</p>
-<p><img src="/research/stacksmash-re-2/final-flag-redacted.png" alt=""></p>
+<figure><img src="/research/stacksmash-re-2/final-flag-redacted.png" alt=""><figcaption></figcaption></figure>
 <p>Flag (redacted): <code>flag{████████████████████████████████}</code></p>
 <hr>
 <h2>Key takeaways</h2>

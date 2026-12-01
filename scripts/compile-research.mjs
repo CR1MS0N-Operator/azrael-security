@@ -20,9 +20,21 @@ const processor = unified()
   .use(remarkRehype)
   .use(rehypeStringify);
 
+function postProcess(html) {
+  // Lone image paragraphs become figures with visible captions (alt preserved).
+  html = html.replace(
+    /<p><img ([^>]*?)alt="([^"]*)"([^>]*?)><\/p>/g,
+    (_m, before, alt, after) =>
+      `<figure><img ${before}alt="${alt}"${after}><figcaption>${alt}</figcaption></figure>`
+  );
+  // Tables get a horizontal scroll wrapper for narrow viewports.
+  html = html.replace(/<table>/g, '<div class="table-scroll"><table>').replace(/<\/table>/g, "</table></div>");
+  return html;
+}
+
 for (const [src, dest] of docs) {
   const input = readFileSync(path.join("src/content/research", src), "utf8");
-  const html = String(await processor.process(input));
+  const html = postProcess(String(await processor.process(input)));
   writeFileSync(path.join("src/content/research", dest), html);
   console.log("compiled", src, "->", dest);
 }
