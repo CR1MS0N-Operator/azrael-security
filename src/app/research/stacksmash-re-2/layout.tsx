@@ -7,10 +7,10 @@ export const metadata: Metadata = {
     "Executive report: tracing a stripped 64-bit ELF validator through static and dynamic analysis.",
 };
 
-interface StackSmashLayoutProps {
+interface StackSmashRe2LayoutProps {
   children: ReactNode;
 }
 
-export default function StackSmashLayout({ children }: StackSmashLayoutProps) {
+export default function StackSmashRe2Layout({ children }: StackSmashRe2LayoutProps) {
   return children;
 }

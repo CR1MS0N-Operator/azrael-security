@@ -16,6 +16,11 @@ const nextConfig = {
         destination: '/projects/lant3rn',
         permanent: true,
       },
+      {
+        source: '/research/evasive-c2-implants',
+        destination: '/research/stacksmash-re-2',
+        permanent: true,
+      },
     ];
   },
   experimental: {

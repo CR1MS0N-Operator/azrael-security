@@ -10,7 +10,7 @@
 
 Offensive security research, operator tooling, and the systems behind them. This repository builds the portfolio site: a place to explore the work through technical writeups, an interactive terminal, and a MITRE ATT&CK coverage explorer.
 
-[Visit the site](https://azraelsecurity.vercel.app) · [Read the raw research](https://github.com/CR1MS0N-Operator/security-research) · [Run locally](#run-locally) · [Architecture](docs/ARCHITECTURE.md)
+[Visit the site](https://azraelsecurity.vercel.app) · [Read the research](https://azraelsecurity.vercel.app/research) · [Run locally](#run-locally) · [Architecture](docs/ARCHITECTURE.md)
 
 ## Explore the work
 
@@ -20,7 +20,7 @@ The homepage opens with a five-second crimson cinematic intro; **Skip** or **Esc
 
 Container boundary analysis, Active Directory security, and low-level systems research, alongside the tools built to investigate them. Browse the [project portfolio](https://azraelsecurity.vercel.app/projects) for the engineering side.
 
-The [security-research repository](https://github.com/CR1MS0N-Operator/security-research) is the source of record for raw findings and supporting material. Azrael Security is the public presentation layer, not the research archive or the tools' documentation.
+Raw research papers, writeups, and figures are published on this site under [/research](https://azraelsecurity.vercel.app/research). The security-research repository remains the archival source for material not yet migrated.
 
 ### 02 / [Interactive terminal](https://azraelsecurity.vercel.app)
 

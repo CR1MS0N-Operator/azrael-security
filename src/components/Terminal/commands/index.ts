@@ -147,10 +147,10 @@ ${colors.blue}3. NightForge${colors.reset} — Arch Linux workstation
    ${colors.purple}▸${colors.reset} Stack: Omarchy, rootless Podman, Go-backed TETHER dashboard
    ${colors.purple}▸${colors.reset} URL: github.com/CR1MS0N-Operator/nightforge
 
-${colors.blue}4. security-research${colors.reset} — Vulnerability research
+${colors.blue}4. Research${colors.reset} — Vulnerability research
    ${colors.purple}▸${colors.reset} Status: Active (CVE-2025-23266)
    ${colors.purple}▸${colors.reset} Focus: Container boundaries, OCI hooks, GPU multi-tenant
-   ${colors.purple}▸${colors.reset} URL: github.com/CR1MS0N-Operator/security-research
+   ${colors.purple}▸${colors.reset} URL: azraelsecurity.vercel.app/research
 
 ${colors.blue}5. Azrael Security${colors.reset} — This portfolio
    ${colors.purple}▸${colors.reset} Status: Active
