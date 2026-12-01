@@ -1,0 +1,66 @@
+<h1>StackSmash CTF — re-2 Reverse Engineering</h1>
+<h2>Metadata</h2>
+<ul>
+<li><strong>Challenge:</strong> re-2</li>
+<li><strong>Platform:</strong> StackSmash</li>
+<li><strong>Category:</strong> Reverse Engineering</li>
+<li><strong>Difficulty:</strong> Beginner → Intermediate</li>
+<li><strong>Architecture:</strong> x86_64 (64-bit ELF)</li>
+<li><strong>Protections:</strong> Stripped, dynamically linked</li>
+<li><strong>Time Spent:</strong> ~3 hours (multi-session)</li>
+<li><strong>Tools:</strong> file, strings, ltrace, gdb (gef)</li>
+</ul>
+<h2>Objective</h2>
+<p>Reverse engineer a stripped 64-bit ELF binary to determine the correct <code>flag{hex}</code>-formatted input that satisfies internal validation logic and triggers the success message.</p>
+<hr>
+<h2>Recon</h2>
+<h3>Binary identification</h3>
+<pre><code>file ./re-2
+</code></pre>
+<p><img src="/research/stacksmash-re-2/binary-identification.png" alt=""></p>
+<h3>Embedded strings</h3>
+<pre><code>strings ./re-2
+</code></pre>
+<p><img src="/research/stacksmash-re-2/strings-output.png" alt=""></p>
+<p>Key observations from strings:</p>
+<ul>
+<li>The expected wrapper begins with <code>flag{</code></li>
+<li>libc usage suggests early gating (<code>fgets</code>, <code>strncmp</code>, <code>strlen</code>)</li>
+<li>The prompt indicates the payload is <strong>hex-encoded</strong> inside <code>flag{...}</code></li>
+</ul>
+<h3>Dynamic reconnaissance</h3>
+<pre><code>ltrace -f ./re-2
+</code></pre>
+<p><img src="/research/stacksmash-re-2/ltrace-output.png" alt=""></p>
+<p>Observation: input is rejected unless it begins with the <code>flag{</code> prefix, confirming an early prefix gate before deeper validation occurs.</p>
+<hr>
+<h2>Analysis</h2>
+<h3>Hex decoding and buffer construction</h3>
+<p>After passing format checks, the binary decodes each pair of hex characters into a byte and writes decoded bytes into a local buffer for later validation.</p>
+<p><img src="/research/stacksmash-re-2/decoded-hex-buffer.png" alt=""></p>
+<h3>XOR-based comparison</h3>
+<p>Instead of calling <code>memcmp</code>, the binary compares buffers using XOR/OR operations across chunks, implementing a custom equality check.</p>
+<p><img src="/research/stacksmash-re-2/xor-comparison.png" alt=""></p>
+<h3>Length constraint</h3>
+<p>The validator enforces an exact decoded length of <strong>25 bytes</strong>, implying <strong>50 hex characters</strong> inside <code>flag{...}</code>.</p>
+<hr>
+<h2>Outcome / Validation</h2>
+<p>Submitting the correct <code>flag{hex}</code> input produces the expected success message.</p>
+<p><img src="/research/stacksmash-re-2/final-flag-redacted.png" alt=""></p>
+<p>Flag (redacted): <code>flag{████████████████████████████████}</code></p>
+<hr>
+<h2>Key takeaways</h2>
+<ul>
+<li>Prefix and format constraints reduce the search space early.</li>
+<li>Hex decoding introduces strict structural requirements (even length, fixed decoded size).</li>
+<li>XOR/OR comparison patterns commonly replace obvious library comparisons.</li>
+<li>Debugger-assisted extraction reduces transcription errors and improves reproducibility.</li>
+</ul>
+<h2>Techniques &#x26; patterns</h2>
+<ul>
+<li><strong>Constraints-first:</strong> document prefix/charset/length requirements before deeper logic.</li>
+<li><strong>Decode → buffer → compare:</strong> model validation as a pipeline.</li>
+<li><strong>Recognize chunked XOR/OR checks:</strong> a common signature for custom equality logic.</li>
+</ul>
+<h2>Defensive notes</h2>
+<p>Client-side deterministic validation remains recoverable via static and dynamic analysis. Stripping increases effort but does not prevent reconstruction of validation logic.</p>

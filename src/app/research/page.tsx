@@ -62,14 +62,14 @@ export default function ResearchPage() {
             <span className="flex flex-col items-end gap-[10px] min-[641px]:flex-row min-[641px]:items-center min-[641px]:justify-end">
               {pub.summary_url && (
                 <a
-                  href={pub.summary_url}
+                  href={pub.summary_url?.replace("https://azraelsecurity.vercel.app", "") ?? "#"}
                   className="text-link inline-flex items-center whitespace-nowrap text-[length:10px] gap-[6px] min-[641px]:text-[length:12px] min-[641px]:gap-[12px]"
                 >
                   Report <Arrow />
                 </a>
               )}
               <a
-                href={pub.url}
+                href={pub.url?.replace("https://azraelsecurity.vercel.app", "") ?? "#"}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-link inline-flex items-center whitespace-nowrap text-[length:10px] gap-[6px] min-[641px]:text-[length:12px] min-[641px]:gap-[12px]"

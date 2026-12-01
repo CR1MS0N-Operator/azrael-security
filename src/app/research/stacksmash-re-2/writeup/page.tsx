@@ -2,7 +2,7 @@ import { readFileSync } from "fs";
 import path from "path";
 import type { Metadata } from "next";
 import DetailPageLayout from "@/components/DetailPageLayout";
-import ResearchMarkdown from "@/components/ResearchMarkdown";
+
 
 export const metadata: Metadata = {
   title: "StackSmash re-2 — Full Writeup",
@@ -11,8 +11,8 @@ export const metadata: Metadata = {
 };
 
 export default function StackSmashRe2WriteupPage() {
-  const source = readFileSync(
-    path.join(process.cwd(), "src/content/research/stacksmash-re-2-writeup.md"),
+  const html = readFileSync(
+    path.join(process.cwd(), "src/content/research/stacksmash-re-2-writeup.html"),
     "utf8"
   );
   return (
@@ -25,7 +25,7 @@ export default function StackSmashRe2WriteupPage() {
         <p className="mb-10 font-mono text-xs uppercase tracking-wider text-[var(--muted)]">
           Published February 8, 2026 · Full writeup with evidence captures
         </p>
-        <ResearchMarkdown source={source} />
+        <div className="research-markdown" dangerouslySetInnerHTML={{ __html: html }} />
       </div>
     </DetailPageLayout>
   );

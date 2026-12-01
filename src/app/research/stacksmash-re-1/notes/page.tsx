@@ -2,7 +2,7 @@ import { readFileSync } from "fs";
 import path from "path";
 import type { Metadata } from "next";
 import DetailPageLayout from "@/components/DetailPageLayout";
-import ResearchMarkdown from "@/components/ResearchMarkdown";
+
 
 export const metadata: Metadata = {
   title: "StackSmash re-1 — Investigation Notes",
@@ -11,8 +11,8 @@ export const metadata: Metadata = {
 };
 
 export default function StackSmashRe1NotesPage() {
-  const source = readFileSync(
-    path.join(process.cwd(), "src/content/research/stacksmash-re-1-notes.md"),
+  const html = readFileSync(
+    path.join(process.cwd(), "src/content/research/stacksmash-re-1-notes.html"),
     "utf8"
   );
   return (
@@ -25,7 +25,7 @@ export default function StackSmashRe1NotesPage() {
         <p className="mb-10 font-mono text-xs uppercase tracking-wider text-[var(--muted)]">
           Work in progress · Early reconnaissance notes only
         </p>
-        <ResearchMarkdown source={source} />
+        <div className="research-markdown" dangerouslySetInnerHTML={{ __html: html }} />
       </div>
     </DetailPageLayout>
   );

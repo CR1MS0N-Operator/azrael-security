@@ -2,7 +2,7 @@ import { readFileSync } from "fs";
 import path from "path";
 import type { Metadata } from "next";
 import DetailPageLayout from "@/components/DetailPageLayout";
-import ResearchMarkdown from "@/components/ResearchMarkdown";
+
 
 export const metadata: Metadata = {
   title: "Below the Abstraction — Full Paper",
@@ -11,8 +11,8 @@ export const metadata: Metadata = {
 };
 
 export default function ContainerBoundariesPaperPage() {
-  const source = readFileSync(
-    path.join(process.cwd(), "src/content/research/container-boundaries-paper.md"),
+  const html = readFileSync(
+    path.join(process.cwd(), "src/content/research/container-boundaries-paper.html"),
     "utf8"
   );
   return (
@@ -25,7 +25,7 @@ export default function ContainerBoundariesPaperPage() {
         <p className="mb-10 font-mono text-xs uppercase tracking-wider text-[var(--muted)]">
           Whitepaper 1 · Published April 12, 2026 · Full text with figures
         </p>
-        <ResearchMarkdown source={source} />
+        <div className="research-markdown" dangerouslySetInnerHTML={{ __html: html }} />
       </div>
     </DetailPageLayout>
   );

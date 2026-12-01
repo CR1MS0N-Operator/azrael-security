@@ -1,0 +1,66 @@
+<blockquote>
+<p><strong>Unfinished investigation notes.</strong> This document captures early reconnaissance only. Analysis and outcome sections are still in progress, the challenge is not solved here, and it is intentionally excluded from the publication catalog.</p>
+</blockquote>
+<h1>StackSmash CTF — re-1 Reverse Engineering</h1>
+<h2>Metadata</h2>
+<ul>
+<li><strong>Challenge:</strong> re-1</li>
+<li><strong>Platform:</strong> StackSmash</li>
+<li><strong>Category:</strong> Reverse Engineering</li>
+<li><strong>Difficulty:</strong> Beginner</li>
+<li><strong>Architecture:</strong> ELF 32-bit (x86)</li>
+<li><strong>Protections:</strong> PIE, not stripped</li>
+<li><strong>Date:</strong> 2026-01-05</li>
+<li><strong>Time Spent:</strong> not recorded</li>
+<li><strong>Tools:</strong> file, strings, gdb, (planned) Binary Ninja</li>
+</ul>
+<hr>
+<h2>Objective</h2>
+<p>Identify the validation logic in the binary and determine the input that triggers the success condition (prints <code>correct!</code> / reveals the flag).</p>
+<hr>
+<h2>Recon</h2>
+<h3>File information</h3>
+<pre><code class="language-bash">file ./re-1
+ls -lh ./re-1
+</code></pre>
+<p>Notable traits:</p>
+<ul>
+<li>32-bit PIE ELF</li>
+<li>not stripped (symbols present)</li>
+<li>interactive behavior (reads stdin)</li>
+</ul>
+<h3>Runtime behavior</h3>
+<p>When executed, the program blocks waiting for input. After providing input, it returns to the host prompt without printing an obvious error message. This suggests early-exit validation logic (fail-fast without verbose errors).</p>
+<h3>Current Status</h3>
+<p>This writeup currently captures early reconnaissance and investigation notes. Once the full solution/validation steps are documented, the Analysis and Outcome/Validation sections will be expanded.</p>
+<h3>Analysis (WIP)</h3>
+<p>Planned analysis path:</p>
+<ol>
+<li>Identify <code>main</code> and input-handling functions</li>
+<li>Locate the "win condition" branch leading to <code>correct!</code></li>
+<li>Determine what is compared/validated (string compare, byte checks, arithmetic transform, etc.)</li>
+<li>Reconstruct the expected input and verify locally</li>
+</ol>
+<h3>Outcome / Validation (WIP)</h3>
+<p>To finalize:</p>
+<ol>
+<li>Record the exact input used</li>
+<li>Show the local success output (<code>correct!</code> and/or flag)</li>
+<li>Confirm the same input works against the remote challenge (if applicable)</li>
+</ol>
+<h3>Key Takeaways (so far)</h3>
+<ul>
+<li>Silent termination after input can indicate early mismatch exits without error paths.</li>
+<li>"Not stripped" binaries reduce friction: symbols and strings often provide quick anchors (<code>main</code>, libc calls, success text).</li>
+</ul>
+<h3>Appendix — Early Notes (raw log)</h3>
+<p>These were initial observations before deeper analysis:</p>
+<ul>
+<li>File info: <code>re-1: ELF 32-bit LSB pie executable ... not stripped</code></li>
+<li>Size: ~15 KB</li>
+<li>Observed behavior: blocks on input; exits immediately after input is provided</li>
+<li>Interesting strings: <code>correct!</code>, <code>main</code>, <code>simple.c</code>, <code>puts</code>, <code>printf</code></li>
+<li>Open questions at the time: what is checked / where is the win condition</li>
+</ul>
+<h3>Next steps planned</h3>
+<p>Open in Binary Ninja; locate <code>main</code>; analyze logic.</p>
