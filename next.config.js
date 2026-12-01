@@ -9,6 +9,15 @@ const withMDX = require('@next/mdx')({
 
 const nextConfig = {
   pageExtensions: ['ts', 'tsx', 'js', 'jsx', 'md', 'mdx'],
+  async redirects() {
+    return [
+      {
+        source: '/projects/aclguard',
+        destination: '/projects/lant3rn',
+        permanent: true,
+      },
+    ];
+  },
   experimental: {
     mdxRs: true,
   },

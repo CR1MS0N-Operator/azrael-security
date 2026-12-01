@@ -44,7 +44,7 @@ Status: Currently focused on offensive security projects and writeups
 **Output**: 
 ```
 Current Projects:
-1. ACLGuard - Active Directory ACL risk discovery
+1. Lant3rn - Active Directory ACL risk discovery
 2. YouTube Channel (Coming Soon) - Walkthroughs and tooling notes
 3. Reverse Engineering & Binary Exploitation - Writeups and walkthroughs
 ```
@@ -276,7 +276,7 @@ Login incorrect
 **Example**:
 ```bash
 grep active-directory
-# Returns: ACLGuard project, AD attack paths research, etc.
+# Returns: Lant3rn project, AD attack paths research, etc.
 ```
 
 ## Error Handling

@@ -40,7 +40,7 @@ export const portfolioContent: PortfolioContent[] = [
   {
     file: "https://github.com/CR1MS0N-Operator/Lant3rn",
     line: 1,
-    content: "ACLGuard \u2014 C-based read-only LDAP auditing with group-membership heuristics and risk scores. Lantern Go rewrite and raw ACE parsing are planned.",
+    content: "Lant3rn \u2014 C-based read-only LDAP auditing with group-membership heuristics and risk scores. The Lantern Go rewrite and raw ACE parsing are planned.",
     category: "projects"
   },
   {

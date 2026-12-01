@@ -26,31 +26,34 @@ const capabilities = [
   },
 ];
 
-export default function ACLGuardProjectPage() {
+export default function Lant3rnProjectPage() {
   return (
     <DetailPageLayout
-      title="ACLGuard"
+      title="Lant3rn"
       subtitle="Active Directory permission auditing. Read-only, terminal-first, inspectable."
       breadcrumb={{ label: "Projects", href: "/projects" }}
     >
       <div className="container pb-24 space-y-16 ml-[auto] mr-[auto] w-[calc(100%_-_40px)] min-[641px]:w-[calc(100%_-_64px)] min-[1051px]:w-[min(1280px,_calc(100%_-_112px))]">
-        <section aria-labelledby="aclguard-overview">
+        <section aria-labelledby="lant3rn-overview">
+          <span id="aclguard-overview" aria-hidden="true" />
           <span className="eyebrow accent font-normal block text-[#b2adb3] leading-[1.8] text-[length:8px] tracking-[0.09em] min-[641px]:text-[length:10px] min-[641px]:tracking-[0.13em] text-[var(--crimson)]">
             IDENTITY & ACCESS / C · OPENLDAP · JSON-C
           </span>
-          <h2 id="aclguard-overview" className="text-3xl mt-6 mb-6">
+          <h2 id="lant3rn-overview" className="text-3xl mt-6 mb-6">
             Read the findings. Know the boundary.
           </h2>
           <p className="muted leading-relaxed max-w-3xl text-[var(--muted)]">
-            The Lant3rn repository ships ACLGuard, the C baseline. Query
-            directory users over LDAP, flag high-risk group memberships, and
-            inspect ATT&CK-mapped findings. Lantern is the codename for the
-            planned Go rewrite, not a second working binary.
+            Lant3rn is the Active Directory permission auditor: query directory
+            users over LDAP, flag high-risk group memberships, and inspect
+            ATT&CK-mapped findings. The current C baseline ships as the
+            aclguard binary; the planned Go rewrite is not a second working
+            binary.
           </p>
         </section>
 
-        <section aria-labelledby="aclguard-capabilities">
-          <h2 id="aclguard-capabilities" className="text-3xl mb-8">
+        <section aria-labelledby="lant3rn-capabilities">
+          <span id="aclguard-capabilities" aria-hidden="true" />
+          <h2 id="lant3rn-capabilities" className="text-3xl mb-8">
             What ships today
           </h2>
           <div className="grid md:grid-cols-2 gap-6">
@@ -76,8 +79,9 @@ export default function ACLGuardProjectPage() {
           automatic remediation or Entra ID support.
         </Callout>
 
-        <section aria-labelledby="aclguard-start">
-          <h2 id="aclguard-start" className="text-3xl mb-6">
+        <section aria-labelledby="lant3rn-start">
+          <span id="aclguard-start" aria-hidden="true" />
+          <h2 id="lant3rn-start" className="text-3xl mb-6">
             Try the offline fixtures
           </h2>
           <p className="muted leading-relaxed mb-6 text-[var(--muted)]">
@@ -102,7 +106,7 @@ make clean && make
           </p>
         </section>
 
-        <nav aria-label="ACLGuard sources" className="flex flex-wrap gap-4">
+        <nav aria-label="Lant3rn sources" className="flex flex-wrap gap-4">
           <a
             className="button button-primary inline-flex items-center justify-between min-h-[48px] font-medium py-[12px] px-[14px] text-[length:10px] gap-[18px] min-[641px]:py-[14px] min-[641px]:px-[18px] min-[641px]:text-[length:11px] min-[641px]:gap-[30px] text-[#fff]"
             href={repository}

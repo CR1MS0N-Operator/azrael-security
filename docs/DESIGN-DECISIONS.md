@@ -22,7 +22,7 @@ projects or research.
 
 **Decision — 2026-12-01:** Pinned crimson-globe hero → zoom dive through
 application, network, operating system, and kernel layers → horizontal
-NightForge, C4, and ACLGuard project strip → selected research reports →
+NightForge, C4, and Lant3rn project strip → selected research reports →
 three existing certificate cards → live terminal → contact in the footer.
 Projects and reports retain their own pages. Rejected alternatives: research
 before projects, or dropping the zoom dive.
@@ -78,7 +78,7 @@ terminal boot.
 ## Content truth
 
 Project summaries and detail pages follow their current merged source
-READMEs. Distinguish the shipping ACLGuard C baseline from the planned Lantern
+READMEs. Distinguish the shipping Lant3rn C baseline from the planned Lantern
 Go rewrite; do not claim a dedicated c4 Sliver provider or implemented Mythic
 destroy. NightForge's retired duplicate observability services are not part of
 the current workstation stack. Raw research remains on GitHub; selected site

@@ -69,8 +69,8 @@ export const attackSimulations: Record<string, AttackSimulation> = {
       }
     ],
     automation: {
-      tool: "ACLGuard v2.0",
-      github: "github.com/CR1MS0N-Operator/ACLGuard-Active-Directory-Permission-Auditor",
+      tool: "Lant3rn v2.0",
+      github: "github.com/CR1MS0N-Operator/Lant3rn",
       feature: "Automated Kerberoasting with AI target selection"
     },
     detection: [
@@ -116,8 +116,8 @@ export const attackSimulations: Record<string, AttackSimulation> = {
       }
     ],
     automation: {
-      tool: "ACLGuard v2.0",
-      github: "github.com/CR1MS0N-Operator/ACLGuard-Active-Directory-Permission-Auditor",
+      tool: "Lant3rn v2.0",
+      github: "github.com/CR1MS0N-Operator/Lant3rn",
       feature: "Automated Golden Ticket generation and validation"
     },
     detection: [
@@ -163,8 +163,8 @@ export const attackSimulations: Record<string, AttackSimulation> = {
       }
     ],
     automation: {
-      tool: "ACLGuard v2.0",
-      github: "github.com/CR1MS0N-Operator/ACLGuard-Active-Directory-Permission-Auditor",
+      tool: "Lant3rn v2.0",
+      github: "github.com/CR1MS0N-Operator/Lant3rn",
       feature: "Automated AS-REP Roasting with user enumeration"
     },
     detection: [
@@ -210,8 +210,8 @@ export const attackSimulations: Record<string, AttackSimulation> = {
       }
     ],
     automation: {
-      tool: "ACLGuard v2.0",
-      github: "github.com/CR1MS0N-Operator/ACLGuard-Active-Directory-Permission-Auditor",
+      tool: "Lant3rn v2.0",
+      github: "github.com/CR1MS0N-Operator/Lant3rn",
       feature: "Automated DCSync with stealth techniques"
     },
     detection: [

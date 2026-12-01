@@ -163,7 +163,7 @@ MitreMatrix/
 ├── MitreMatrix.tsx      # Main grid component
 ├── TechniqueCard.tsx    # Individual technique display
 └── data/
-    └── coverageData.ts  # 5 techniques mapped to ACLGuard coverage
+    └── coverageData.ts  # 5 techniques mapped to Lant3rn coverage
 ```
 
 **Architecture**:
