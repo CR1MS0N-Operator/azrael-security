@@ -128,12 +128,13 @@ ${colors.yellow}━━━━━━━━━━━━━━━━━━━━━�
 
 Real projects, real results:
 
-${colors.blue}1. ACLGuard${colors.reset} — AD ACL risk discovery
+${colors.blue}1. ACLGuard${colors.reset} — Read-only AD permission auditing
    ${colors.purple}▸${colors.reset} Status: Active Development
    ${colors.purple}▸${colors.reset} Tech: C, LDAP, Active Directory
    ${colors.purple}▸${colors.reset} Purpose: AD permissions auditing & attack surface
-   ${colors.purple}▸${colors.reset} Features: Risky ACE detection, mock/LDAP modes
-   ${colors.purple}▸${colors.reset} URL: github.com/CR1MS0N-Operator/ACLGuard-Active-Directory-Permission-Auditor
+   ${colors.purple}▸${colors.reset} Features: Group-membership heuristics, mock/LDAP modes
+   ${colors.purple}▸${colors.reset} Planned: Lantern Go rewrite, raw ACE parsing, permission graphs
+   ${colors.purple}▸${colors.reset} URL: github.com/CR1MS0N-Operator/Lant3rn
 
 ${colors.blue}2. Veil${colors.reset} — C2 red team infrastructure
    ${colors.purple}▸${colors.reset} Status: Active
@@ -143,7 +144,7 @@ ${colors.blue}2. Veil${colors.reset} — C2 red team infrastructure
 
 ${colors.blue}3. NightForge${colors.reset} — Arch Linux workstation
    ${colors.purple}▸${colors.reset} Status: Active
-   ${colors.purple}▸${colors.reset} Stack: Niri compositor, Quickshell UI, Matugen theming
+   ${colors.purple}▸${colors.reset} Stack: Omarchy, rootless Podman, Go-backed TETHER dashboard
    ${colors.purple}▸${colors.reset} URL: github.com/CR1MS0N-Operator/nightforge
 
 ${colors.blue}4. security-research${colors.reset} — Vulnerability research
@@ -337,7 +338,7 @@ ${colors.magenta}USER       PID  %CPU  %MEM    VSZ   RSS TTY      STAT START   T
 ${colors.purple}darrius   1337  35.0  18.0  2048M  512M pts/0    R+   Sep01   92:14 lant3rn --ad-auditor --ace-detection${colors.reset}
 ${colors.purple}darrius   2048  28.0  15.0  1536M  384M pts/1    S+   Sep15   76:23 v3il --wireguard-mesh --mythic${colors.reset}
 ${colors.purple}darrius   3141  20.0  12.0  1024M  256M pts/2    S+   Oct01   58:10 nightforge --omarchy --harnessd${colors.reset}
-${colors.white}darrius   4096  12.0   8.0   768M  128M pts/3    I    Sep20   31:45 c4 --mythic --sliver${colors.reset}
+${colors.white}darrius   4096  12.0   8.0   768M  128M pts/3    I    Sep20   31:45 c4 status mythic${colors.reset}
 ${colors.white}darrius   7777   3.0   2.0   256M   32M pts/4    I    Oct15    6:18 portfolio-site --next.js --react${colors.reset}
 `;
 

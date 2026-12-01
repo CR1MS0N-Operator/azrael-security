@@ -5,7 +5,7 @@ export const projects = [
     category: "OPERATOR ENVIRONMENT",
     status: "Flagship project",
     description:
-      "A reproducible workstation for the agentic era. Red team operations, isolated toolchains, and a 10-layer validation harness.",
+      "An Omarchy-based operator workstation. Inspectable desktop configuration, rootless Podman toolchains, and the TETHER monitoring harness.",
     tags: ["Go", "Omarchy", "Podman"],
     href: "/projects/nightforge",
     symbol: "N/",
@@ -23,11 +23,11 @@ export const projects = [
   },
   {
     slug: "lant3rn",
-    name: "Lant3rn",
+    name: "ACLGuard",
     category: "IDENTITY & ACCESS",
-    status: "Active development",
+    status: "C baseline · Go rewrite planned",
     description:
-      "Make hidden permissions visible. Active Directory auditing with LDAP enumeration and ATT&CK-mapped risk scoring.",
+      "Read-only Active Directory auditing. LDAP group-membership signals and ATT&CK-mapped risk scores; the Lantern Go rewrite is planned.",
     tags: ["C", "LDAP", "Active Directory"],
     href: "/projects/aclguard",
     symbol: "L/",
@@ -38,8 +38,8 @@ export const projects = [
     category: "COMMAND & CONTROL",
     status: "Active development",
     description:
-      "One control plane for C2 infrastructure. Deploy, manage, and destroy frameworks from a single CLI.",
-    tags: ["C2", "Mythic", "Sliver"],
+      "One interface for Mythic and generic exec providers. Manage an existing Compose installation and inspect its GraphQL API; Mythic destroy is not implemented.",
+    tags: ["Go", "Mythic", "Docker Compose"],
     href: "https://github.com/CR1MS0N-Operator/c4",
     symbol: "C/",
   },
