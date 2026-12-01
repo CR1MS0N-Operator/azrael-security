@@ -3,13 +3,13 @@
     {
       "title": "Below the Abstraction: Hook Isolation Failures in the NVIDIA Container Toolkit",
       "published_at": "2026-04-12",
-      "url": "https://azraelsecurity.vercel.app/research/container-boundaries/paper",
+      "url": "https://azraelsecurity.vercel.app/research/container-boundaries/paper.md",
       "summary_url": "https://azraelsecurity.vercel.app/research/container-boundaries"
     },
     {
       "title": "StackSmash CTF — re-2 Reverse Engineering",
       "published_at": "2026-02-08",
-      "url": "https://azraelsecurity.vercel.app/research/stacksmash-re-2/writeup",
+      "url": "https://azraelsecurity.vercel.app/research/stacksmash-re-2/writeup.md",
       "summary_url": "https://azraelsecurity.vercel.app/research/stacksmash-re-2"
     }
   ]

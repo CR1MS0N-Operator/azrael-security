@@ -22,6 +22,8 @@ Container boundary analysis, Active Directory security, and low-level systems re
 
 Raw research papers, writeups, and figures are published on this site under [/research](https://azraelsecurity.vercel.app/research). The security-research repository remains the archival source for material not yet migrated.
 
+The machine-readable publication catalog is served at [`/research/publications.json`](https://azraelsecurity.vercel.app/research/publications.json): `publications[]` with `title`, `published_at` (`YYYY-MM-DD`), `url` (raw Markdown source), and optional `summary_url` (executive report), all under `/research/`. Raw Markdown for each work is available at its `url` (e.g. `/research/container-boundaries/paper.md`).
+
 ### 02 / [Interactive terminal](https://azraelsecurity.vercel.app)
 
 Scroll to the terminal and select **Launch interactive terminal**. Then start with `help`, follow `tour`, or use `projects` to navigate the work. **Tab** completes commands; **Escape** returns focus to page navigation. Built-in attack simulations are educational walkthroughs inside the site.
