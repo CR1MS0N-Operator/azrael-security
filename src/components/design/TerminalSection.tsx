@@ -69,7 +69,7 @@ export default function TerminalSection() {
       </div>
       <p className="terminal-note mono">
         A SIMULATED SHELL. REAL RESEARCH.{" "}
-        <span>TRY: help · projects · research · tour</span>
+        <span>TRY: help · projects · about · tour</span>
       </p>
     </section>
   );
