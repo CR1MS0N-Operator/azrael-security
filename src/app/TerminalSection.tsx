@@ -9,6 +9,7 @@ export default function TerminalSection() {
   return (
     <section
       id="terminal"
+      tabIndex={-1}
       className="terminal-section section container pt-[64px] pb-[64px] min-[641px]:pt-[100px] min-[641px]:pb-[100px] ml-[auto] mr-[auto] w-[calc(100%_-_40px)] min-[641px]:w-[calc(100%_-_64px)] min-[1051px]:w-[min(1280px,_calc(100%_-_112px))]"
       aria-labelledby="terminal-title"
     >

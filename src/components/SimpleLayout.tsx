@@ -13,7 +13,7 @@ interface SimpleLayoutProps {
 export default function SimpleLayout({ children }: SimpleLayoutProps) {
   return (
     <MotionConfig reducedMotion="user">
-      <div id="top" className="site-shell overflow-clip">
+      <div id="top" tabIndex={-1} className="site-shell overflow-clip">
         <Link
           href="#main-content"
           className="skip-link fixed z-[200] top-[8px] left-[12px] py-[12px] px-[20px] text-[white]"

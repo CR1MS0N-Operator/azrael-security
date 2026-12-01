@@ -56,6 +56,7 @@ export default function ProjectReel() {
     <section
       ref={section}
       id="selected-work"
+      tabIndex={-1}
       aria-labelledby="work-title"
       className="relative border-t border-[var(--line)]"
       style={enhanced ? { height: "340svh" } : undefined}

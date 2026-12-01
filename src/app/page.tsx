@@ -16,7 +16,7 @@ export default function Home() {
       <Hero />
       <LayerDive />
       <ProjectReel />
-      <section id="research" className="research-section">
+      <section id="research" tabIndex={-1} className="research-section">
         <div className="container section ml-[auto] mr-[auto] w-[calc(100%_-_40px)] min-[641px]:w-[calc(100%_-_64px)] min-[1051px]:w-[min(1280px,_calc(100%_-_112px))] pt-[64px] pb-[64px] min-[641px]:pt-[100px] min-[641px]:pb-[100px]">
           <div className="section-heading items-end justify-between gap-[32px] block mb-[28px] min-[641px]:flex min-[641px]:mb-[42px]">
             <div>
