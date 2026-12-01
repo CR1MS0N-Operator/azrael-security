@@ -23,7 +23,7 @@ export const journeyMilestones: JourneyMilestone[] = [
   },
   {
     week: 2,
-    title: "ACLGuard v1",
+    title: "Lant3rn v1",
     dateRange: "Sep 8-14",
     status: "completed",
     description: "Python automation framework basics",
@@ -49,7 +49,7 @@ export const journeyMilestones: JourneyMilestone[] = [
   },
   {
     week: 4,
-    title: "ACLGuard Enhancement",
+    title: "Lant3rn Enhancement",
     dateRange: "Sep 22-28",
     status: "completed",
     description: "Advanced automation features",
@@ -145,7 +145,7 @@ export const journeyMilestones: JourneyMilestone[] = [
     status: "upcoming",
     description: "Tool integration and comprehensive testing",
     details: [
-      "ACLGuard + workstation + writeups integration",
+      "Lant3rn + workstation + writeups integration",
       "End-to-end attack simulation",
       "Detection evasion testing",
       "Performance optimization"

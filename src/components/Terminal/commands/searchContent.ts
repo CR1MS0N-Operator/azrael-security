@@ -91,7 +91,7 @@ export function getSearchSuggestions(partialTerm: string): string[] {
     'dcsync', 'dc sync',
     'lateral-movement', 'lateral movement',
     'process-injection', 'process injection',
-    'aclguard',
+    'lant3rn',
     'active-directory', 'active directory',
     'mitre', 'attack', 'technique',
     'python', 'c programming', 'powershell',

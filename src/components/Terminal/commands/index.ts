@@ -128,7 +128,7 @@ ${colors.yellow}━━━━━━━━━━━━━━━━━━━━━�
 
 Real projects, real results:
 
-${colors.blue}1. ACLGuard${colors.reset} — Read-only AD permission auditing
+${colors.blue}1. Lant3rn${colors.reset} — Read-only AD permission auditing
    ${colors.purple}▸${colors.reset} Status: Active Development
    ${colors.purple}▸${colors.reset} Tech: C, LDAP, Active Directory
    ${colors.purple}▸${colors.reset} Purpose: AD permissions auditing & attack surface

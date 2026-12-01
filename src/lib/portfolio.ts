@@ -23,13 +23,13 @@ export const projects = [
   },
   {
     slug: "lant3rn",
-    name: "ACLGuard",
+    name: "Lant3rn",
     category: "IDENTITY & ACCESS",
     status: "C baseline · Go rewrite planned",
     description:
       "Read-only Active Directory auditing. LDAP group-membership signals and ATT&CK-mapped risk scores; the Lantern Go rewrite is planned.",
     tags: ["C", "LDAP", "Active Directory"],
-    href: "/projects/aclguard",
+    href: "/projects/lant3rn",
     symbol: "L/",
   },
   {

@@ -31,7 +31,7 @@ export default function ToolsSection() {
     },
     {
       id: 'lant3rn',
-      title: 'Lant3rn (ACLGuard)',
+      title: 'Lant3rn',
       description: 'Lightweight Active Directory permission auditor — LDAP enumeration, MITRE ATT&CK-mapped risk scoring, deterministic JSON/CSV output.',
       icon: '🛡️',
       color: 'purple',
@@ -39,7 +39,7 @@ export default function ToolsSection() {
       status: 'Active Development',
       stars: 0,
       forks: 0,
-      link: '/projects/aclguard'
+      link: '/projects/lant3rn'
     }
   ]
 
