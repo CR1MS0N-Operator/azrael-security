@@ -38,6 +38,9 @@ three homepage credentials. Operation Cyberdyne — Capture the Flag (Rogue
 Labs) is an additional event credential on About only, including the full
 list and carousel. Its public issuer badge is stored locally. Keep exactly
 the original three homepage cards.
+The supplied COSJ issuer URL does not expose a credential to signed-out
+visitors. Keep the owner's URL, explain that sign-in may be required, and
+also offer the existing public certificate image in all three presentations.
 
 ## Accepted: retain the world background video
 
@@ -46,6 +49,7 @@ homepage's crimson globe, with a crimson tint. This is the existing
 `/videos/homepage.mp4` clip, separate from the intro's sunrise/sunset assets.
 Keep text readable, provide a pause/play control, pause offscreen/in hidden
 tabs, and use a static frame for reduced-motion and no-JavaScript visitors.
+Background playback waits until the cinematic intro finishes or is skipped.
 
 ## Accepted: geometric Azrael wings mark
 

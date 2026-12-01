@@ -3,8 +3,12 @@
 import { useEffect, useRef, useState } from "react";
 import { useInView } from "framer-motion";
 
+interface HeroVideoProps {
+  enabled: boolean;
+}
+
 /** Main's world footage, tinted to sit behind the new crimson boundary art. */
-export default function HeroVideo() {
+export default function HeroVideo({ enabled }: HeroVideoProps) {
   const video = useRef<HTMLVideoElement>(null);
   const inView = useInView(video);
   const [reduced, setReduced] = useState(true);
@@ -23,7 +27,7 @@ export default function HeroVideo() {
     const element = video.current;
     if (!element) return;
     const update = () => {
-      if (reduced || paused || !inView || document.hidden || failed) {
+      if (!enabled || reduced || paused || !inView || document.hidden || failed) {
         element.pause();
       } else {
         void element.play().catch((error: DOMException) => {
@@ -37,14 +41,14 @@ export default function HeroVideo() {
       document.removeEventListener("visibilitychange", update);
       element.pause();
     };
-  }, [reduced, paused, inView, failed]);
+  }, [enabled, reduced, paused, inView, failed]);
 
   return (
     <>
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-[-3] overflow-hidden">
         <video
           ref={video}
-          src="/videos/homepage.mp4"
+          src={enabled ? "/videos/homepage.mp4" : undefined}
           poster="/images/hero-world-poster.jpg"
           muted
           loop
@@ -58,7 +62,7 @@ export default function HeroVideo() {
         <div className="absolute inset-0 bg-gradient-to-r from-[#09090b]/80 via-[#09090b]/20 to-[#09090b]/20" />
         <div className="absolute inset-0 bg-gradient-to-b from-[#09090b]/30 via-transparent to-[#09090b]" />
       </div>
-      {!reduced && !failed && (
+      {enabled && !reduced && !failed && (
         <button
           type="button"
           onClick={() => setPaused((value) => !value)}

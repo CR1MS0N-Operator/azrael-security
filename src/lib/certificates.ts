@@ -1,5 +1,15 @@
 /** Credentials and verification pages supplied by the owner. */
-export const certificates = [
+interface Certificate {
+  short: string;
+  title: string;
+  issuer: string;
+  image: string;
+  verification: string;
+  featured: boolean;
+  verificationNote?: string;
+}
+
+export const certificates: Certificate[] = [
   {
     short: "AD-RTS",
     title: "Active Directory Red Team Specialist",
@@ -22,6 +32,7 @@ export const certificates = [
     issuer: "RedTeam Ops",
     image: "/certificates/COSJ.png",
     verification: "https://redops-academy.coursestack.com/completion/8a600225d03bab30",
+    verificationNote: "Issuer sign-in may be required.",
     featured: true,
   },
   {

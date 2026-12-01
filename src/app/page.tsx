@@ -1,19 +1,17 @@
 import Link from "next/link";
-import Hero from "./Hero";
+import OpeningScene from "./OpeningScene";
 import Arrow from "@/components/design/Arrow";
 import { ResearchRow } from "@/components/design/PortfolioCards";
 import { research } from "@/lib/portfolio";
 import TerminalSection from "./TerminalSection";
 import ProjectReel from "./ProjectReel";
 import LayerDive from "./LayerDive";
-import CinematicIntro from "./CinematicIntro";
 import CertificateCards from "./CertificateCards";
 
 export default function Home() {
   return (
     <>
-      <CinematicIntro />
-      <Hero />
+      <OpeningScene />
       <LayerDive />
       <ProjectReel />
       <section id="research" tabIndex={-1} className="research-section">

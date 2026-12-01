@@ -105,7 +105,7 @@ export default function CertificateCarousel() {
               <div className="relative mx-auto h-[280px] max-w-4xl sm:h-[420px]">
                 <Image
                   src={certificate.image}
-                  alt={`${certificate.title} certificate, ${certificate.issuer}`}
+                  alt={`${certificate.title} credential, ${certificate.issuer}`}
                   fill
                   sizes="(min-width: 1024px) 900px, 90vw"
                   className="object-contain"
@@ -119,12 +119,22 @@ export default function CertificateCarousel() {
                   rel="noopener noreferrer"
                   className="text-link inline-flex items-center whitespace-nowrap text-[length:10px] gap-[10px] min-[641px]:text-[length:12px] min-[641px]:gap-[18px]"
                 >
-                  {certificate.verification
+                  {certificate.verificationNote
+                    ? "Issuer verification"
+                    : certificate.verification
                     ? "Verify credential"
                     : "View certificate"}{" "}
                   ↗
                 </a>
               </div>
+              {certificate.verificationNote && (
+                <p className="mx-auto mt-4 max-w-4xl text-xs leading-relaxed text-[var(--muted)]">
+                  {certificate.verificationNote}{" "}
+                  <a href={certificate.image} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
+                    View certificate image ↗
+                  </a>
+                </p>
+              )}
             </div>
           ))}
         </motion.div>

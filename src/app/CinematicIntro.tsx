@@ -11,8 +11,12 @@ interface DockTarget {
   scale: number;
 }
 
+interface CinematicIntroProps {
+  onComplete: () => void;
+}
+
 /** The existing sunrise/sunset story, trimmed to five seconds in crimson. */
-export default function CinematicIntro() {
+export default function CinematicIntro({ onComplete }: CinematicIntroProps) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [active, setActive] = useState(false);
   const [phase, setPhase] = useState<Phase>("azrael");
@@ -23,18 +27,26 @@ export default function CinematicIntro() {
   useEffect(() => {
     const element = dialog.current;
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (!element || preference.matches) return;
+    if (!element || preference.matches) {
+      onComplete();
+      return;
+    }
     try {
       const recent = Number(localStorage.getItem("introLastSeen") || 0);
       if (
         sessionStorage.getItem("hasSeenIntro") === "true" ||
         Date.now() - recent < 300_000
-      )
+      ) {
+        onComplete();
         return;
+      }
     } catch {
       /* Storage restrictions must never prevent entering the site. */
     }
-    if (window.location.hash) return;
+    if (window.location.hash) {
+      onComplete();
+      return;
+    }
 
     const root = document.documentElement;
     const previousOverflow = root.style.overflow;
@@ -47,6 +59,7 @@ export default function CinematicIntro() {
       timers.forEach(clearTimeout);
       element.close();
       setActive(false);
+      onComplete();
       root.style.overflow = previousOverflow;
       try {
         sessionStorage.setItem("hasSeenIntro", "true");
@@ -101,7 +114,7 @@ export default function CinematicIntro() {
       root.style.overflow = previousOverflow;
       finish.current = () => {};
     };
-  }, []);
+  }, [onComplete]);
 
   const wings = phase === "wings" || phase === "dock";
   return (

@@ -8,7 +8,11 @@ import BoundaryGraphic from "@/components/design/BoundaryGraphic";
 import useSceneMotion from "./useSceneMotion";
 import HeroVideo from "./HeroVideo";
 
-export default function Hero() {
+interface HeroProps {
+  videoEnabled: boolean;
+}
+
+export default function Hero({ videoEnabled }: HeroProps) {
   const hero = useRef<HTMLElement>(null);
   const enhanced = useSceneMotion();
   return (
@@ -41,7 +45,7 @@ export default function Hero() {
           hero.current?.style.setProperty("--pointer-y", "0px");
         }}
       >
-        <HeroVideo />
+        <HeroVideo enabled={videoEnabled} />
         <div className="hero-grid absolute z-[-2]" aria-hidden="true" />
         <div className="hero-art absolute z-[-1] pointer-events-none right-[-23%] top-[100px] w-[100vw] min-[641px]:w-[64vw] min-[641px]:top-[25px] min-[641px]:right-[-11%] min-[1051px]:right-[-3%] min-[1051px]:top-[-12px] min-[1051px]:w-[min(56vw,_770px)] min-[1600px]:right-[calc((100%_-_1440px)_/_2)]">
           <BoundaryGraphic />

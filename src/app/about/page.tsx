@@ -153,6 +153,14 @@ export default function AboutPage() {
                   {certificate.title} ↗
                 </a>
                 <span>{certificate.issuer}</span>
+                {certificate.verificationNote && (
+                  <span>
+                    {certificate.verificationNote}{" "}
+                    <a href={certificate.image} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
+                      View certificate image ↗
+                    </a>
+                  </span>
+                )}
               </p>
             ))}
           </div>

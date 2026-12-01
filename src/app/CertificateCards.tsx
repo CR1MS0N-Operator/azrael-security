@@ -48,13 +48,23 @@ export default function CertificateCards() {
               {certificate.issuer}
             </p>
             <span className="mt-auto font-mono text-[9px] uppercase tracking-wider">
-              {certificate.verification
+              {certificate.verificationNote
+                ? "Issuer verification ↗"
+                : certificate.verification
                 ? "Verify credential ↗"
                 : "View certificate ↗"}
             </span>
           </a>
         ))}
       </div>
+      {homepageCertificates.filter((certificate) => certificate.verificationNote).map((certificate) => (
+        <p key={certificate.short} className="mt-4 text-xs leading-relaxed text-[var(--muted)]">
+          {certificate.short}: {certificate.verificationNote}{" "}
+          <a href={certificate.image} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
+            View certificate image ↗
+          </a>
+        </p>
+      ))}
     </section>
   );
 }
