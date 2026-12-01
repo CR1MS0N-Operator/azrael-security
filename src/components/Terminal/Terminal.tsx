@@ -9,7 +9,11 @@ import { TERMINAL_CONFIG, TOUR_CONFIG } from '@/lib/constants';
 import styles from './Terminal.module.css';
 import '@xterm/xterm/css/xterm.css';
 
-export function Terminal() {
+interface TerminalProps {
+  autoFocus?: boolean;
+}
+
+export function Terminal({ autoFocus = false }: TerminalProps) {
   const terminalRef = useRef<HTMLDivElement>(null);
   const [isReady, setIsReady] = useState(false);
   const [isClient, setIsClient] = useState(false);
@@ -119,9 +123,10 @@ export function Terminal() {
 
       // Prompt function
       const prompt = () => {
-        if (isTourActive && tourMode) {
-          const step = tourMode.getCurrentStep();
-          const total = tourMode.getTotalSteps();
+        const activeTour = tourModeRef.current;
+        if (isTourActiveRef.current && activeTour) {
+          const step = activeTour.getCurrentStep();
+          const total = activeTour.getTotalSteps();
           term.write(`\x1b[1;33m[TOUR MODE - Step ${step}/${total}]\x1b[0m \x1b[1;36moperator@azrael-security\x1b[0m:\x1b[1;34m~\x1b[0m$ `);
         } else {
           term.write('\x1b[1;36mguest@azrael-security\x1b[0m:\x1b[1;34m~\x1b[0m$ ');
@@ -154,6 +159,11 @@ export function Terminal() {
         prompt();
 
         setIsReady(true);
+        // Explicit launch removes its button. Focus the ready prompt only if
+        // the visitor has not moved to another control during lazy loading.
+        if (autoFocus && document.activeElement === document.body) {
+          term.focus();
+        }
       }, 150);
 
       // Handle input (outside setTimeout so it's always available)
@@ -349,7 +359,7 @@ export function Terminal() {
               tempHistoryIndex = -1;
               setHistoryIndex(-1);
               
-              handleCommand(term, currentLine.trim(), prompt, renderPrompt, tourMode, isTourActive, setTourMode, setIsTourActive);
+              handleCommand(term, currentLine.trim(), prompt, renderPrompt, tourModeRef.current, isTourActiveRef.current, setTourMode, setIsTourActive);
             }
           } else {
             // Handle empty input for tour mode
@@ -437,7 +447,7 @@ export function Terminal() {
       mounted = false;
       if (term) term.dispose();
     };
-  }, [isClient]);
+  }, [isClient, autoFocus]);
 
   return (
     <div className={styles.terminalContainer}>
@@ -457,7 +467,7 @@ export function Terminal() {
         aria-describedby="terminal-description"
       />
       <div id="terminal-description" className="sr-only">
-        Interactive terminal with commands to explore the portfolio. Type 'help' to see available commands, 'tour' for a guided walkthrough, or 'whoami' to learn about the developer.
+        Interactive terminal with commands to explore the portfolio. Type &apos;help&apos; to see available commands, &apos;tour&apos; for a guided walkthrough, or &apos;whoami&apos; to learn about the developer.
       </div>
     </div>
   );

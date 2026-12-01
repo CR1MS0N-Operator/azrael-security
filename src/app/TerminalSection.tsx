@@ -47,7 +47,7 @@ export default function TerminalSection() {
         )}
         {active ? (
           <TerminalErrorBoundary>
-            <Terminal />
+            <Terminal autoFocus />
           </TerminalErrorBoundary>
         ) : (
           <div className="terminal-invitation py-[25px] px-[18px] text-[length:10px] min-[641px]:p-[42px] min-[641px]:text-[length:12px]">

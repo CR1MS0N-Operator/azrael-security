@@ -2,19 +2,28 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { motion, useInView, useReducedMotion } from "framer-motion";
+import { motion, useInView } from "framer-motion";
 import { certificates } from "@/lib/certificates";
 
 export default function CertificateCarousel() {
   const section = useRef<HTMLDivElement>(null);
   const inView = useInView(section, { amount: 0.3 });
-  const reduced = useReducedMotion();
+  // Keep server/client markup identical, then follow live preference changes.
+  const [reduced, setReduced] = useState(true);
   const [selected, setSelected] = useState(0);
   const [paused, setPaused] = useState(false);
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
   const autoplay =
     reduced === false && inView && !paused && !hovered && !focused;
+
+  useEffect(() => {
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setReduced(preference.matches);
+    update();
+    preference.addEventListener("change", update);
+    return () => preference.removeEventListener("change", update);
+  }, []);
 
   useEffect(() => {
     if (!autoplay) return;

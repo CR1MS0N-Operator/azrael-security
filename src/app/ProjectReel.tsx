@@ -8,8 +8,8 @@ import Arrow from "@/components/design/Arrow";
 import { projects } from "@/lib/portfolio";
 import useSceneMotion from "./useSceneMotion";
 
-const selectedProjects = ["nightforge", "c4", "lant3rn"].map(
-  (slug) => projects.find((project) => project.slug === slug)!,
+const selectedProjects = ["nightforge", "c4", "lant3rn"].map((slug) =>
+  projects.find((project) => project.slug === slug)!,
 );
 
 export default function ProjectReel() {
@@ -125,7 +125,10 @@ export default function ProjectReel() {
             {selectedProjects.map((project, index) => (
               <div
                 key={project.slug}
-                onFocusCapture={() => revealCard(index)}
+                onFocusCapture={(event) => {
+                  // Do not move links between a pointer press and its click.
+                  if (event.target.matches(":focus-visible")) revealCard(index);
+                }}
                 className={
                   enhanced
                     ? "w-[min(52vw,660px)] shrink-0 [&_.project-visual]:h-[18svh] [&_.project-info]:p-5 [&_.card-action]:mt-4 [&_.tag-row]:mt-3"

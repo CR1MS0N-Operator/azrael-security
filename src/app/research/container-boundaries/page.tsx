@@ -1,5 +1,12 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import DetailPageLayout from "@/components/DetailPageLayout";
+
+export const metadata: Metadata = {
+  title: "Below the Abstraction",
+  description:
+    "Executive report on NVIDIA Container Toolkit hook isolation and runtime-specific environment inheritance under rootless Podman.",
+};
 
 const paper =
   "https://github.com/CR1MS0N-Operator/security-research/blob/main/research/container-boundaries/README.md";
@@ -20,8 +27,8 @@ export default function ContainerBoundariesReport() {
             The question
           </h2>
           <p className="leading-relaxed text-[var(--muted)]">
-            Does a rootless container guarantee that a host-side GPU hook is
-            isolated from container-controlled input? The paper follows
+            How does a rootless runtime isolate a host-side GPU hook from the
+            environment inherited by its invoker? The paper follows
             CVE-2024-0132, CVE-2025-23359, and CVE-2025-23266 across the NVIDIA
             container stack, then compares runtime behavior in a controlled lab.
           </p>
@@ -35,9 +42,10 @@ export default function ContainerBoundariesReport() {
               The unsafe environment reached the hook.
             </h2>
             <p className="text-sm leading-relaxed text-[var(--muted)]">
-              The tested rootless crun path inherited the unsafe hook
-              environment. Rootless operation alone did not exclude this input
-              from the hook boundary.
+              The tested rootless crun path inherited the operator session’s
+              environment into hook processes. This lab result concerns that
+              inherited environment; it does not establish that arbitrary
+              container-controlled input reaches the hook in every deployment.
             </p>
           </div>
           <div className="border border-[var(--line)] bg-[var(--panel)] p-6">
@@ -99,7 +107,10 @@ export default function ContainerBoundariesReport() {
             >
               Defensive guidance ↗
             </a>
-            <Link href="/research" className="text-link inline-flex items-center whitespace-nowrap text-[length:10px] gap-[10px] min-[641px]:text-[length:12px] min-[641px]:gap-[18px]">
+            <Link
+              href="/research"
+              className="text-link inline-flex items-center whitespace-nowrap text-[length:10px] gap-[10px] min-[641px]:text-[length:12px] min-[641px]:gap-[18px]"
+            >
               All research →
             </Link>
           </div>
