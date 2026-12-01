@@ -12,7 +12,7 @@ const capabilities = [
   {
     title: "Reviewable signals",
     description:
-      "Group-name permission heuristics and weighted 0–100 risk scores with ATT&CK mappings. Findings are review leads, not proof of effective permissions or exploitable paths.",
+      "Group-directory-name heuristics and weighted 0–100 risk scores with ATT&CK mappings. Matching fragments can include parent organizational units. Findings are review leads, not proof of effective permissions or exploitable paths.",
   },
   {
     title: "Terminal-first reporting",
@@ -33,15 +33,15 @@ export default function ACLGuardProjectPage() {
       subtitle="Active Directory permission auditing. Read-only, terminal-first, inspectable."
       breadcrumb={{ label: "Projects", href: "/projects" }}
     >
-      <div className="container pb-24 space-y-16">
+      <div className="container pb-24 space-y-16 ml-[auto] mr-[auto] w-[calc(100%_-_40px)] min-[641px]:w-[calc(100%_-_64px)] min-[1051px]:w-[min(1280px,_calc(100%_-_112px))]">
         <section aria-labelledby="aclguard-overview">
-          <span className="eyebrow accent">
+          <span className="eyebrow accent font-normal block text-[#b2adb3] leading-[1.8] text-[length:8px] tracking-[0.09em] min-[641px]:text-[length:10px] min-[641px]:tracking-[0.13em] text-[var(--crimson)]">
             IDENTITY & ACCESS / C · OPENLDAP · JSON-C
           </span>
           <h2 id="aclguard-overview" className="text-3xl mt-6 mb-6">
             Read the findings. Know the boundary.
           </h2>
-          <p className="muted leading-relaxed max-w-3xl">
+          <p className="muted leading-relaxed max-w-3xl text-[var(--muted)]">
             The Lant3rn repository ships ACLGuard, the C baseline. Query
             directory users over LDAP, flag high-risk group memberships, and
             inspect ATT&CK-mapped findings. Lantern is the codename for the
@@ -59,9 +59,9 @@ export default function ACLGuardProjectPage() {
                 key={capability.title}
                 className="border border-gray-700 rounded-lg p-6"
               >
-                <span className="eyebrow accent">0{index + 1} /</span>
+                <span className="eyebrow accent font-normal block text-[#b2adb3] leading-[1.8] text-[length:8px] tracking-[0.09em] min-[641px]:text-[length:10px] min-[641px]:tracking-[0.13em] text-[var(--crimson)]">0{index + 1} /</span>
                 <h3 className="text-xl mt-4 mb-3">{capability.title}</h3>
-                <p className="muted leading-relaxed">
+                <p className="muted leading-relaxed text-[var(--muted)]">
                   {capability.description}
                 </p>
               </div>
@@ -80,7 +80,7 @@ export default function ACLGuardProjectPage() {
           <h2 id="aclguard-start" className="text-3xl mb-6">
             Try the offline fixtures
           </h2>
-          <p className="muted leading-relaxed mb-6">
+          <p className="muted leading-relaxed mb-6 text-[var(--muted)]">
             With GCC, Make, OpenLDAP, and JSON-C development headers installed,
             build and run from the repository root so the CLI can find its mock
             data.
@@ -94,7 +94,7 @@ make clean && make
             language="bash"
             title="No directory or credentials required"
           />
-          <p className="muted leading-relaxed mt-6">
+          <p className="muted leading-relaxed mt-6 text-[var(--muted)]">
             Live use requires an authorized, trusted lab or protected network
             and a least-privilege read-only bind account. The current plain-LDAP
             path sends credentials in cleartext; LDAPS/GSSAPI support remains
@@ -104,7 +104,7 @@ make clean && make
 
         <nav aria-label="ACLGuard sources" className="flex flex-wrap gap-4">
           <a
-            className="button button-primary"
+            className="button button-primary inline-flex items-center justify-between min-h-[48px] font-medium py-[12px] px-[14px] text-[length:10px] gap-[18px] min-[641px]:py-[14px] min-[641px]:px-[18px] min-[641px]:text-[length:11px] min-[641px]:gap-[30px] text-[#fff]"
             href={repository}
             target="_blank"
             rel="noopener noreferrer"
@@ -112,7 +112,7 @@ make clean && make
             GitHub Repository ↗
           </a>
           <a
-            className="button button-outline"
+            className="button button-outline inline-flex items-center justify-between min-h-[48px] font-medium py-[12px] px-[14px] text-[length:10px] gap-[18px] min-[641px]:py-[14px] min-[641px]:px-[18px] min-[641px]:text-[length:11px] min-[641px]:gap-[30px] text-[var(--paper)]"
             href={`${repository}/blob/main/docs/USAGE.md`}
             target="_blank"
             rel="noopener noreferrer"
@@ -120,7 +120,7 @@ make clean && make
             Usage guide ↗
           </a>
           <a
-            className="button button-outline"
+            className="button button-outline inline-flex items-center justify-between min-h-[48px] font-medium py-[12px] px-[14px] text-[length:10px] gap-[18px] min-[641px]:py-[14px] min-[641px]:px-[18px] min-[641px]:text-[length:11px] min-[641px]:gap-[30px] text-[var(--paper)]"
             href={`${repository}/blob/main/SECURITY.md`}
             target="_blank"
             rel="noopener noreferrer"

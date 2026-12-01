@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import PageIntro from "@/components/design/PageIntro";
 import Arrow from "@/components/design/Arrow";
+import CertificateCarousel from "./CertificateCarousel";
 
 const capabilities = [
   {
@@ -49,7 +50,7 @@ export default function AboutPage() {
         operational engineering.
       </PageIntro>
       <section
-        className="container section about-grid"
+        className="container section about-grid ml-[auto] mr-[auto] w-[calc(100%_-_40px)] min-[641px]:w-[calc(100%_-_64px)] min-[1051px]:w-[min(1280px,_calc(100%_-_112px))] pt-[64px] pb-[64px] min-[641px]:pt-[100px] min-[641px]:pb-[100px] grid items-center gap-[40px] min-[641px]:grid-cols-[0.9fr_1.1fr] min-[641px]:gap-[40px] min-[1051px]:gap-[90px]"
         aria-labelledby="approach-title"
       >
         <div className="profile-frame">
@@ -60,13 +61,17 @@ export default function AboutPage() {
             height={640}
             sizes="(max-width: 640px) 100vw, 40vw"
           />
-          <div className="profile-caption mono">
+          <div className="profile-caption mono flex justify-between flex-wrap gap-[8px] py-[15px] px-[18px] text-[length:8px]">
             <span>DARRIUS GRATE</span>
-            <span className="accent">CR1MS0N-OPERATOR</span>
+            <span className="accent text-[var(--crimson)]">
+              CR1MS0N-OPERATOR
+            </span>
           </div>
         </div>
         <div className="about-copy">
-          <span className="eyebrow">THE APPROACH</span>
+          <span className="eyebrow font-normal block text-[#b2adb3] leading-[1.8] text-[length:8px] tracking-[0.09em] min-[641px]:text-[length:10px] min-[641px]:tracking-[0.13em]">
+            THE APPROACH
+          </span>
           <h2 id="approach-title">
             Less assumption.
             <br />
@@ -87,27 +92,35 @@ export default function AboutPage() {
             research, open-source tools, and the infrastructure that connects
             them.
           </p>
-          <Link href="/projects" className="text-link">
+          <Link
+            href="/projects"
+            className="text-link inline-flex items-center whitespace-nowrap text-[length:10px] gap-[10px] min-[641px]:text-[length:12px] min-[641px]:gap-[18px]"
+          >
             See the work <Arrow diagonal />
           </Link>
         </div>
       </section>
       <section className="research-section">
-        <div className="container section">
-          <div className="section-heading">
+        <div className="container section ml-[auto] mr-[auto] w-[calc(100%_-_40px)] min-[641px]:w-[calc(100%_-_64px)] min-[1051px]:w-[min(1280px,_calc(100%_-_112px))] pt-[64px] pb-[64px] min-[641px]:pt-[100px] min-[641px]:pb-[100px]">
+          <div className="section-heading items-end justify-between gap-[32px] block mb-[28px] min-[641px]:flex min-[641px]:mb-[42px]">
             <div>
-              <span className="eyebrow">FOCUS AREAS</span>
+              <span className="eyebrow font-normal block text-[#b2adb3] leading-[1.8] text-[length:8px] tracking-[0.09em] min-[641px]:text-[length:10px] min-[641px]:tracking-[0.13em]">
+                FOCUS AREAS
+              </span>
               <h2>
                 From the kernel
                 <br />
-                to the operation<span className="accent">.</span>
+                to the operation
+                <span className="accent text-[var(--crimson)]">.</span>
               </h2>
             </div>
           </div>
-          <div className="capability-grid">
+          <div className="capability-grid grid grid-cols-[1fr] gap-[28px] min-[641px]:grid-cols-[1fr_1fr] min-[641px]:gap-[30px] min-[1051px]:grid-cols-[repeat(4,_1fr)]">
             {capabilities.map((item) => (
               <article key={item.number}>
-                <span className="mono accent">{item.number} /</span>
+                <span className="mono accent text-[var(--crimson)]">
+                  {item.number} /
+                </span>
                 <h3>{item.title}</h3>
                 <p>{item.description}</p>
               </article>
@@ -115,9 +128,15 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
-      <section className="container section credentials">
+      <section
+        id="certifications"
+        className="container section credentials ml-[auto] mr-[auto] w-[calc(100%_-_40px)] min-[641px]:w-[calc(100%_-_64px)] min-[1051px]:w-[min(1280px,_calc(100%_-_112px))] pt-[64px] pb-[64px] min-[641px]:pt-[100px] min-[641px]:pb-[100px] grid min-[641px]:grid-cols-[1fr_1.5fr] min-[641px]:gap-[90px]"
+        aria-label="Full credentials"
+      >
         <div>
-          <span className="eyebrow">CONTINUOUS DEVELOPMENT</span>
+          <span className="eyebrow font-normal block text-[#b2adb3] leading-[1.8] text-[length:8px] tracking-[0.09em] min-[641px]:text-[length:10px] min-[641px]:tracking-[0.13em]">
+            CONTINUOUS DEVELOPMENT
+          </span>
           <h2>
             Practice.
             <br />
@@ -125,7 +144,7 @@ export default function AboutPage() {
           </h2>
         </div>
         <div>
-          <div className="credential-group">
+          <div className="credential-group pb-[30px] mb-[30px]">
             <h3>Completed certifications</h3>
             <p>
               Active Directory Red Team Specialist{" "}
@@ -138,7 +157,7 @@ export default function AboutPage() {
               Certified Offensive Security Junior <span>RedTeam Ops</span>
             </p>
           </div>
-          <div className="credential-group">
+          <div className="credential-group pb-[30px] mb-[30px]">
             <h3>In progress</h3>
             <p>
               Certified Red Team Analyst <span>CyberWarfare Labs</span>
@@ -150,7 +169,7 @@ export default function AboutPage() {
               Red Team Infrastructure Developer <span>CyberWarfare Labs</span>
             </p>
           </div>
-          <div className="credential-group">
+          <div className="credential-group pb-[30px] mb-[30px]">
             <h3>Outside the research</h3>
             <p>
               Manufacturing Specialist{" "}
@@ -166,6 +185,7 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+      <CertificateCarousel />
     </>
   );
 }

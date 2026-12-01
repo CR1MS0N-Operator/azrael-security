@@ -22,7 +22,7 @@ The [security-research repository](https://github.com/CR1MS0N-Operator/security-
 
 ### 02 / [Interactive terminal](https://azraelsecurity.vercel.app)
 
-Explore the portfolio from a browser terminal. Start with `help`, follow `tour`, or use `projects` to navigate the work. Built-in attack simulations are educational walkthroughs inside the site.
+Scroll to the terminal and select **Launch interactive terminal**. Then start with `help`, follow `tour`, or use `projects` to navigate the work. Built-in attack simulations are educational walkthroughs inside the site.
 
 ![Azrael Security homepage with its interactive portfolio terminal](public/screenshots/homepage-terminal.png)
 

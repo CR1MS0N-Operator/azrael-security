@@ -52,8 +52,8 @@ export const research = [
     label: "Container Boundary Research",
     description:
       "Tracing OCI hook isolation failures through the NVIDIA Container Toolkit vulnerability chain: CVE-2024-0132, CVE-2025-23359, and CVE-2025-23266.",
-    href: "https://github.com/CR1MS0N-Operator/security-research",
-    type: "Source research ↗",
+    href: "/research/container-boundaries",
+    type: "Read the report",
     number: "01",
   },
   {
@@ -67,11 +67,11 @@ export const research = [
     number: "02",
   },
   {
-    title: "The architecture behind evasive C2.",
-    category: "ADVERSARY SIMULATION",
-    label: "Evasive C2 Implants",
+    title: "A stripped binary. A traceable explanation.",
+    category: "REVERSE ENGINEERING",
+    label: "StackSmash re-2",
     description:
-      "Command and control design, implant development, and telemetry-aware tradecraft for red team operations.",
+      "Static and dynamic analysis of a stripped 64-bit ELF validator, with validation evidence and defensive notes.",
     href: "/research/evasive-c2-implants",
     type: "Read the overview",
     number: "03",

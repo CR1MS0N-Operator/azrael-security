@@ -1,4 +1,8 @@
-export default function Arrow({ diagonal = false }: { diagonal?: boolean }) {
+interface ArrowProps {
+  diagonal?: boolean;
+}
+
+export default function Arrow({ diagonal = false }: ArrowProps) {
   return (
     <svg
       width="20"

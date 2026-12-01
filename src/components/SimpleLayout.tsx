@@ -5,11 +5,18 @@ import { MotionConfig } from "framer-motion";
 import SophisticatedNavigation from "./SophisticatedNavigation";
 import BlueYardFooter from "./BlueYardFooter";
 
-export default function SimpleLayout({ children }: { children: ReactNode }) {
+interface SimpleLayoutProps {
+  children: ReactNode;
+}
+
+export default function SimpleLayout({ children }: SimpleLayoutProps) {
   return (
     <MotionConfig reducedMotion="user">
-      <div id="top" className="site-shell">
-        <a href="#main-content" className="skip-link">
+      <div id="top" className="site-shell overflow-clip">
+        <a
+          href="#main-content"
+          className="skip-link fixed z-[200] top-[8px] left-[12px] py-[12px] px-[20px] text-[white]"
+        >
           Skip to main content
         </a>
         <SophisticatedNavigation />

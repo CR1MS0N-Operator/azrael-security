@@ -1,56 +1,46 @@
 import Link from "next/link";
-import Hero from "@/components/design/Hero";
+import Hero from "./Hero";
 import Arrow from "@/components/design/Arrow";
-import { ProjectCard, ResearchRow } from "@/components/design/PortfolioCards";
-import { projects, research } from "@/lib/portfolio";
-import TerminalSection from "@/components/design/TerminalSection";
+import { ResearchRow } from "@/components/design/PortfolioCards";
+import { research } from "@/lib/portfolio";
+import TerminalSection from "./TerminalSection";
+import ProjectReel from "./ProjectReel";
+import LayerDive from "./LayerDive";
+import CinematicIntro from "./CinematicIntro";
+import CertificateCards from "./CertificateCards";
 
 export default function Home() {
   return (
     <>
+      <CinematicIntro />
       <Hero />
-      <section className="section container" aria-labelledby="work-title">
-        <div className="section-heading">
-          <div>
-            <span className="eyebrow">
-              <span className="accent">01 /</span> BUILT, NOT JUST DOCUMENTED
-            </span>
-            <h2 id="work-title">
-              Tools for the
-              <br />
-              work that matters<span className="accent">.</span>
-            </h2>
-          </div>
-          <Link href="/projects" className="text-link">
-            All projects <Arrow diagonal />
-          </Link>
-        </div>
-        <div className="project-grid">
-          {projects.slice(0, 2).map((project, index) => (
-            <ProjectCard key={project.slug} project={project} index={index} />
-          ))}
-        </div>
-      </section>
-      <section className="research-section">
-        <div className="container section">
-          <div className="section-heading">
+      <LayerDive />
+      <ProjectReel />
+      <section id="research" className="research-section">
+        <div className="container section ml-[auto] mr-[auto] w-[calc(100%_-_40px)] min-[641px]:w-[calc(100%_-_64px)] min-[1051px]:w-[min(1280px,_calc(100%_-_112px))] pt-[64px] pb-[64px] min-[641px]:pt-[100px] min-[641px]:pb-[100px]">
+          <div className="section-heading items-end justify-between gap-[32px] block mb-[28px] min-[641px]:flex min-[641px]:mb-[42px]">
             <div>
-              <span className="eyebrow">
-                <span className="accent">02 /</span> QUESTION THE BOUNDARY
+              <span className="eyebrow font-normal block text-[#b2adb3] leading-[1.8] text-[length:8px] tracking-[0.09em] min-[641px]:text-[length:10px] min-[641px]:tracking-[0.13em]">
+                <span className="accent text-[var(--crimson)]">03 /</span>{" "}
+                QUESTION THE BOUNDARY
               </span>
               <h2>
                 Research with
                 <br />
-                operational context<span className="accent">.</span>
+                operational context
+                <span className="accent text-[var(--crimson)]">.</span>
               </h2>
             </div>
-            <div className="section-aside">
+            <div className="section-aside text-[length:12px] leading-[1.9] text-[var(--muted)]">
               <p>
                 Selected analysis from below the surface.
                 <br />
                 Raw evidence stays open on GitHub.
               </p>
-              <Link href="/research" className="text-link">
+              <Link
+                href="/research"
+                className="text-link inline-flex items-center whitespace-nowrap text-[length:10px] gap-[10px] min-[641px]:text-[length:12px] min-[641px]:gap-[18px]"
+              >
                 All research <Arrow diagonal />
               </Link>
             </div>
@@ -62,30 +52,7 @@ export default function Home() {
           </div>
         </div>
       </section>
-      <section className="container philosophy">
-        <span className="eyebrow">
-          <span className="accent">03 /</span> THE OPERATING PRINCIPLE
-        </span>
-        <div>
-          <h2>
-            Security isn’t a layer.
-            <br />
-            It’s an understanding
-            <br />
-            of what’s <em>underneath.</em>
-          </h2>
-          <div className="philosophy-bottom">
-            <p>
-              I’m Darrius Grate — CR1MS0N-Operator. I build tools to test
-              assumptions, trace attack paths, and turn research into
-              capabilities defenders can use.
-            </p>
-            <Link href="/about" className="text-link">
-              Behind the work <Arrow diagonal />
-            </Link>
-          </div>
-        </div>
-      </section>
+      <CertificateCards />
       <TerminalSection />
     </>
   );

@@ -33,15 +33,15 @@ export default function NightForgeProjectPage() {
       subtitle="The operator workstation. Security tooling and AI agents, in one reproducible environment."
       breadcrumb={{ label: "Projects", href: "/projects" }}
     >
-      <div className="container pb-24 space-y-16">
+      <div className="container pb-24 space-y-16 ml-[auto] mr-[auto] w-[calc(100%_-_40px)] min-[641px]:w-[calc(100%_-_64px)] min-[1051px]:w-[min(1280px,_calc(100%_-_112px))]">
         <section aria-labelledby="nightforge-overview">
-          <span className="eyebrow accent">
+          <span className="eyebrow accent font-normal block text-[#b2adb3] leading-[1.8] text-[length:8px] tracking-[0.09em] min-[641px]:text-[length:10px] min-[641px]:tracking-[0.13em] text-[var(--crimson)]">
             OPERATOR ENVIRONMENT / OMARCHY · PODMAN · GO · CUE
           </span>
           <h2 id="nightforge-overview" className="text-3xl mt-6 mb-6">
             An environment you can inspect.
           </h2>
-          <p className="muted leading-relaxed max-w-3xl">
+          <p className="muted leading-relaxed max-w-3xl text-[var(--muted)]">
             NightForge brings an Omarchy-based Arch Linux workstation, rootless
             security toolchains, and the TETHER monitoring harness together. It
             is a single-operator configuration repository, not a standalone
@@ -59,9 +59,9 @@ export default function NightForgeProjectPage() {
                 key={capability.title}
                 className="border border-gray-700 rounded-lg p-6"
               >
-                <span className="eyebrow accent">0{index + 1} /</span>
+                <span className="eyebrow accent font-normal block text-[#b2adb3] leading-[1.8] text-[length:8px] tracking-[0.09em] min-[641px]:text-[length:10px] min-[641px]:tracking-[0.13em] text-[var(--crimson)]">0{index + 1} /</span>
                 <h3 className="text-xl mt-4 mb-3">{capability.title}</h3>
-                <p className="muted leading-relaxed">
+                <p className="muted leading-relaxed text-[var(--muted)]">
                   {capability.description}
                 </p>
               </div>
@@ -80,7 +80,7 @@ export default function NightForgeProjectPage() {
           <h2 id="nightforge-start" className="text-3xl mb-6">
             Inspect before applying
           </h2>
-          <p className="muted leading-relaxed mb-6">
+          <p className="muted leading-relaxed mb-6 text-[var(--muted)]">
             Review the installation guide, deployment profiles, and manifests
             before making host changes. This command previews packages only; the
             installer does not deploy dotfiles itself.
@@ -101,7 +101,7 @@ cd nightforge
             language="bash"
             title="Use the Go toolchain required by go.mod"
           />
-          <p className="muted leading-relaxed mt-4">
+          <p className="muted leading-relaxed mt-4 text-[var(--muted)]">
             Open the address printed at startup. Host telemetry depends on
             workstation services and local data; a build alone does not
             provision them.
@@ -110,7 +110,7 @@ cd nightforge
 
         <nav aria-label="NightForge sources" className="flex flex-wrap gap-4">
           <a
-            className="button button-primary"
+            className="button button-primary inline-flex items-center justify-between min-h-[48px] font-medium py-[12px] px-[14px] text-[length:10px] gap-[18px] min-[641px]:py-[14px] min-[641px]:px-[18px] min-[641px]:text-[length:11px] min-[641px]:gap-[30px] text-[#fff]"
             href={repository}
             target="_blank"
             rel="noopener noreferrer"
@@ -118,7 +118,7 @@ cd nightforge
             GitHub Repository ↗
           </a>
           <a
-            className="button button-outline"
+            className="button button-outline inline-flex items-center justify-between min-h-[48px] font-medium py-[12px] px-[14px] text-[length:10px] gap-[18px] min-[641px]:py-[14px] min-[641px]:px-[18px] min-[641px]:text-[length:11px] min-[641px]:gap-[30px] text-[var(--paper)]"
             href={`${repository}/blob/main/docs/INSTALL.md`}
             target="_blank"
             rel="noopener noreferrer"
@@ -126,7 +126,7 @@ cd nightforge
             Installation guide ↗
           </a>
           <a
-            className="button button-outline"
+            className="button button-outline inline-flex items-center justify-between min-h-[48px] font-medium py-[12px] px-[14px] text-[length:10px] gap-[18px] min-[641px]:py-[14px] min-[641px]:px-[18px] min-[641px]:text-[length:11px] min-[641px]:gap-[30px] text-[var(--paper)]"
             href={`${repository}/issues`}
             target="_blank"
             rel="noopener noreferrer"

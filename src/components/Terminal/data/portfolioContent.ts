@@ -34,7 +34,7 @@ export const portfolioContent: PortfolioContent[] = [
   {
     file: "https://github.com/CR1MS0N-Operator/nightforge",
     line: 1,
-    content: "NightForge \u2014 Omarchy-based operator workstation, rootless Podman toolchains, and the Go-backed TETHER monitoring harness.",
+    content: "NightForge \u2014 Omarchy-based Arch Linux workstation, rootless Podman toolchains, and the Go-backed TETHER monitoring harness.",
     category: "projects"
   },
   {

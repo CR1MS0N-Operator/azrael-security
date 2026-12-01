@@ -137,7 +137,7 @@ export default function ContactPage() {
         Offensive security research, adversarial simulation, and capability
         development. Open to collaboration and research discussions.
       </PageIntro>
-      <div className="legacy-content">
+      <div className="legacy-content text-[var(--paper)]">
         {/* Contact Form & Info Section */}
         <section className="py-16 px-4 sm:px-6 lg:px-8">
           <div className="max-w-7xl mx-auto">
