@@ -46,7 +46,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
           </span>
         </div>
         <div className="card-title flex justify-between items-center mt-[16px]">
-          <h3>{project.name}</h3>
+          <h3 className="glitch-hover">{project.name}</h3>
           <Arrow diagonal />
         </div>
         <p>{project.description}</p>
@@ -78,7 +78,7 @@ export function ResearchRow({ item }: ResearchRowProps) {
         <span className="eyebrow font-normal block text-[#b2adb3] leading-[1.8] text-[length:8px] tracking-[0.09em] min-[641px]:text-[length:10px] min-[641px]:tracking-[0.13em]">
           {item.category}
         </span>
-        <h3>{item.title}</h3>
+        <h3 className="glitch-hover">{item.title}</h3>
         <p>{item.description}</p>
       </div>
       <span className="research-action flex gap-[14px] items-center justify-end text-[#bbb1c0] text-[length:0] min-[1051px]:text-[length:10px]">

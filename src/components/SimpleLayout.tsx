@@ -4,6 +4,7 @@ import { ReactNode } from "react";
 import FragmentLink from "./design/FragmentLink";
 import { MotionConfig } from "framer-motion";
 import SophisticatedNavigation from "./SophisticatedNavigation";
+import RouteTransition from "./design/RouteTransition";
 import BlueYardFooter from "./BlueYardFooter";
 
 interface SimpleLayoutProps {
@@ -20,6 +21,7 @@ export default function SimpleLayout({ children }: SimpleLayoutProps) {
         >
           Skip to main content
         </FragmentLink>
+        <RouteTransition />
         <SophisticatedNavigation />
         <main id="main-content" tabIndex={-1}>
           {children}
