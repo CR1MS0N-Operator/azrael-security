@@ -258,7 +258,7 @@ export const attackSimulations: Record<string, AttackSimulation> = {
     ],
     automation: {
       tool: "Lab Playbooks",
-      github: "github.com/CR1MS0N-Operator/security-research",
+      github: "azraelsecurity.vercel.app/research",
       feature: "Documented lateral movement lab playbook"
     },
     detection: [

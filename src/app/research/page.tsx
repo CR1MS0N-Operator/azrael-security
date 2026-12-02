@@ -2,6 +2,7 @@ import PageIntro from "@/components/design/PageIntro";
 import { ResearchRow } from "@/components/design/PortfolioCards";
 import { research } from "@/lib/portfolio";
 import Arrow from "@/components/design/Arrow";
+import publications from "@/data/research/publications.json";
 
 export default function ResearchPage() {
   return (
@@ -34,6 +35,54 @@ export default function ResearchPage() {
           <ResearchRow key={item.number} item={item} />
         ))}
       </section>
+      <section
+        className="container research-publications ml-[auto] mr-[auto] w-[calc(100%_-_40px)] min-[641px]:w-[calc(100%_-_64px)] min-[1051px]:w-[min(1280px,_calc(100%_-_112px))] pt-[64px] min-[641px]:pt-[90px]"
+        aria-label="Publications"
+      >
+        <div className="library-header mono flex justify-between text-[#9a8c9f] mb-[22px] text-[length:7px] min-[641px]:text-[length:8px]">
+          <span>PUBLICATIONS / {String(publications.publications.length).padStart(2, "0")} WORKS</span>
+          <span>RAW SOURCES &amp; REPORTS</span>
+        </div>
+        {publications.publications.map((pub) => (
+          <article
+            key={pub.url}
+            className="research-row grid items-center py-[26px] px-[0] grid-cols-[auto_minmax(0,1fr)_auto] gap-x-[10px] gap-y-[12px] min-[641px]:py-[35px] min-[1051px]:gap-x-[24px] border-t border-[var(--line)]"
+          >
+            <span className="research-number mono text-[#7c727f] pt-[3px] text-[length:8px] min-[641px]:text-[length:initial]">
+              {pub.published_at}
+            </span>
+            <div>
+              <span className="eyebrow font-normal block text-[#b2adb3] leading-[1.8] text-[length:8px] tracking-[0.09em] min-[641px]:text-[length:10px] min-[641px]:tracking-[0.13em]">
+                PUBLICATION
+              </span>
+              <h3 className="mt-[10px] text-[16px] font-medium text-[var(--paper)] min-[641px]:text-[18px]">
+                {pub.title}
+              </h3>
+            </div>
+            <span className="flex flex-col items-end gap-[10px] min-[641px]:flex-row min-[641px]:items-center min-[641px]:justify-end">
+              {pub.summary_url && (
+                <a
+                  href={pub.summary_url?.replace("https://azraelsecurity.vercel.app", "") ?? "#"}
+                  className="text-link inline-flex items-center whitespace-nowrap text-[length:10px] gap-[6px] min-[641px]:text-[length:12px] min-[641px]:gap-[12px]"
+                >
+                  Report <Arrow />
+                </a>
+              )}
+              <a
+                href={pub.url?.replace("https://azraelsecurity.vercel.app", "") ?? "#"}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-link inline-flex items-center whitespace-nowrap text-[length:10px] gap-[6px] min-[641px]:text-[length:12px] min-[641px]:gap-[12px]"
+              >
+                Raw source <Arrow diagonal />
+              </a>
+            </span>
+          </article>
+        ))}
+        <p className="pt-8 font-mono text-[11px] text-[#7c727f]">
+          Unfinished investigation notes (StackSmash re-1) are published separately and are not part of the catalog.
+        </p>
+      </section>
       <aside className="container source-note ml-[auto] mr-[auto] w-[calc(100%_-_40px)] min-[641px]:w-[calc(100%_-_64px)] min-[1051px]:w-[min(1280px,_calc(100%_-_112px))] pt-[64px] pb-[64px] min-[641px]:pt-[90px] min-[641px]:pb-[90px]">
         <span className="eyebrow font-normal block text-[#b2adb3] leading-[1.8] text-[length:8px] tracking-[0.09em] min-[641px]:text-[length:10px] min-[641px]:tracking-[0.13em]">
           OPEN BY DESIGN
@@ -44,16 +93,15 @@ export default function ResearchPage() {
           in the open.
         </h2>
         <p>
-          This site is the editorial layer. Full technical research, source
-          material, and supporting evidence live in the research repository.
+          Raw research documents, figures, and evidence are published on this
+          site under each work. The research repository remains the archival
+          source for material not yet migrated.
         </p>
         <a
-          href="https://github.com/CR1MS0N-Operator/security-research"
-          target="_blank"
-          rel="noopener noreferrer"
+          href="/research/container-boundaries/paper"
           className="text-link inline-flex items-center whitespace-nowrap text-[length:10px] gap-[10px] min-[641px]:text-[length:12px] min-[641px]:gap-[18px]"
         >
-          Browse the source research <Arrow diagonal />
+          Read a raw paper <Arrow />
         </a>
       </aside>
     </>

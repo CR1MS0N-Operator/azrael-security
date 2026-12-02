@@ -8,8 +8,7 @@ export const metadata: Metadata = {
     "Executive report on NVIDIA Container Toolkit hook isolation and runtime-specific environment inheritance under rootless Podman.",
 };
 
-const paper =
-  "https://github.com/CR1MS0N-Operator/security-research/blob/main/research/container-boundaries/README.md";
+const paper = "/research/container-boundaries/paper";
 
 export default function ContainerBoundariesReport() {
   return (
@@ -87,22 +86,18 @@ export default function ContainerBoundariesReport() {
           <h2 className="mb-4 text-xl font-medium">Follow the evidence</h2>
           <p className="mb-6 text-sm text-[var(--muted)]">
             This is an editorial summary. The version pins, methodology,
-            figures, limitations, and full technical record remain in the source
-            repository.
+            figures, limitations, and full technical record are published on
+            this site as the raw research paper.
           </p>
           <div className="flex flex-wrap gap-6">
             <a
               href={paper}
-              target="_blank"
-              rel="noopener noreferrer"
               className="text-link inline-flex items-center whitespace-nowrap text-[length:10px] gap-[10px] min-[641px]:text-[length:12px] min-[641px]:gap-[18px]"
             >
               Read the full paper ↗
             </a>
             <a
-              href={paper + "#section-7-defensive-guidance"}
-              target="_blank"
-              rel="noopener noreferrer"
+              href={paper}
               className="text-link inline-flex items-center whitespace-nowrap text-[length:10px] gap-[10px] min-[641px]:text-[length:12px] min-[641px]:gap-[18px]"
             >
               Defensive guidance ↗

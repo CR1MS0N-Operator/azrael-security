@@ -1163,3 +1163,30 @@ html {
   }
 }
 @tailwind utilities;
+
+/* Research markdown (compiled from src/content/research/*.md during next.config load) */
+.research-markdown h1 { @apply mb-8 font-display text-3xl font-bold uppercase leading-tight text-[var(--paper)] min-[641px]:text-4xl; }
+.research-markdown h2 { @apply mb-4 mt-12 font-display text-2xl font-bold uppercase text-[var(--paper)] first:mt-0 min-[641px]:text-3xl; }
+.research-markdown h3 { @apply mb-3 mt-8 font-display text-lg font-bold uppercase text-[var(--paper)]; }
+.research-markdown h4 { @apply mb-2 mt-6 font-mono text-sm font-semibold uppercase tracking-wider text-[var(--crimson)]; }
+.research-markdown p { @apply mb-5 text-[15px] leading-[1.75] text-[var(--muted)]; }
+.research-markdown a { @apply text-[var(--crimson)] underline underline-offset-4 hover:opacity-80; }
+.research-markdown img { @apply my-8 h-auto w-full rounded border border-[var(--line)] bg-[var(--panel)]; }
+.research-markdown ul { @apply mb-5 list-disc space-y-2 pl-6 text-[15px] leading-[1.75] text-[var(--muted)]; }
+.research-markdown ol { @apply mb-5 list-decimal space-y-2 pl-6 text-[15px] leading-[1.75] text-[var(--muted)]; }
+.research-markdown li { @apply pl-1; }
+.research-markdown blockquote { @apply mb-5 border-l-2 border-[var(--crimson)] bg-[var(--panel)] px-5 py-4 text-[15px] leading-[1.75] text-[var(--muted)]; }
+.research-markdown hr { @apply my-10 border-[var(--line)]; }
+.research-markdown .table-scroll { @apply mb-6 overflow-x-auto; -webkit-overflow-scrolling: touch; }
+.research-markdown table { @apply w-full border-collapse text-sm text-[var(--muted)]; }
+.research-markdown .table-scroll table { @apply mb-0 min-w-[640px]; }
+.research-markdown thead { @apply border-b border-[var(--line)] text-left font-mono text-[11px] uppercase tracking-wider text-[var(--crimson)]; }
+.research-markdown th { @apply px-3 py-2 font-medium; }
+.research-markdown td { @apply border-b border-[var(--line)] px-3 py-2 align-top; }
+.research-markdown pre { @apply mb-6 overflow-x-auto rounded border border-[var(--line)] bg-[var(--panel)] p-5 font-mono text-[13px] leading-relaxed text-[#c9c2cf]; }
+.research-markdown code { @apply rounded bg-[var(--panel)] px-1.5 py-0.5 font-mono text-[0.85em] text-[#e6e1ea]; }
+.research-markdown pre code { @apply bg-transparent p-0; }
+.research-markdown strong { @apply font-semibold text-[var(--paper)]; }
+.research-markdown figure { @apply my-8; }
+.research-markdown figure img { @apply my-0; }
+.research-markdown figcaption { @apply mt-3 font-mono text-[11px] leading-relaxed text-[var(--muted)]; }

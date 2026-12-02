@@ -72,7 +72,7 @@ export const research = [
     label: "StackSmash re-2",
     description:
       "Static and dynamic analysis of a stripped 64-bit ELF validator, with validation evidence and defensive notes.",
-    href: "/research/evasive-c2-implants",
+    href: "/research/stacksmash-re-2",
     type: "Read the overview",
     number: "03",
   },

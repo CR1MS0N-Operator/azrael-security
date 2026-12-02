@@ -44,15 +44,15 @@ export const portfolioContent: PortfolioContent[] = [
     category: "projects"
   },
   {
-    file: "https://github.com/CR1MS0N-Operator/security-research",
+    file: "/research/container-boundaries",
     line: 1,
-    content: "security-research \u2014 Container boundary investigation. OCI hook execution in rootless Podman deployments.",
+    content: "Below the Abstraction \u2014 Container boundary investigation. OCI hook execution in rootless Podman deployments.",
     category: "projects"
   },
   {
-    file: "https://github.com/CR1MS0N-Operator/security-research",
-    line: 2,
-    content: "Container whitepaper \u2014 Published CVE-2025-23266 analysis. GPU multi-tenant threat model.",
+    file: "/research/container-boundaries/paper",
+    line: 1,
+    content: "Full paper \u2014 CVE-2025-23266 analysis. GPU multi-tenant threat model.",
     category: "projects"
   },
 
