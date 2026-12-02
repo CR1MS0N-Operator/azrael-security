@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Brand from "./design/Brand";
@@ -28,7 +28,17 @@ const links = [
 export default function SophisticatedNavigation() {
   const pathname = usePathname();
   const dialog = useRef<HTMLDialogElement>(null);
+  const currentIndex = Math.max(
+    0,
+    links.findIndex((link) => pathname.startsWith(link.href)),
+  );
+  const [active, setActive] = useState(currentIndex);
   const close = () => dialog.current?.close();
+  const open = () => {
+    setActive(currentIndex);
+    dialog.current?.showModal();
+    document.body.style.overflow = "hidden";
+  };
   return (
     <>
       <header className="site-header sticky top-[0] z-[40] h-[72px] min-[641px]:h-[88px]">
@@ -64,10 +74,7 @@ export default function SophisticatedNavigation() {
             <button
               type="button"
               className="menu-toggle flex items-center text-[var(--paper)] min-h-[42px] py-[8px] px-[12px] gap-[22px] text-[length:10px] min-[641px]:min-h-[initial] min-[641px]:py-[9px] min-[641px]:px-[14px] min-[641px]:gap-[24px] min-[641px]:text-[length:11px]"
-              onClick={() => {
-                dialog.current?.showModal();
-                document.body.style.overflow = "hidden";
-              }}
+              onClick={open}
               aria-label="Open site index"
               aria-haspopup="dialog"
               aria-controls="site-index"
@@ -113,6 +120,9 @@ export default function SophisticatedNavigation() {
                 href={link.href}
                 key={link.href}
                 onClick={close}
+                onMouseEnter={() => setActive(i)}
+                onFocus={() => setActive(i)}
+                data-active={active === i}
                 className="index-link grid items-center py-[20px] px-[0] grid-cols-[20px_1fr_20px] gap-[15px] pt-[24px] pb-[24px] min-[641px]:grid-cols-[65px_1fr_1fr_30px] min-[641px]:gap-[20px] min-[641px]:pt-[20px] min-[641px]:pb-[20px]"
                 aria-current={
                   pathname.startsWith(link.href) ? "page" : undefined
@@ -121,10 +131,10 @@ export default function SophisticatedNavigation() {
                 <span className="mono accent text-[var(--crimson)]">
                   0{i + 1}
                 </span>
-                <span className="index-link-title uppercase leading-[1.2] text-[length:52px] min-[641px]:text-[length:clamp(44px,_6vw,_80px)]">
+                <span className="index-link-title glitch-hover uppercase leading-[1.2] text-[length:52px] min-[641px]:text-[length:clamp(44px,_6vw,_80px)]">
                   {link.title}
                 </span>
-                <span className="index-link-description text-[var(--muted)] text-[length:13px] hidden min-[641px]:inline">
+                <span className="index-link-description text-[var(--muted)] text-[length:13px] hidden min-[641px]:inline" data-active={active === i}>
                   {link.description}
                 </span>
                 <Arrow diagonal />

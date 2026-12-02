@@ -239,6 +239,16 @@ main:focus {
 .hero {
   isolation: isolate;
 }
+.hero-content,
+.hero-index {
+  pointer-events: none;
+}
+.hero-content a,
+.hero-content button,
+.hero-index a,
+.hero-index button {
+  pointer-events: auto;
+}
 .hero-grid {
   inset: 0;
   background-image: linear-gradient(#77777707 1px, transparent 1px),
@@ -1138,6 +1148,139 @@ html {
 }
 @media (min-width: 1600px) {
 }
+.interactive-globe {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  pointer-events: auto;
+}
+.interactive-globe canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: pan-y;
+}
+.globe-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 4%;
+  transform: translateX(-50%);
+  color: #8d7f8a;
+  font: 8px "IBM Plex Mono", monospace;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+}
+@media (max-width: 1049px) {
+  .globe-hint {
+    display: none;
+  }
+}
+.glitch-hover {
+  display: inline-block;
+}
+.glitch-hover:hover,
+.glitch-hover:focus-visible,
+a:focus-visible .glitch-hover,
+button:focus-visible .glitch-hover {
+  animation: glitch-text 0.42s steps(2) 1;
+  text-shadow:
+    -2px 0 rgba(240, 53, 83, 0.78),
+    2px 0 rgba(255, 255, 255, 0.26);
+}
+@keyframes glitch-text {
+  0% {
+    transform: translate(0);
+  }
+  25% {
+    transform: translate(-1px, 1px);
+  }
+  50% {
+    transform: translate(1px, -1px);
+  }
+  75% {
+    transform: translate(-1px, 0);
+  }
+  100% {
+    transform: translate(0);
+  }
+}
+@keyframes card-reveal {
+  from {
+    opacity: 0;
+    translate: 0 24px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@supports (animation-timeline: view()) {
+  .project-card,
+  .research-row {
+    animation: card-reveal linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 100%;
+  }
+}
+.route-transition {
+  position: fixed;
+  inset: 0;
+  z-index: 180;
+  overflow: hidden;
+  pointer-events: none;
+}
+.route-transition::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #050406;
+  opacity: 0.86;
+}
+.route-transition span {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #f03553 18%,
+    #ffd7de 50%,
+    #f03553 82%,
+    transparent
+  );
+  box-shadow: 0 0 24px rgba(240, 53, 83, 0.8);
+  animation: route-scan 0.46s linear both;
+}
+@keyframes route-scan {
+  from {
+    top: -4%;
+  }
+  to {
+    top: 104%;
+  }
+}
+.index-link[data-active="true"] .index-link-title {
+  color: #fff;
+}
+.index-link[data-active="true"] .mono {
+  color: #ff6b80;
+}
+.index-link-description[data-active="true"] {
+  color: #d8cfd6;
+}
+.index-link-title {
+  transition:
+    transform 0.25s ease,
+    color 0.25s ease;
+}
+.index-link:hover .index-link-title,
+.index-link:focus-visible .index-link-title {
+  transform: translateX(10px);
+}
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -1154,7 +1297,22 @@ html {
     animation: none !important;
   }
   .hero-art .boundary-graphic,
-  .site-header::after {
+  .hero-art .interactive-globe,
+  .site-header::after,
+  .route-transition {
+    animation: none !important;
+  }
+  .route-transition {
+    display: none;
+  }
+  .interactive-globe canvas {
+    cursor: default;
+  }
+  .globe-hint-drag {
+    display: none;
+  }
+  .project-card,
+  .research-row {
     animation: none !important;
   }
   .project-card:hover,

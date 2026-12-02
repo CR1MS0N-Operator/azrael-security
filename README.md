@@ -14,7 +14,7 @@ Offensive security research, operator tooling, and the systems behind them. This
 
 ## Explore the work
 
-The homepage opens with a five-second crimson cinematic intro; **Skip** or **Escape** takes you straight to the page. Repeat visits skip it in the same session or within five minutes of the last viewing. The world backdrop starts after the intro and has a pause/play control. Reduced motion uses a static backdrop and normal-flow scenes instead of pinned scrolling.
+The homepage opens with a five-second crimson cinematic intro; **Skip** or **Escape** takes you straight to the page. Repeat visits skip it in the same session or within five minutes of the last viewing. The world backdrop starts after the intro and has a pause/play control. The hero globe lights on hover, can be dragged, and its markers link to the main sections. Reduced motion uses a static backdrop and normal-flow scenes instead of pinned scrolling.
 
 ### 01 / [Research & projects](https://azraelsecurity.vercel.app/research)
 
