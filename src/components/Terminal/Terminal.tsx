@@ -5,7 +5,7 @@ import { CommandParser } from './CommandParser';
 import { CommandRegistry } from './CommandRegistry';
 import { TourMode, TourCallbacks } from './TourMode';
 import { getSearchSuggestions } from './commands/searchContent';
-import { TERMINAL_CONFIG, TOUR_CONFIG } from '@/lib/constants';
+import { TERMINAL_CONFIG } from '@/lib/constants';
 import styles from './Terminal.module.css';
 import '@xterm/xterm/css/xterm.css';
 
@@ -16,12 +16,10 @@ interface TerminalProps {
 
 export function Terminal({ autoFocus = false, onEscape }: TerminalProps) {
   const terminalRef = useRef<HTMLDivElement>(null);
-  const [isReady, setIsReady] = useState(false);
   const [isClient, setIsClient] = useState(false);
   const [tourMode, setTourMode] = useState<TourMode | null>(null);
   const [isTourActive, setIsTourActive] = useState(false);
   const commandHistoryRef = useRef<string[]>([]);
-  const [historyIndex, setHistoryIndex] = useState<number>(-1);
 
   // Refs to track tour state in closures (for input handling)
   const tourModeRef = useRef<TourMode | null>(null);
@@ -179,7 +177,6 @@ export function Terminal({ autoFocus = false, onEscape }: TerminalProps) {
         
         prompt();
 
-        setIsReady(true);
         // Explicit launch removes its button. Focus the ready prompt only if
         // the visitor has not moved to another control during lazy loading.
         if (autoFocus && document.activeElement === document.body) {
@@ -378,7 +375,6 @@ export function Terminal({ autoFocus = false, onEscape }: TerminalProps) {
               commandHistoryRef.current = [...commandHistoryRef.current, currentLine.trim()];
               console.log('Command added to history:', currentLine.trim(), 'Total:', commandHistoryRef.current.length);
               tempHistoryIndex = -1;
-              setHistoryIndex(-1);
               
               handleCommand(term, currentLine.trim(), prompt, renderPrompt, tourModeRef.current, isTourActiveRef.current, updateTourMode, updateTourActive);
             }
