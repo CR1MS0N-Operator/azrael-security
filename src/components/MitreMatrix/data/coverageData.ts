@@ -9,7 +9,7 @@ export interface MitreTechnique {
   mitrLink: string
 }
 
-export interface ToolCoverage {
+interface ToolCoverage {
   name: 'Lant3rn'
   capability: string
   implementation: 'automated' | 'manual' | 'planned'
