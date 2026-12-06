@@ -62,7 +62,7 @@ Before documenting or editing behavior, verify that a component is actually reac
 
 - TypeScript with strict compiler settings.
 - React Server Components by default; use client components only where browser state/effects require them.
-- Tailwind CSS for styling, following the existing custom utility patterns in `globals.css`.
+- Tailwind CSS for styling, following the existing custom utility patterns in `globals.css`; prefer `brand-*` palette tokens and matching CSS variables over new hard-coded hex values.
 - Keep dependencies minimal and justified.
 - Prefer editing existing components/docs over creating parallel implementations.
 - Do not weaken the nonce CSP or introduce `unsafe-eval`/broad script allowances.

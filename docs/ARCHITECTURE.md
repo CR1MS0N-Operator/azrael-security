@@ -12,6 +12,14 @@ This document describes the current Azrael Security portfolio site as it exists 
 - **Deployment:** Vercel
 - **CI:** GitHub Actions build, npm audit, and conventional-commit checks
 
+The visual system uses centralized brand tokens: `brand.crimson`,
+`brand.purple`, `brand.forest`, and `brand.platinum` scales in
+`tailwind.config.js`, mirrored as CSS custom properties in `globals.css`.
+Crimson is primary, purple is the secondary interaction accent, forest marks
+active/success state, and platinum handles muted text and structural lines.
+Legacy galaxy/sunrise/sunset Tailwind names are compatibility aliases into
+that palette.
+
 Although most content is static in practice, the per-request CSP nonce in `src/middleware.ts` makes nearly every page dynamic in the Next.js build output. `/research/publications.json` is the only route currently marked static.
 
 ## Request architecture
