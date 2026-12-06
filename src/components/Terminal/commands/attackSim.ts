@@ -1,16 +1,16 @@
-export interface AttackPhase {
+interface AttackPhase {
   name: string;
   steps: AttackStep[];
 }
 
-export interface AttackStep {
+interface AttackStep {
   action: string;
   status: 'pending' | 'running' | 'completed' | 'warning';
   result?: string;
   detection?: string;
 }
 
-export interface AttackSimulation {
+interface AttackSimulation {
   name: string;
   mitreId: string;
   description: string;
@@ -27,7 +27,7 @@ export interface AttackSimulation {
   };
 }
 
-export const attackSimulations: Record<string, AttackSimulation> = {
+const attackSimulations: Record<string, AttackSimulation> = {
   kerberoast: {
     name: "Kerberoasting",
     mitreId: "T1558.003",

@@ -43,22 +43,3 @@ export function typewriterEffect(
     }
   };
 }
-
-export function typewriterEffectAsync(
-  text: string,
-  callback: (char: string) => void,
-  options: TypewriterOptions = {}
-): Promise<void> {
-  return new Promise((resolve, reject) => {
-    const cleanup = typewriterEffect(text, callback, {
-      ...options,
-      onComplete: () => {
-        resolve();
-      },
-      onInterrupt: () => {
-        reject(new Error('Typewriter effect interrupted'));
-      }
-    });
-  });
-}
-
