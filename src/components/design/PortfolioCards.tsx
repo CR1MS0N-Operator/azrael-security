@@ -23,14 +23,14 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
         className="project-visual overflow-hidden relative flex items-center justify-center h-[210px] min-[641px]:h-[245px]"
         aria-hidden="true"
       >
-        <span className="visual-coordinate absolute text-[#81737d] tracking-[0.12em] z-[2] top-[20px] left-[22px]">
+        <span className="visual-coordinate absolute text-[var(--platinum-dim)] tracking-[0.12em] z-[2] top-[20px] left-[22px]">
           AZ / 0{index + 1}
         </span>
-        <span className="project-symbol tracking-[-0.12em] text-[#cfbfbe] z-[1]">
+        <span className="project-symbol tracking-[-0.12em] text-[var(--platinum)] z-[1]">
           {project.symbol}
         </span>
         <div className="visual-lines absolute" />
-        <span className="visual-caption absolute text-[#81737d] tracking-[0.12em] z-[2] bottom-[20px] left-[22px]">
+        <span className="visual-caption absolute text-[var(--platinum-dim)] tracking-[0.12em] z-[2] bottom-[20px] left-[22px]">
           {project.category}
         </span>
         <span className="visual-cross absolute text-[var(--crimson)] tracking-[0.12em] z-[2] right-[22px] bottom-[15px] text-[length:20px]">
@@ -38,7 +38,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
         </span>
       </div>
       <div className="project-info p-[22px] min-[641px]:p-[28px]">
-        <div className="card-kicker flex justify-between text-[#99909d] tracking-[0.04em] gap-[10px] flex-row text-[length:7px] min-[641px]:flex-col min-[641px]:text-[length:8px] min-[641px]:gap-[8px] min-[1051px]:gap-[16px] min-[1051px]:flex-row">
+        <div className="card-kicker flex justify-between text-[var(--platinum-muted)] tracking-[0.04em] gap-[10px] flex-row text-[length:7px] min-[641px]:flex-col min-[641px]:text-[length:8px] min-[641px]:gap-[8px] min-[1051px]:gap-[16px] min-[1051px]:flex-row">
           <span>{project.category}</span>
           <span className="project-state inline-flex items-center gap-[6px] whitespace-nowrap text-[length:7px] min-[641px]:text-[length:inherit]">
             <i />
@@ -71,17 +71,17 @@ export function ResearchRow({ item }: ResearchRowProps) {
       href={item.href}
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
     >
-      <span className="research-number mono text-[#7c727f] pt-[3px] text-[length:8px] min-[641px]:text-[length:initial]">
+      <span className="research-number mono text-[var(--platinum-dim)] pt-[3px] text-[length:8px] min-[641px]:text-[length:initial]">
         {item.number}
       </span>
       <div>
-        <span className="eyebrow font-normal block text-[#b2adb3] leading-[1.8] text-[length:8px] tracking-[0.09em] min-[641px]:text-[length:10px] min-[641px]:tracking-[0.13em]">
+        <span className="eyebrow font-normal block text-[var(--platinum-muted)] leading-[1.8] text-[length:8px] tracking-[0.09em] min-[641px]:text-[length:10px] min-[641px]:tracking-[0.13em]">
           {item.category}
         </span>
         <h3 className="glitch-hover">{item.title}</h3>
         <p>{item.description}</p>
       </div>
-      <span className="research-action flex gap-[14px] items-center justify-end text-[#bbb1c0] text-[length:0] min-[1051px]:text-[length:10px]">
+      <span className="research-action flex gap-[14px] items-center justify-end text-[var(--platinum-muted)] text-[length:0] min-[1051px]:text-[length:10px]">
         {item.type}
         <Arrow diagonal />
       </span>

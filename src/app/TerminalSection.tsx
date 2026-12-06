@@ -18,7 +18,7 @@ export default function TerminalSection() {
     >
       <div className="section-heading items-end justify-between gap-[32px] block mb-[28px] min-[641px]:flex min-[641px]:mb-[42px]">
         <div>
-          <span className="eyebrow font-normal block text-[#b2adb3] leading-[1.8] text-[length:8px] tracking-[0.09em] min-[641px]:text-[length:10px] min-[641px]:tracking-[0.13em]">
+          <span className="eyebrow font-normal block text-[var(--platinum-muted)] leading-[1.8] text-[length:8px] tracking-[0.09em] min-[641px]:text-[length:10px] min-[641px]:tracking-[0.13em]">
             <span className="accent text-[var(--crimson)]">05 /</span> TAKE THE
             HANDS-ON ROUTE
           </span>
@@ -41,7 +41,7 @@ export default function TerminalSection() {
       )}
       <div className="terminal-frame min-w-[0]">
         {!active && (
-          <div className="terminal-toolbar flex items-center justify-between py-[14px] px-[20px] text-[#8c818f]">
+          <div className="terminal-toolbar flex items-center justify-between py-[14px] px-[20px] text-[var(--platinum-dim)]">
             <span className="terminal-dots flex gap-[6px]" aria-hidden="true">
               <i />
               <i />
@@ -94,7 +94,7 @@ export default function TerminalSection() {
           Continue to contact <span aria-hidden="true">→</span>
         </Link>
       )}
-      <p className="terminal-note mono flex justify-between text-[#9a899b] mt-[15px] flex-col text-[length:7px] gap-[6px] min-[641px]:text-[length:8px] min-[641px]:gap-[15px] min-[641px]:flex-row">
+      <p className="terminal-note mono flex justify-between text-[var(--platinum-dim)] mt-[15px] flex-col text-[length:7px] gap-[6px] min-[641px]:text-[length:8px] min-[641px]:gap-[15px] min-[641px]:flex-row">
         A SIMULATED SHELL. REAL RESEARCH.{" "}
         <span>TRY: help · projects · about · tour</span>
       </p>

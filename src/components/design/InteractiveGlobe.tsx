@@ -151,7 +151,7 @@ export default function InteractiveGlobe({ variant = "page" }: GlobeProps) {
       const segment = (a: ProjectedPoint, b: ProjectedPoint, frontAlpha: number, backAlpha: number) => {
         const isFront = a.z > 0 && b.z > 0;
         const local = glowAt((a.x + b.x) / 2, (a.y + b.y) / 2);
-        context.strokeStyle = isFront ? "rgba(255,126,142,0.52)" : "rgba(167,139,250,0.3)";
+        context.strokeStyle = isFront ? "rgba(255,126,142,0.52)" : "rgba(139,111,239,0.3)";
         context.globalAlpha = (isFront ? frontAlpha : backAlpha) * (0.4 + 0.6 * local);
         context.beginPath();
         context.moveTo(a.x, a.y);
@@ -257,8 +257,8 @@ export default function InteractiveGlobe({ variant = "page" }: GlobeProps) {
         context.setLineDash([]);
         context.restore();
       };
-      ring(radius * 1.08, radius * 1.08, 0, "rgba(167,139,250,0.34)", 1, [2, 10]);
-      ring(radius * 1.035, radius * 1.035, 0, "rgba(203,213,225,0.3)", 0.8);
+      ring(radius * 1.08, radius * 1.08, 0, "rgba(139,111,239,0.34)", 1, [2, 10]);
+      ring(radius * 1.035, radius * 1.035, 0, "rgba(200,208,220,0.3)", 0.8);
       ring(radius * 1.07, radius * 0.3, -0.56, "rgba(240,53,83,0.5)", 1.1, [2, 10]);
       ring(radius * 1.015, radius * 0.14, -0.56, "rgba(255,92,112,0.62)", 1.2);
       context.globalAlpha = ringAlpha;
@@ -267,14 +267,14 @@ export default function InteractiveGlobe({ variant = "page" }: GlobeProps) {
       const satelliteY = Math.sin(orbitAngle) * radius * 0.3;
       context.save();
       context.rotate(-0.56);
-      context.fillStyle = "#ff4964";
+      context.fillStyle = "#f03553";
       context.beginPath();
       context.arc(satelliteX, satelliteY, 2.6, 0, Math.PI * 2);
       context.fill();
       context.restore();
       context.restore();
 
-      context.strokeStyle = "rgba(203,213,225,0.34)";
+      context.strokeStyle = "rgba(200,208,220,0.34)";
       context.lineWidth = 0.8;
       for (let i = 0; i < 4; i++) {
         const a = (i / 4) * Math.PI * 2 + 0.4;
@@ -295,7 +295,7 @@ export default function InteractiveGlobe({ variant = "page" }: GlobeProps) {
       context.fill();
 
       const purpleGlow = context.createRadialGradient(cx + radius * 0.42, cy + radius * 0.46, radius * 0.08, cx, cy, radius * 1.16);
-      purpleGlow.addColorStop(0, "rgba(167,139,250,0.2)");
+      purpleGlow.addColorStop(0, "rgba(139,111,239,0.2)");
       purpleGlow.addColorStop(0.55, "rgba(76,52,140,0.08)");
       purpleGlow.addColorStop(1, "rgba(9,9,11,0)");
       context.fillStyle = purpleGlow;
@@ -366,7 +366,7 @@ export default function InteractiveGlobe({ variant = "page" }: GlobeProps) {
         if (projected.z <= 0.02 || !point.land) continue;
         const depth = Math.min(1, Math.max(0.25, projected.z));
         const mix = hash(Math.round(point.lat * 8), Math.round(point.lon * 8));
-        const rgb = mix < 0.68 ? "255,96,118" : "178,155,255";
+        const rgb = mix < 0.68 ? "255,96,118" : "155,127,245";
         const localGlow = glowAt(projected.x, projected.y);
         context.fillStyle = `rgba(${rgb},${(0.16 + depth * 0.48) * (0.55 + 0.45 * localGlow)})`;
         context.beginPath();
@@ -386,10 +386,10 @@ export default function InteractiveGlobe({ variant = "page" }: GlobeProps) {
           const isHovered = hovered.current === destination.href;
           if (isHovered) {
             context.save();
-            context.shadowColor = "rgba(70,201,139,0.85)";
+            context.shadowColor = "rgba(63,166,111,0.85)";
             context.shadowBlur = variant === "hero" ? 16 : 10;
           }
-          context.strokeStyle = active ? "#f03553" : isHovered ? "#46c98b" : "rgba(167,139,250,0.85)";
+          context.strokeStyle = active ? "#f03553" : isHovered ? "#3fa66f" : "rgba(139,111,239,0.85)";
           context.fillStyle = active ? "#f03553" : isHovered ? "#0e211a" : "#151222";
           context.lineWidth = active || isHovered ? 1.8 : 1;
           context.beginPath();
@@ -397,16 +397,16 @@ export default function InteractiveGlobe({ variant = "page" }: GlobeProps) {
           context.fill();
           context.stroke();
           if (isHovered) context.restore();
-          context.fillStyle = active ? "#ffffff" : isHovered ? "#b9f5d8" : "#d9ccff";
+          context.fillStyle = active ? "#ffffff" : isHovered ? "#c9f2dc" : "#d9ccff";
           context.font = `${variant === "hero" ? 8 : 7}px "IBM Plex Mono", monospace`;
           context.textAlign = "center";
           context.textBaseline = "middle";
           context.fillText(destination.short, point.x, point.y + 0.4);
-          context.fillStyle = active ? "rgba(255,190,198,0.85)" : isHovered ? "rgba(185,245,216,0.72)" : "rgba(196,181,255,0.66)";
+          context.fillStyle = active ? "rgba(255,190,198,0.85)" : isHovered ? "rgba(201,242,220,0.72)" : "rgba(174,184,198,0.66)";
           context.font = `${variant === "hero" ? 7.5 : 6.5}px "IBM Plex Mono", monospace`;
           context.fillText(destination.label.toUpperCase(), point.x, point.y - markerRadius - 7);
         } else if (point.z > -0.35) {
-          context.fillStyle = active ? "rgba(240,53,83,0.22)" : "rgba(167,139,250,0.2)";
+          context.fillStyle = active ? "rgba(240,53,83,0.22)" : "rgba(139,111,239,0.2)";
           context.beginPath();
           context.arc(point.x, point.y, 2, 0, Math.PI * 2);
           context.fill();

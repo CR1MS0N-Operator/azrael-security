@@ -73,27 +73,26 @@ export function Terminal({ autoFocus = false, onEscape }: TerminalProps) {
         fontFamily: 'IBM Plex Mono, monospace',
         theme: {
           background: '#0a0a0a',       // Pure black
-          foreground: '#e0e0e0',       // Light gray text
-          cursor: '#ff0040',           // Site RED
+          foreground: '#c8d0dc',       // Platinum text
+          cursor: '#f03553',           // Crimson lead
           
-          // Crimson accents and neutral links match the site's visual system.
-          black: '#0a0a0a',            // Pure black
-          red: '#ff0040',              // RED - errors, section headers
-          green: '#ff0040',            // RED - bullet points
-          yellow: '#ff0040',           // RED - warnings, separators
-          blue: '#c4b3bd',             // Muted neutral - links, paths
-          magenta: '#ff0040',          // RED - special text
-          cyan: '#c4b3bd',             // Muted neutral - prompts, commands
-          white: '#e0e0e0',            // Light gray
+          // Crimson leads, purple is secondary, forest marks success, and platinum carries detail.
+          black: '#0a0a0a',
+          red: '#f03553',
+          green: '#3fa66f',
+          yellow: '#8b6fef',
+          blue: '#aeb8c6',
+          magenta: '#8b6fef',
+          cyan: '#c8d0dc',
+          white: '#e2e6ea',
           
-          // Bright variants - same philosophy
-          brightBlack: '#4a4a4a',      // Medium gray
-          brightRed: '#ff0040',        // RED (no lighter variant)
-          brightGreen: '#ff0040',      // RED
-          brightYellow: '#ff0040',     // RED
-          brightBlue: '#edece8',       // Paper - highlighted links
-          brightMagenta: '#ff0040',    // RED
-          brightCyan: '#edece8',       // Paper - highlighted commands
+          brightBlack: '#596374',
+          brightRed: '#ff6b80',
+          brightGreen: '#5fce91',
+          brightYellow: '#9b7ff5',
+          brightBlue: '#e2e6ea',
+          brightMagenta: '#9b7ff5',
+          brightCyan: '#e2e6ea',
           brightWhite: '#ffffff',      // Pure white
         },
         cols: TERMINAL_CONFIG.WIDTH + 25, // Explicit columns for proper text wrapping

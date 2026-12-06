@@ -20,7 +20,7 @@ export default function PageIntro({
         <InteractiveGlobe variant="page" />
       </div>
       <div className="relative z-[1] min-[1050px]:w-[calc(100%_-_220px)]">
-        <div className="eyebrow font-normal block text-[#b2adb3] leading-[1.8] text-[length:8px] tracking-[0.09em] min-[641px]:text-[length:10px] min-[641px]:tracking-[0.13em]">
+        <div className="eyebrow font-normal block text-[var(--platinum-muted)] leading-[1.8] text-[length:8px] tracking-[0.09em] min-[641px]:text-[length:10px] min-[641px]:tracking-[0.13em]">
           <span className="accent text-[var(--crimson)]">{number} /</span> {label}
         </div>
         <h1>

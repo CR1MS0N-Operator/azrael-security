@@ -51,10 +51,10 @@ export const BREAKPOINTS = {
 // Color Themes
 export const THEME_COLORS = {
   PRIMARY: '#F03553', // azrael-brand-crimson
-  SECONDARY: '#EDECE8', // azrael-brand-paper
-  SUCCESS: '#10b981', // emerald-500
-  WARNING: '#f59e0b', // amber-500
-  ERROR: '#ef4444', // red-500
+  SECONDARY: '#8B6FEF', // azrael-brand-purple
+  SUCCESS: '#3FA66F', // azrael-brand-forest
+  WARNING: '#9B7FF5', // azrael-brand-purple-light
+  ERROR: '#F03553', // azrael-brand-crimson
 } as const
 
 // Content Configuration
