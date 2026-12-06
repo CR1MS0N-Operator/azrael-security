@@ -60,7 +60,8 @@ optimize_video_simple() {
         -movflags +faststart \
         "$output"
     
-    local final_size=$(du -k "$output" | cut -f1)
+    local final_size
+    final_size=$(du -k "$output" | cut -f1)
     echo -e "  ${GREEN}✅ Complete! Final size: $((final_size / 1024))MB${NC}"
 }
 
@@ -148,9 +149,7 @@ for file in "$OUTPUT_DIR"/*_optimized.mp4; do
     if [ -f "$file" ]; then
         original_name=$(basename "$file" _optimized.mp4)
         original_file=$(find "$VIDEO_DIR" -name "*${original_name}*" -type f | head -1)
-        original_size=$(du -m "$original_file" | cut -f1)
         optimized_size=$(du -k "$file" | cut -f1)
-        reduction=$((100 - (optimized_size * 100 / (original_size * 1024))))
         
         # Determine type
         type="unknown"

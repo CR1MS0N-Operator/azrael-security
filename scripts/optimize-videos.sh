@@ -39,11 +39,12 @@ analyze_video() {
     echo -e "\n${YELLOW}📊 Analyzing: $(basename "$file")${NC}"
     
     # Get video info
-    local duration=$(ffprobe -v quiet -print_format json -show_format "$file" | jq -r '.format.duration' | cut -d. -f1)
-    local width=$(ffprobe -v quiet -print_format json -show_streams "$file" | jq -r '.streams[0].width')
-    local height=$(ffprobe -v quiet -print_format json -show_streams "$file" | jq -r '.streams[0].height')
-    local fps=$(ffprobe -v quiet -print_format json -show_streams "$file" | jq -r '.streams[0].r_frame_rate' | cut -d/ -f1)
-    local size_mb=$(du -m "$file" | cut -f1)
+    local duration width height fps size_mb
+    duration=$(ffprobe -v quiet -print_format json -show_format "$file" | jq -r '.format.duration' | cut -d. -f1)
+    width=$(ffprobe -v quiet -print_format json -show_streams "$file" | jq -r '.streams[0].width')
+    height=$(ffprobe -v quiet -print_format json -show_streams "$file" | jq -r '.streams[0].height')
+    fps=$(ffprobe -v quiet -print_format json -show_streams "$file" | jq -r '.streams[0].r_frame_rate' | cut -d/ -f1)
+    size_mb=$(du -m "$file" | cut -f1)
     
     echo "  Duration: ${duration}s"
     echo "  Resolution: ${width}x${height}"
@@ -130,7 +131,8 @@ optimize_video() {
     # Clean up pass files
     rm -f ffmpeg2pass-0.log ffmpeg2pass-0.log.mbtree
     
-    local final_size=$(du -k "$output" | cut -f1)
+    local final_size
+    final_size=$(du -k "$output" | cut -f1)
     echo -e "  ${GREEN}✅ Complete! Final size: $((final_size / 1024))MB${NC}"
 }
 
@@ -173,10 +175,11 @@ EOF
 
     for file in "$OUTPUT_DIR"/*.mp4; do
         if [ -f "$file" ]; then
-            local original_name=$(basename "$file" .mp4)
-            local original_file=$(find "$VIDEO_DIR" -name "*${original_name}*" -type f | head -1)
-            local original_size=$(du -m "$original_file" | cut -f1)
-            local optimized_size=$(du -k "$file" | cut -f1)
+            local original_name original_file original_size optimized_size
+            original_name=$(basename "$file" .mp4)
+            original_file=$(find "$VIDEO_DIR" -name "*${original_name}*" -type f | head -1)
+            original_size=$(du -m "$original_file" | cut -f1)
+            optimized_size=$(du -k "$file" | cut -f1)
             local reduction=$((100 - (optimized_size * 100 / (original_size * 1024))))
             
             # Determine type
