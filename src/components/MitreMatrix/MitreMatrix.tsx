@@ -30,10 +30,6 @@ export function MitreMatrix() {
   const tacticGroups = getTacticGroups()
   const stats = getCoverageStats()
 
-  const filteredTechniques = filterCoverage === 'all' 
-    ? mitreCoverage 
-    : mitreCoverage.filter(t => t.coverage === filterCoverage)
-
   return (
     <section className="py-16" aria-label="MITRE ATT&CK coverage matrix">
       <div className="max-w-7xl mx-auto px-6">
