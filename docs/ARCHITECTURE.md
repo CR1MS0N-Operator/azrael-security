@@ -20,7 +20,7 @@ active/success state, and platinum handles muted text and structural lines.
 Legacy galaxy/sunrise/sunset Tailwind names are compatibility aliases into
 that palette.
 
-Although most content is static in practice, the per-request CSP nonce in `src/middleware.ts` makes nearly every page dynamic in the Next.js build output. `/research/publications.json` is the only route currently marked static.
+Although most content is static in practice, the per-request CSP nonce in `src/middleware.ts` makes nearly every HTML page dynamic in the Next.js build output: pages render through `RootLayout`, which reads the request `x-nonce` header. `/research/publications.json` is the only route currently marked static because it is a `force-static` route handler that returns JSON directly; it does not render through `RootLayout` or consume the nonce header.
 
 ## Request architecture
 
