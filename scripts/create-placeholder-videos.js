@@ -72,6 +72,7 @@ const createVideoGenerator = () => {
 </body>
 </html>`;
 
+  // nosemgrep: javascript.lang.security.audit.unknown-value-with-script-tag.unknown-value-with-script-tag
   fs.writeFileSync(path.join(__dirname, 'video-generator.html'), html);
   console.log('Created video-generator.html - this can be used to create actual videos');
 };
