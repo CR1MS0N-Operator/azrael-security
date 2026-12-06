@@ -1,3 +1,5 @@
+> **Archival note:** This file was written during earlier video setup/optimization work. The active videos are now committed and the current operational reference is `VIDEO_SETUP.md` at the repository root.
+
 # Video Optimization Report
 
 Generated: Tue Oct 14 10:22:49 AM PDT 2025

@@ -5,6 +5,33 @@ All notable changes to the CR1MS0N-Operator Red Team Portfolio project will be d
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased] - documentation synchronization through 2026-12-06
+
+> Historical entries below describe the release-time state when they were written. They are not a description of the current site; use `docs/ARCHITECTURE.md` and the other current maintainer docs for present behavior.
+
+### Added
+- Migrated security research into the site with build-time Markdown compilation, styled tables/figures, raw `.md` download routes, and `/research/publications.json`.
+- Added the crimson editorial redesign, cinematic five-second intro with a five-minute repeat-visit skip window, interactive globe, layer-based scroll narrative, redesigned project reel, and certificate presentation.
+- Added the Lant3rn project identity and redirects from the former ACLGuard route.
+- Added educational terminal coverage for lateral movement; the terminal registry currently has 20 implemented commands.
+
+### Changed
+- Upgraded the runtime/dependency baseline to Next.js 15.5.29, React 19.3.1, and Node 26.x.
+- Reworked Content Security Policy delivery to per-request nonces with `strict-dynamic`; scripts no longer rely on `unsafe-inline` or `unsafe-eval`.
+- The MITRE coverage model now contains five techniques, all fully automated through Lant3rn, producing a 100% coverage rate.
+- The interactive terminal is now launched explicitly from the homepage terminal section and supports Escape-to-page focus behavior.
+- Homepage media now uses committed `homepage.mp4`, `sunrise.mp4`, and `sunset.mp4` assets totalling roughly 4.5 MiB.
+
+### Fixed
+- Scoped logo SVG IDs per component instance.
+- Corrected terminal window-frame sizing and xterm grid padding.
+- Corrected project/research detail pages to avoid duplicate titles.
+- Corrected project card links, MITRE popup links, mobile navigation/layout issues, focus handling, fragment scrolling, and reduced-motion behavior.
+
+### Documentation
+- Synchronized architecture, security, deployment, testing, terminal, video, performance, and contribution documentation with the current implementation.
+- Replaced stale screenshots for the terminal, MITRE matrix, and technique-detail modal.
+
 ## [1.0.0] - 2025-01-18
 
 ### Added
