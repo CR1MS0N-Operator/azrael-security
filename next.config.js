@@ -1,3 +1,18 @@
+// Copy Glassen's WASM optics core while the Next.js config loads. Vercel
+// invokes `next build` directly, so npm lifecycle hooks cannot be relied on
+// to prepare public assets.
+{
+  const { copyFileSync, mkdirSync } = require('fs');
+  const path = require('path');
+
+  const outputDirectory = path.join(__dirname, 'public', 'glassen');
+  mkdirSync(outputDirectory, { recursive: true });
+  copyFileSync(
+    require.resolve('glassen/wasm/goo_core_bg.wasm'),
+    path.join(outputDirectory, 'goo_core_bg.wasm')
+  );
+}
+
 // Compile the research Markdown documents to static HTML while the Next.js
 // config loads, so research pages serve precompiled markup and never compile
 // Markdown per request. Runs on every Next command; it is idempotent and fast.
