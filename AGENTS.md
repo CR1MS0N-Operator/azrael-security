@@ -26,10 +26,10 @@ Authority: decision #289 and `~/Documents/ai-lab-vault/AGENTS.md` § "Language p
 ## Commands
 
 ```bash
-npm install
-npm run dev         # local dev server
+npm ci
+npm run dev         # local dev server on port 3001
 npm run build       # production build
-npm run lint        # ESLint
+npm run lint        # next lint; interactive on this checkout because no ESLint config is committed
 ```
 
 ## Repository layout
@@ -39,6 +39,8 @@ src/app/        Next.js App Router pages (about, contact, projects, research)
 src/components/ Reusable UI components
 src/hooks/      Custom React hooks
 src/lib/        Utility functions
+src/content/    Research Markdown and generated HTML
+src/data/       Machine-readable research metadata
 public/         Static assets
 ```
 

@@ -81,5 +81,6 @@ Project summaries and detail pages follow their current merged source
 READMEs. Distinguish the shipping Lant3rn C baseline from the planned Lantern
 Go rewrite; do not claim a dedicated c4 Sliver provider or implemented Mythic
 destroy. NightForge's retired duplicate observability services are not part of
-the current workstation stack. Raw research remains on GitHub; selected site
-reports are an editorial layer, not a replacement.
+the current workstation stack. Selected research is published on the site in
+both compiled-report and raw-Markdown forms; unmigrated source material remains
+on GitHub, and the site is not a replacement for every repository artifact.

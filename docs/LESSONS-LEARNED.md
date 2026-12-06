@@ -1,3 +1,5 @@
+> **Status note (2026-12-06):** This is a historical retrospective from the earlier portfolio implementation. Its lessons can inform current work, but specific UI names, route lists, metrics, video files, and integration claims are not current truth. Use the current maintainer docs for present behavior.
+
 # Lessons Learned
 
 This document captures key insights, challenges overcome, and growth experiences from building the CR1MS0N-Operator Red Team Portfolio. It demonstrates self-reflection, problem-solving skills, and continuous improvement mindset.

@@ -1,434 +1,108 @@
-# Contributing to Red Team Portfolio
+# Contributing
 
-Thank you for your interest in contributing to the CR1MS0N-Operator Red Team Portfolio! This document provides guidelines for contributing to this project.
+Thanks for helping improve the Azrael Security portfolio. This repository is primarily a personal/content site, so changes should be small, accurate, and consistent with the crimson editorial design and defensive-security tone.
 
-## Table of Contents
+## Repository scope
 
-- [Code of Conduct](#code-of-conduct)
-- [Getting Started](#getting-started)
-- [Development Setup](#development-setup)
-- [Code Style Guidelines](#code-style-guidelines)
-- [Commit Message Format](#commit-message-format)
-- [Pull Request Process](#pull-request-process)
-- [Testing Requirements](#testing-requirements)
-- [Security Disclosure](#security-disclosure)
-- [Documentation](#documentation)
+Acceptable contributions include:
 
-## Code of Conduct
+- documentation corrections and architecture/diagram synchronization
+- accessibility, performance, and visual-responsiveness fixes
+- content corrections for projects, research, and credentials
+- dependency/security maintenance
+- terminal presentation improvements that remain browser-only simulations
 
-This project adheres to a code of conduct that ensures a welcoming environment for all contributors. By participating, you agree to uphold this code.
+Do not add placeholder copy, unsupported operational claims, offensive tooling intended for unauthorized use, or credentials/secrets.
 
-### Our Standards
-
-- **Be respectful**: Treat everyone with respect and professionalism
-- **Be constructive**: Provide helpful feedback and suggestions
-- **Be inclusive**: Welcome contributors from all backgrounds
-- **Be collaborative**: Work together to improve the project
-
-### Unacceptable Behavior
-
-- Harassment, discrimination, or offensive language
-- Personal attacks or trolling
-- Spam or off-topic discussions
-- Any behavior that creates an unwelcoming environment
-
-## Getting Started
-
-### Prerequisites
-
-- Node.js 26
-- npm or yarn
-- Git
-- Basic knowledge of React, TypeScript, and Next.js
-
-### Fork and Clone
-
-1. Fork the repository on GitHub
-2. Clone your fork locally:
-   ```bash
-   git clone https://github.com/YOUR_USERNAME/red-team-portfolio.git
-   cd red-team-portfolio
-   ```
-3. Add the upstream repository:
-   ```bash
-    git remote add upstream https://github.com/CR1MS0N-Operator/azrael-security.git
-   ```
-
-## Development Setup
-
-### Installation
-
-1. Install dependencies:
-   ```bash
-   npm install
-   ```
-
-2. Create environment file:
-   ```bash
-   cp .env.example .env.local
-   ```
-
-3. Configure environment variables in `.env.local`:
-   ```env
-   NEXT_PUBLIC_FORMSPREE_ID=your_formspree_id
-   NEXT_PUBLIC_GITHUB_USERNAME=your_github_username
-   NEXT_PUBLIC_GA_ID=your_google_analytics_id
-   NEXT_PUBLIC_BASE_URL=http://localhost:3000
-   ```
-
-4. Start development server:
-   ```bash
-   npm run dev
-   ```
-
-5. Open [http://localhost:3000](http://localhost:3000) in your browser
-
-### Available Scripts
-
-- `npm run dev` - Start development server
-- `npm run build` - Build for production
-- `npm run start` - Start production server
-- `npm run lint` - Run ESLint
-- `npm run type-check` - Run TypeScript compiler
-
-## Code Style Guidelines
-
-### TypeScript
-
-- Use TypeScript strict mode
-- Define types for all props and state
-- Use interfaces for object types
-- Prefer `const` over `let` when possible
-- Use meaningful variable and function names
-
-**Example**:
-```typescript
-interface ButtonProps {
-  children: React.ReactNode
-  onClick: () => void
-  variant?: 'primary' | 'secondary'
-  disabled?: boolean
-}
-
-const Button: React.FC<ButtonProps> = ({ 
-  children, 
-  onClick, 
-  variant = 'primary', 
-  disabled = false 
-}) => {
-  // Component implementation
-}
-```
-
-### React Components
-
-- Use functional components with hooks
-- Keep components small and focused
-- Use proper prop destructuring
-- Implement proper error boundaries
-- Use React.memo for performance when appropriate
-
-**Example**:
-```typescript
-import React, { useState, useCallback } from 'react'
-
-interface CounterProps {
-  initialValue?: number
-  onCountChange?: (count: number) => void
-}
-
-const Counter: React.FC<CounterProps> = ({ 
-  initialValue = 0, 
-  onCountChange 
-}) => {
-  const [count, setCount] = useState(initialValue)
-  
-  const increment = useCallback(() => {
-    const newCount = count + 1
-    setCount(newCount)
-    onCountChange?.(newCount)
-  }, [count, onCountChange])
-  
-  return (
-    <div>
-      <span>{count}</span>
-      <button onClick={increment}>Increment</button>
-    </div>
-  )
-}
-
-export default React.memo(Counter)
-```
-
-### Tailwind CSS
-
-- Use utility classes for styling
-- Follow mobile-first responsive design
-- Use consistent spacing scale
-- Prefer semantic color names
-- Group related classes logically
-
-**Example**:
-```tsx
-<div className="flex flex-col items-center justify-center min-h-screen bg-gray-900 text-white">
-  <h1 className="text-4xl font-bold mb-8 text-center">
-    Welcome to the Portfolio
-  </h1>
-  <p className="text-lg text-gray-300 max-w-2xl text-center leading-relaxed">
-    This is a professional red team portfolio showcasing offensive security expertise.
-  </p>
-</div>
-```
-
-### File Organization
-
-- Use PascalCase for component files: `MyComponent.tsx`
-- Use camelCase for utility files: `myUtility.ts`
-- Use kebab-case for page files: `my-page.tsx`
-- Group related files in folders
-- Use index files for clean imports
-
-**Example Structure**:
-```
-src/
-├── components/
-│   ├── Button/
-│   │   ├── Button.tsx
-│   │   ├── Button.test.tsx
-│   │   └── index.ts
-│   └── Terminal/
-│       ├── Terminal.tsx
-│       ├── commands/
-│       └── utils/
-└── lib/
-    └── constants.ts
-```
-
-## Commit Message Format
-
-We use a structured commit message format to maintain a clear project history.
-
-### Format
-
-```
-<type>(<scope>): <description>
-
-[optional body]
-
-[optional footer]
-```
-
-### Types
-
-- `feat`: New feature
-- `fix`: Bug fix
-- `docs`: Documentation changes
-- `style`: Code style changes (formatting, etc.)
-- `refactor`: Code refactoring
-- `test`: Adding or updating tests
-- `chore`: Maintenance tasks
-- `perf`: Performance improvements
-- `security`: Security-related changes
-
-### Examples
+## Development setup
 
 ```bash
-feat(terminal): add command history navigation
-fix(contact): resolve Formspree 403 error
-docs(readme): update installation instructions
-style(navigation): improve mobile responsiveness
-refactor(components): extract reusable Button component
-test(terminal): add unit tests for command registry
-chore(deps): update Next.js to 14.2.33
-perf(images): optimize video compression
-security(headers): implement CSP policy
+git clone https://github.com/CR1MS0N-Operator/azrael-security.git
+cd azrael-security
+npm ci
+npm run dev
 ```
 
-### Scope
+The development server runs at `http://localhost:3001` because `package.json` passes `-p 3001` to Next.js.
 
-Use the component or area being changed:
-- `terminal` - Terminal component
-- `navigation` - Navigation components
-- `contact` - Contact form
-- `docs` - Documentation
-- `deps` - Dependencies
-- `config` - Configuration files
+The required Node version is **26.x**. The build can compile without environment variables. Copy `.env.example` to `.env.local` only when you need Formspree, analytics, or canonical URL overrides.
 
-## Pull Request Process
+## Validation before opening a PR
 
-### Before Submitting
+Run:
 
-1. **Create a feature branch**:
-   ```bash
-   git checkout -b feature/your-feature-name
-   ```
-
-2. **Make your changes** following the code style guidelines
-
-3. **Test your changes**:
-   ```bash
-   npm run build
-   npm run lint
-   npm run type-check
-   ```
-
-4. **Update documentation** if needed
-
-5. **Commit your changes** with descriptive messages
-
-6. **Push to your fork**:
-   ```bash
-   git push origin feature/your-feature-name
-   ```
-
-### Pull Request Template
-
-When creating a pull request, please include:
-
-```markdown
-## Description
-Brief description of changes
-
-## Type of Change
-- [ ] Bug fix
-- [ ] New feature
-- [ ] Documentation update
-- [ ] Performance improvement
-- [ ] Security enhancement
-
-## Testing
-- [ ] Local build successful
-- [ ] No TypeScript errors
-- [ ] No ESLint warnings
-- [ ] Manual testing completed
-- [ ] Cross-browser testing (if applicable)
-
-## Screenshots (if applicable)
-Add screenshots to help explain your changes
-
-## Checklist
-- [ ] Code follows style guidelines
-- [ ] Self-review completed
-- [ ] Documentation updated
-- [ ] No breaking changes
+```bash
+npm run build
 ```
 
-### Review Process
+A passing production build is the primary automated gate. There is no test suite.
 
-1. **Automated Checks**: All PRs must pass automated checks
-2. **Code Review**: At least one maintainer review required
-3. **Testing**: Manual testing may be requested
-4. **Documentation**: Ensure documentation is updated
-5. **Approval**: Maintainer approval required before merge
+`npm run lint` currently invokes `next lint`, but this repository does not commit an ESLint configuration. On a fresh checkout it can open an interactive setup prompt, so do not present it as an unattended CI-quality gate unless ESLint configuration is added first.
 
-## Testing Requirements
+For documentation/screenshot changes, also inspect the rendered page locally when the asset represents UI state. For research Markdown changes, confirm compiled HTML pages and raw `.md` routes still build.
 
-### Automated Testing
+## Project structure
 
-All pull requests must pass:
+```text
+src/app/                 App Router routes and route-specific components
+src/components/          Shared UI components plus some legacy unused components
+src/components/Terminal/ xterm terminal implementation
+src/components/MitreMatrix/ ATT&CK coverage matrix
+src/content/research/    Markdown sources and generated HTML
+src/data/research/       Machine-readable publication catalog
+src/lib/                 Shared data and utilities
+public/                  Static media, screenshots, fonts, certificates
+docs/                    Maintainer documentation
+scripts/                 Utility scripts (not part of the Next runtime)
+```
 
-- **TypeScript Compilation**: No type errors
-- **ESLint**: No linting errors or warnings
-- **Build Process**: Successful production build
-- **Performance**: Bundle size within limits
+Before documenting or editing behavior, verify that a component is actually reached from the active route tree. Some legacy components remain in the repository but are not live.
 
-### Manual Testing
+## Coding conventions
 
-For significant changes, manual testing may be required:
+- TypeScript with strict compiler settings.
+- React Server Components by default; use client components only where browser state/effects require them.
+- Tailwind CSS for styling, following the existing custom utility patterns in `globals.css`.
+- Keep dependencies minimal and justified.
+- Prefer editing existing components/docs over creating parallel implementations.
+- Do not weaken the nonce CSP or introduce `unsafe-eval`/broad script allowances.
+- Keep the terminal simulation isolated in the browser; never turn it into a real shell or network control surface.
+- Use RFC 5737 documentation IP addresses in examples.
 
-- **Cross-browser**: Chrome, Firefox, Safari, Edge
-- **Mobile**: iPhone, Android, tablet devices
-- **Accessibility**: Keyboard navigation, screen readers
-- **Performance**: Lighthouse audit scores
+## Documentation expectations
 
-### Test Coverage
+When behavior changes, update the affected documentation in the same PR:
 
-While not currently enforced, consider adding tests for:
+- `README.md` for visitor-facing feature summaries and screenshots
+- `docs/ARCHITECTURE.md` for structure, rendering, or data-flow changes
+- `SECURITY.md` for headers, CSP, forms, analytics, or trust boundaries
+- `DEPLOYMENT.md` for runtime, environment, build, or deployment behavior
+- `TESTING-GUIDE.md` for manual verification behavior
+- `docs/TERMINAL-COMMANDS.md` for terminal registry/behavior changes
+- `docs/PERFORMANCE.md` for measured bundle/media/performance behavior
 
-- Complex components (Terminal, Tour Mode)
-- Critical user flows (contact form, navigation)
-- Utility functions and hooks
-- Error handling scenarios
+Historical reports in `docs/archive/` should not be rewritten as if they were current. If they are kept, label or frame them as point-in-time artifacts.
 
-## Security Disclosure
+## Commit and pull-request style
 
-### Reporting Security Issues
+Use concise conventional commits where practical, for example:
 
-If you discover a security vulnerability, please report it responsibly:
+```text
+docs: sync architecture with nonce middleware
+fix(ui): correct MITRE coverage percentage
+perf(media): compress homepage world video
+```
 
-**Contact**: [GitHub Issues](https://github.com/CR1MS0N-Operator/azrael-security/issues)  
-**Subject**: Security Vulnerability Report  
-**Response Time**: 48 hours
+Pull requests should include:
 
-### What to Include
+1. what changed and why
+2. whether application behavior changed or the PR is docs/assets only
+3. validation performed (`npm run build`, manual routes, screenshots)
+4. screenshots or recordings for visible UI changes
+5. any intentionally unverified integration, such as real Formspree delivery
 
-- Description of the vulnerability
-- Steps to reproduce
-- Potential impact
-- Suggested fix (if any)
+Keep PRs focused. Do not mix unrelated application behavior changes with documentation synchronization.
 
-### Disclosure Policy
+## Security reports
 
-- **Coordinated Disclosure**: 90-day disclosure timeline
-- **No Public Disclosure**: Until vulnerability is fixed
-- **Credit**: Contributors will be credited (if desired)
-- **Responsibility**: Report responsibly, don't exploit
-
-## Documentation
-
-### Documentation Standards
-
-- **Clear and Concise**: Write for your future self
-- **Examples**: Include code examples where helpful
-- **Up-to-date**: Keep documentation current with code
-- **Accessible**: Use clear language and structure
-
-### Types of Documentation
-
-- **Code Comments**: Explain complex logic
-- **README Updates**: Installation and usage instructions
-- **API Documentation**: Component props and methods
-- **Architecture Docs**: System design and decisions
-
-### Documentation Updates
-
-When making changes that affect:
-
-- **User-facing features**: Update README
-- **API changes**: Update component documentation
-- **Architecture changes**: Update architecture docs
-- **Security changes**: Update security documentation
-
-## Getting Help
-
-### Questions and Support
-
-- **GitHub Issues**: For bug reports and feature requests
-- **Discussions**: For questions and general discussion
-- **GitHub Issues**: For private matters
-
-### Resources
-
-- [Next.js Documentation](https://nextjs.org/docs)
-- [React Documentation](https://react.dev)
-- [TypeScript Handbook](https://www.typescriptlang.org/docs)
-- [Tailwind CSS Documentation](https://tailwindcss.com/docs)
-
-## Recognition
-
-Contributors will be recognized in:
-
-- **README**: Contributors section
-- **CHANGELOG**: Release notes
-- **GitHub**: Contributor statistics
-- **Portfolio**: Featured contributions (with permission)
-
-## License
-
-By contributing to this project, you agree that your contributions will be licensed under the same license as the project (MIT License).
-
----
-
-**Thank you for contributing to the Red Team Portfolio!** 🚀
-
-Your contributions help make this project better for everyone in the security community.
+Do not use a public pull request or issue to disclose a vulnerability. Follow `SECURITY.md` for private reporting.

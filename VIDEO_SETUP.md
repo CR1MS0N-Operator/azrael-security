@@ -1,98 +1,77 @@
-# Video Setup for Sunrise/Sunset Hero
+# Video setup
 
-## Current Status ✅
+The video assets required by the current site are already present in `public/videos/`. This document explains what is active, how playback behaves, and how to replace or optimize media without changing application code.
 
-The sunrise/sunset hero implementation is **COMPLETE** with fallback support!
+## Active files
 
-### What's Working:
-- ✅ **Intro Screen**: Full-screen intro with sunrise/sunset loop (7-15 seconds)
-- ✅ **Direct Hero**: Integrated video typography in hero section
-- ✅ **Traveling Sun**: Single sun animation across both sections (60fps target)
-- ✅ **Dynamic Lighting**: Typography brightness/hue changes with sun position
-- ✅ **Fallback Support**: Graceful degradation to gradients when videos missing
-- ✅ **Skip Intro**: Option to skip intro (stored in sessionStorage)
-- ✅ **Performance**: Optimized for desktop (flawless) and mobile (acceptable)
+| File | Used by | Dimensions | Duration | Approximate size |
+|---|---|---|---:|---:|
+| `public/videos/homepage.mp4` | `HeroVideo` world backdrop | 1920x1080 | 8 s | 1.1 MiB |
+| `public/videos/sunrise.mp4` | `CinematicIntro` opening stage | 1920x1080 | 10 s | 1.4 MiB |
+| `public/videos/sunset.mp4` | `CinematicIntro` closing transition | 1920x1080 | 12 s | 1.9 MiB |
 
-## Video Requirements
+The committed primary files total roughly 4.5 MiB. Older references to a 9.7 MB set are stale. `public/videos/optimized/` contains derivative/alternate encodes and is not the primary path referenced by the active components.
 
-### Sunrise Video (`/public/videos/sunrise.mp4`)
-- **Duration**: 7-15 seconds (looping)
-- **Resolution**: 1920x1080 or 2560x1440
-- **Format**: H.264 MP4
-- **Content**: Warm sunrise colors, sun rising, dawn → daylight transition
-- **File size**: ~1-2MB (optimized)
-- **Inspiration**: [Unsplash Sunrise](https://unsplash.com/photos/photo-of-a-body-of-water-and-sunrise-8DMuvdp-vso)
+Poster/fallback imagery includes `public/images/hero-world-poster.jpg` and gradient/CSS fallbacks in the components.
 
-### Sunset Video (`/public/videos/sunset.mp4`)
-- **Duration**: 7-15 seconds (looping)
-- **Resolution**: 1920x1080 or 2560x1440
-- **Format**: H.264 MP4
-- **Content**: Deep sunset colors, sun setting, daylight → dusk transition
-- **File size**: ~1-2MB (optimized)
-- **Inspiration**: [Unsplash Sunset](https://unsplash.com/photos/view-of-sunset-KHD_FA43aMw)
+## Current playback behavior
 
-## Recommended Video Sources
+### Homepage world backdrop
 
-### Free Stock Video Sites:
-1. **Pexels**: https://www.pexels.com/search/sunrise/
-2. **Pixabay**: https://pixabay.com/videos/search/sunset/
-3. **Unsplash**: https://unsplash.com/s/photos/sunrise
+`HeroVideo` uses `/videos/homepage.mp4`:
 
-### Video Creation Tools:
-- **DaVinci Resolve** (Free, professional)
-- **OpenShot** (Free, simple)
-- **FFmpeg** (Command line, powerful)
+- muted, looping background video
+- starts only after the cinematic intro is complete or skipped
+- exposes a pause/play control
+- pauses when offscreen, when the document is hidden, when the video errors, or when reduced-motion behavior requires it
+- falls back to poster/gradient presentation when video cannot play
 
-## Current Fallback
+### Cinematic intro
 
-**Without videos**, the site uses beautiful gradient fallbacks:
-- **DARRIUS GRATE**: Orange → Yellow → Purple gradient
-- **FOREVERLX**: Red → Purple → Gold gradient
-- **Background**: Orange → Yellow → Blue gradient
-- **Traveling Sun**: Still animates across the screen
+`CinematicIntro` uses `/videos/sunrise.mp4` and `/videos/sunrise`/`sunset` imagery in a five-second crimson intro sequence. It is skipped for reduced-motion users, fragment navigation, same-session visitors, and repeat visits within five minutes.
 
-## Testing the Implementation
+### Non-active legacy components
 
-### To Test Without Videos:
-1. Visit http://localhost:3000
-2. You'll see the intro screen with gradient fallbacks
-3. Click "Skip Intro" or wait 10 seconds
-4. Hero section shows gradient-based typography
-5. Sun still travels across both sections
+`VideoSunriseSunset.tsx` and `SequentialIntro.tsx` remain in the component tree but are not part of the active homepage composition. Documentation and replacement work should target `CinematicIntro` and `HeroVideo`, not those legacy components.
 
-### To Test With Videos:
-1. Add `sunrise.mp4` and `sunset.mp4` to `/public/videos/`
-2. Refresh the page
-3. Videos will automatically load and display in typography
-4. Much more photorealistic effect!
+## Replacing a video
 
-## Performance Notes
+1. Export or encode H.264 MP4 with yuv420p pixel format for broad browser support.
+2. Keep the asset visually dark enough for white/crimson overlay text.
+3. Use the same dimensions unless there is a design reason to change them; 1920x1080 is the current baseline.
+4. Keep homepage background footage short and seamless when looped.
+5. Replace the file in `public/videos/` using the existing filename, or update the component reference in a separate application-code change.
+6. Run `npm run build` and manually test first visit, repeat visit, reduced motion, mobile viewport, and pause/play behavior.
 
-- **Desktop**: Flawless 60fps animations
-- **Mobile**: Acceptable performance (may reduce quality)
-- **Lighthouse**: Maintains 90+ score
-- **Loading**: Videos lazy-load and have error handling
-- **Fallback**: Instant graceful degradation
+A video replacement is a doc/asset change only when it uses the same path and does not alter component behavior.
 
-## Next Steps
+## Optional optimization commands
 
-1. **Find/Download Videos**: Get sunrise/sunset videos (7-15 seconds each)
-2. **Optimize**: Compress to ~1-2MB each using H.264
-3. **Replace**: Put videos in `/public/videos/` directory
-4. **Test**: Verify photorealistic effect works
-5. **Iterate**: Adjust timing, colors, or effects as needed
+The repository contains helper scripts in `scripts/` for ffmpeg-based optimization. They are operator utilities rather than part of the application build. Some still contain legacy local paths such as `/home/paradigm/red-team-portfolio`; inspect and adjust paths for the machine where they are run before using them.
 
-## Technical Implementation
+A typical direct ffmpeg encode is:
 
-The implementation uses:
-- **VideoSunriseSunset Component**: Handles both intro and hero modes
-- **SequentialIntro Component**: Plays the intro sequence
-- **Framer Motion**: Smooth 60fps animations
-- **CSS Masking**: `background-clip: text` for video-in-text effect
-- **Error Handling**: Graceful fallback to gradients
-- **Performance**: GPU acceleration and optimized rendering
+```bash
+ffmpeg -i input.mov \
+  -c:v libx264 -preset slow -crf 26 \
+  -pix_fmt yuv420p -movflags +faststart \
+  -an output.mp4
+```
 
-**The signature element is now complete and ready for video content!** 🎉
+Use `-vf scale=1920:1080` when resizing is needed. Measure quality visually; do not assume a lower CRF/bitrate is acceptable for atmospheric footage.
 
+## Verification checklist
 
+After replacing media:
 
+- file loads directly at `/videos/<name>.mp4` in the running site
+- first intro visit does not expose missing/poster flashes beyond intentional fallback behavior
+- intro completion enables the homepage video instead of competing with it
+- repeat visit within five minutes skips intro
+- reduced-motion emulation does not force animated playback
+- video file size remains reasonable for a portfolio homepage
+- README screenshots and documentation still match the visual design
+
+## Archival note
+
+`public/videos/README.md` and `public/videos/optimized/OPTIMIZATION-REPORT.md` contain older setup instructions written before the current assets were committed. Treat them as historical implementation notes unless they are updated alongside a future media replacement.

@@ -1,230 +1,109 @@
-# Security Considerations
+# Security policy and controls
 
-This document outlines the security architecture, threat model, and defensive measures implemented in the CR1MS0N-Operator Red Team Portfolio.
+This repository is the public Azrael Security portfolio. It is a static-content Next.js site with browser interactivity, compiled research documents, a contact-form integration, and no application database or authenticated user area.
 
-## Security Architecture
+## Reporting a vulnerability
 
-### Defense in Depth Strategy
+Please do not open a public issue for a vulnerability. Report it privately through GitHub Security Advisories for `CR1MS0N-Operator/azrael-security`, or use the contact route on the site when advisory access is unavailable.
 
-The portfolio implements multiple layers of security controls:
+Include:
 
-1. **Content Security Policy (CSP)**: Strict CSP headers prevent unauthorized script execution and resource loading
-2. **Security Headers**: Standard security headers (X-Frame-Options, X-Content-Type-Options, etc.) protect against common attacks
-3. **Input Validation**: All user inputs undergo validation before processing
-4. **Secure Defaults**: No unsafe JavaScript practices (eval, dangerouslySetInnerHTML)
-5. **Environment Isolation**: Sensitive configuration stored in environment variables, never in code
+- affected URL or source file
+- reproduction steps and impact
+- whether exploitability requires a browser, dependency, deployment setting, or repository write access
+- any proof-of-concept material that is safe to share
 
-### Implemented Security Controls
+Reports are triaged as time permits. Because this is a personal portfolio rather than a multi-user service, there is no formal bug bounty or guaranteed response-time commitment.
 
-#### HTTP Security Headers
+## Supported versions
 
+Only the `main` branch and the deployed Vercel site are supported. Old branches, archived reports, and historical screenshots are not maintained as supported versions.
+
+## Implemented browser controls
+
+### Content Security Policy
+
+`src/middleware.ts` creates a fresh nonce per request and emits a Content Security Policy equivalent to:
+
+```text
+default-src 'self';
+script-src 'self' 'nonce-<random>' 'strict-dynamic' https://www.googletagmanager.com;
+style-src 'self' 'unsafe-inline';
+img-src 'self' data: https:;
+font-src 'self';
+connect-src 'self' https://api.github.com https://formspree.io https://www.google-analytics.com;
+media-src 'self';
+base-uri 'none';
+frame-ancestors 'none';
+form-action 'self' https://formspree.io;
+object-src 'none';
+upgrade-insecure-requests
 ```
-X-Frame-Options: DENY
-X-Content-Type-Options: nosniff
-Referrer-Policy: strict-origin-when-cross-origin
-Permissions-Policy: camera=(), microphone=(), geolocation=()
-Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-eval' 'unsafe-inline'; ...
-```
 
-**Rationale**: 
-- `X-Frame-Options: DENY` prevents clickjacking attacks
-- `X-Content-Type-Options: nosniff` prevents MIME-sniffing vulnerabilities
-- `Referrer-Policy` limits information disclosure via referrer headers
-- `Permissions-Policy` disables unnecessary browser APIs
+Important details:
 
-#### Content Security Policy
+- The nonce is generated with `crypto.getRandomValues` on every matched request.
+- `script-src` does **not** include `unsafe-inline` or `unsafe-eval`.
+- `unsafe-inline` remains in `style-src` because Next/React runtime styling uses inline styles.
+- `https://api.github.com` is still present in `connect-src`, but the active site does not currently make a GitHub API call. It is legacy compatibility rather than a functioning integration.
+- The middleware skips `_next/static`, `_next/image`, favicon requests, and prefetch requests.
 
-The CSP allows `unsafe-eval` and `unsafe-inline` for specific technical reasons:
+### Other headers
 
-**`unsafe-eval` justification**:
-- Required by xterm.js terminal library (uses `new Function()` internally)
-- Risk mitigated by: no user-generated content, client-side only execution, no sensitive data processing
+`next.config.js` adds:
 
-**`unsafe-inline` justification**:
-- Required by Tailwind CSS for style injection
-- Required by Next.js for certain optimizations
-- Risk mitigated by: no user-generated content, trusted source only
+- `X-Frame-Options: DENY`
+- `X-Content-Type-Options: nosniff`
+- `Referrer-Policy: strict-origin-when-cross-origin`
+- `Permissions-Policy: camera=(), microphone=(), geolocation=()`
 
-**External domains allowed**:
-- `api.github.com`: Read-only API calls for stats component
-- `formspree.io`: Contact form submission (verified third-party service)
-- `www.googletagmanager.com`: Analytics tracking
+The CSP `frame-ancestors 'none'` and XFO are intentionally redundant for older browser behavior.
 
-### Input Validation
+## HTML and script injection boundaries
 
-#### Contact Form
-- Email validation using regex pattern
-- Field length limits enforced client-side
-- Required field validation
-- Honeypot field for bot detection (via Formspree)
-- Rate limiting via Formspree
+Research Markdown is checked into `src/content/research/` and compiled during `next.config.js` load with unified/remark-gfm. The resulting trusted build-generated HTML is inserted with `dangerouslySetInnerHTML` on the compiled report pages.
 
-#### Terminal Component
-- Command parsing with whitelist approach
-- No system command execution (client-side simulation only)
-- Input length limits to prevent buffer issues
-- Special character handling to prevent rendering issues
+This means the accurate boundary is:
 
-### Authentication & Authorization
+- trusted, checked-in Markdown -> deterministic build output -> inserted as HTML
+- no visitor-supplied Markdown or HTML input is accepted by the site
+- compilation errors fail the build
+- React otherwise escapes ordinary rendered content by default
 
-**Current Implementation**: N/A
+Documentation claiming that the site never uses `dangerouslySetInnerHTML` is outdated; the precise claim is that it is confined to trusted compiled research HTML.
 
-This is a static portfolio site with no authentication requirements. All content is public by design.
+## Forms and external services
 
-**Future Considerations**: If admin functionality is added (content management), implement:
-- JWT-based authentication
-- Role-based access control
-- Session timeout mechanisms
-- Audit logging for admin actions
+### Formspree
 
----
+The `/contact` form posts directly to Formspree using `FormData` and an `Accept: application/json` header. `NEXT_PUBLIC_FORMSPREE_ID` can configure the endpoint; a fallback endpoint is compiled into the site when the variable is absent. Submitted message content leaves the site and is processed by Formspree.
 
-## Threat Model
+### Google Analytics
 
-### Assets
-1. **Brand Reputation**: Portfolio represents professional credibility
-2. **User Experience**: Site performance and availability
-3. **Contact Information**: Email submissions via contact form
-4. **Analytics Data**: Visitor behavior data
+Google Analytics is included only when `NEXT_PUBLIC_GA_ID` is configured. The CSP permits the Google tag host and analytics endpoint required by that integration.
 
-### Threat Actors
-1. **Opportunistic Attackers**: Automated vulnerability scanners
-2. **Spam Bots**: Automated contact form spam
-3. **Malicious Visitors**: Attempts to break site functionality
-4. **Competitors**: Unlikely but possible reputational attacks
+### GitHub
 
-### Attack Vectors & Mitigations
+There is no active client-side GitHub statistics integration. GitHub links are ordinary outbound links.
 
-#### Cross-Site Scripting (XSS)
-**Risk**: Medium  
-**Likelihood**: Low (no user-generated content)  
-**Mitigation**: 
-- CSP headers block unauthorized scripts
-- React automatically escapes JSX output
-- No `dangerouslySetInnerHTML` usage
-- No `eval()` or similar unsafe functions
+## Terminal security model
 
-#### Cross-Site Request Forgery (CSRF)
-**Risk**: Low  
-**Likelihood**: Very Low (no authenticated actions)  
-**Mitigation**:
-- Contact form uses Formspree with built-in CSRF protection
-- No sensitive state-changing actions
+The homepage terminal is an xterm.js presentation component. It executes a fixed local command registry in the browser. It cannot open sockets, execute host commands, read local files, or contact a remote shell. Its attack simulations are static educational output.
 
-#### Denial of Service (DoS)
-**Risk**: Low  
-**Likelihood**: Low (static site, CDN delivery)  
-**Mitigation**:
-- Vercel provides automatic DDoS protection
-- Static generation means no database queries to exhaust
-- GitHub API rate limits handled gracefully
-- Contact form rate limiting via Formspree
+## Dependency and CI controls
 
-#### Information Disclosure
-**Risk**: Low  
-**Likelihood**: Very Low (public portfolio by design)  
-**Mitigation**:
-- No sensitive information stored or processed
-- Environment variables not exposed in client bundle
-- Error messages don't reveal system details
+- Dependencies are locked with `package-lock.json`.
+- `npm ci` is used in CI.
+- GitHub Actions runs `npm audit --audit-level=high`.
+- A separate build workflow validates `npm run build` on Node 26.
+- GitHub Actions workflows are pinned to commit SHAs where applicable.
+- Dependabot monitors npm and GitHub Actions dependencies weekly.
 
-#### Dependency Vulnerabilities
-**Risk**: Medium  
-**Likelihood**: Medium (Node.js ecosystem)  
-**Mitigation**:
-- Regular `npm audit` scans
-- Automated Dependabot alerts on GitHub
-- All dependencies kept up-to-date
-- Critical vulnerabilities (like Next.js CVE) patched immediately
+`npm audit` is a gate, not proof that all vulnerabilities are absent. Review dependency advisories in context because this site ships browser code and build tooling rather than a long-lived Node server application.
 
----
+## Operational guidance
 
-## Security Testing Performed
-
-### Automated Testing
-- ✅ `npm audit` for dependency vulnerabilities
-- ✅ TypeScript strict mode for type safety
-- ✅ ESLint for code quality and security patterns
-
-### Manual Security Testing
-- ✅ XSS attempt in terminal inputs
-- ✅ XSS attempt in contact form
-- ✅ Command injection patterns in terminal
-- ✅ SQL injection patterns in forms (N/A but tested)
-- ✅ Security header verification in production
-- ✅ CSP effectiveness validation
-- ✅ External link audit (all use rel="noopener noreferrer")
-
-### Third-Party Security Validation
-- ✅ Mozilla Observatory scan (planned for production)
-- ✅ Security Headers scanner verification (planned)
-
----
-
-## Incident Response Plan
-
-### Monitoring
-- Vercel automatic uptime monitoring
-- Google Analytics for abnormal traffic patterns
-- Browser console error monitoring via Sentry (planned)
-
-### Response Procedures
-
-**Security Vulnerability Discovered**:
-1. Assess severity and exploitability
-2. Determine if immediate hotfix needed
-3. Deploy fix to production
-4. Review logs for potential exploitation
-5. Document incident and prevention measures
-
-**Site Compromise/Defacement**:
-1. Immediately redeploy from known-good Git commit
-2. Review Vercel deployment logs for unauthorized changes
-3. Rotate all credentials (Formspree, GitHub tokens, etc.)
-4. Investigate root cause
-5. Implement additional preventive controls
-
-**Spam/Abuse**:
-1. Review Formspree spam filters
-2. Enable additional bot protection if needed
-3. Consider adding CAPTCHA to contact form
-4. Block abusive IPs if pattern identified
-
----
-
-## Security Maintenance
-
-### Regular Activities
-- **Weekly**: Monitor Vercel logs for errors or unusual activity
-- **Monthly**: Run `npm audit` and fix vulnerabilities
-- **Quarterly**: Full security review of all dependencies
-- **Annually**: Review entire threat model and update as needed
-
-### Dependency Management
-- Use Dependabot for automated vulnerability alerts
-- Test updates in development before production deployment
-- Maintain changelog of security-related updates
-
-### Future Security Enhancements
-1. Implement Subresource Integrity (SRI) for external resources
-2. Add Content Security Policy reporting endpoint
-3. Implement automated security testing in CI/CD pipeline
-4. Add rate limiting at CDN level for additional DoS protection
-
----
-
-## Contact for Security Issues
-
-If you discover a security vulnerability in this portfolio, please report it responsibly:
-
-**Contact**: [GitHub Issues](https://github.com/CR1MS0N-Operator/azrael-security/issues)  
-**Expected Response Time**: 48 hours  
-**Disclosure Policy**: 90-day coordinated disclosure
-
-Please do not publicly disclose security issues until we've had a chance to address them.
-
----
-
-**Document Version**: 1.0  
-**Last Updated**: January 18, 2025  
-**Next Review**: September 2026
+- Never commit real credentials, tokens, exploit material targeting third parties, or private victim data.
+- Use RFC 5737 documentation addresses such as `192.0.2.0/24`, `198.51.100.0/24`, and `203.0.113.0/24` in examples.
+- Treat research documents as defensive/educational publications; do not add instructions intended for unauthorized access.
+- Keep security-header changes synchronized across middleware, deployment documentation, and this file.

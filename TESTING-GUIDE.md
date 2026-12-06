@@ -1,188 +1,143 @@
-# Quick Testing Guide
-**Run these tests before deployment**
+# Testing guide
 
-## 🚀 Development Server
-The server is already running at: **http://localhost:3001**
+There is no automated unit or end-to-end test suite in this repository. Validation is a production build plus focused manual checks. This guide reflects the current crimson Azrael Security site.
 
----
+## 1. Automated validation
 
-## ✅ Critical Tests (5 minutes)
-
-### 1. Homepage & Intro (2 min)
-- [ ] Load `http://localhost:3001`
-- [ ] Watch intro: DARRIUS GRATE video → glitch → FOREVERLX video
-- [ ] Press ESC key → Should skip to homepage
-- [ ] Reload page → Try skip button (appears after 2 seconds)
-- [ ] Verify homepage video background plays
-
-### 2. Navigation Test (2 min)
-**From Homepage:**
-- [ ] Click "Projects" → Projects page loads
-- [ ] Click logo → **Homepage loads (intro does NOT replay)** ← CRITICAL TEST
-- [ ] Click "Services" → Services page loads
-- [ ] Click "Home" button → **Homepage loads (intro does NOT replay)** ← CRITICAL TEST
-
-**Cross-page:**
-- [ ] Projects → About (using nav)
-- [ ] About → Contact (using nav)
-- [ ] Contact → Research (using nav)
-- [ ] Research → Home (using logo)
-
-### 3. Browser Console Check (1 min)
-1. Press F12 (or Cmd+Option+I on Mac)
-2. Click "Console" tab
-3. Look for:
-   - ❌ Red errors → Report if found
-   - ❌ 404 errors → Report if found
-   - ✅ Should see: FPS counter messages (normal)
-   - ✅ Videos loading messages (normal)
-
----
-
-## 📱 Quick Mobile Test (Optional - 2 min)
-1. Press F12 → Click device icon (top left)
-2. Select "iPhone 12 Pro" or similar
-3. Test:
-   - [ ] Intro plays correctly
-   - [ ] Homepage scrolls smoothly
-   - [ ] Navigation menu (hamburger icon) works
-   - [ ] Pages load correctly
-
----
-
-## 🎯 Expected Behavior
-
-### ✅ GOOD - What You Should See:
-- Intro plays on first visit
-- Smooth transitions between DARRIUS and FOREVERLX
-- Skip button appears after 2 seconds
-- Homepage loads after intro
-- Navigation works to all pages
-- **Clicking Home/logo from any page returns to homepage**
-- Intro does NOT replay when returning to homepage
-- No red errors in console
-- Videos load and play smoothly
-
-### ❌ BAD - Report These Issues:
-- Intro loops forever
-- Black screen
-- Clicking Home/logo doesn't navigate to homepage
-- Page stuck when trying to navigate
-- Red errors in console
-- 404 errors for videos
-- Stuttering or performance issues
-- Intro replays every time you return to homepage
-
----
-
-## 🐛 If You Find Issues
-
-### Issue: Homepage Navigation Not Working
-**Symptoms**: Clicking Home or logo changes URL but page doesn't update
-
-**Quick Fix Attempt**:
 ```bash
-# Clear sessionStorage
-1. Open browser console (F12)
-2. Type: sessionStorage.clear()
-3. Press Enter
-4. Refresh page (Ctrl+R)
+npm ci
+npm run build
+npm run start
 ```
 
-### Issue: Intro Playing Every Time
-**Fix**:
-```bash
-# In browser console:
-sessionStorage.setItem('hasSeenIntro', 'true')
-```
+Open `http://localhost:3001`. Both development and production scripts use port **3001**.
 
-### Issue: Videos Not Loading
-**Check**:
-1. Console shows 404 errors for `/videos/*.mp4`?
-2. Verify files exist: `ls -lh /home/paradigm/red-team-portfolio/public/videos/`
-3. Try hard refresh: Ctrl+Shift+R
+A successful build is the required baseline. Do not run `npm run lint` as a silent gate on a fresh checkout: no ESLint configuration is committed, so `next lint` can enter interactive setup.
 
-### Issue: Development Server Not Running
-**Restart**:
-```bash
-cd /home/paradigm/red-team-portfolio
-npm run dev
-# Wait for "Ready on http://localhost:3001"
-```
+## 2. Homepage smoke test
 
----
+### First visit
 
-## 📋 Test Results
+1. Open `/` in a fresh profile or clear site storage.
+2. The cinematic intro should play for about five seconds: crimson AZRAEL/SECURITY type, sunrise/sunset imagery, and the wing mark docking into the header.
+3. **Skip intro** and Escape should both end it immediately.
+4. After completion, the world backdrop video may begin; it is muted and should not overlap the footer.
+5. The hero should expose the interactive globe. Dragging rotates it; selecting markers navigates to Research, Projects, About, or Contact.
 
-Use this checklist:
+### Repeat and reduced-motion behavior
 
-```
-Date: ___________
-Time: ___________
+- Reload within the same session: the intro should be skipped.
+- Reload in a new session but within five minutes: `localStorage.introLastSeen` should skip it.
+- Emulate `prefers-reduced-motion: reduce`: intro and enhanced scroll scenes should not force animation.
+- Narrow and short desktop windows should use normal document flow. The enhanced pinned/horizontal scenes require at least 1024x900, a fine pointer, and no reduced-motion preference.
 
-CRITICAL TESTS:
-[ ] Intro plays correctly
-[ ] Skip button works
-[ ] Homepage navigation works (from Projects page)
-[ ] Homepage navigation works (from Services page)
-[ ] Logo click returns to homepage
-[ ] Intro does NOT replay on return
-[ ] No console errors
+### Homepage sections
 
-PAGES:
-[ ] Projects page loads
-[ ] Services page loads
-[ ] About page loads
-[ ] Contact page loads
-[ ] Research page loads
+Confirm this order and content:
 
-FUNCTIONALITY:
-[ ] All nav links work
-[ ] Video backgrounds play
-[ ] Hover effects work
-[ ] Responsive on mobile (if tested)
+1. Hero / world backdrop
+2. LayerDive layer narrative
+3. Project reel
+4. Research rows
+5. Certificate cards
+6. Interactive terminal invitation
+7. Footer contact call-to-action
 
-CONSOLE:
-[ ] No red errors
-[ ] No 404s
-[ ] Videos load successfully
+The navigation should contain Research, Projects, About, Contact, and the Index dialog trigger. There is no Services destination.
 
-PERFORMANCE:
-[ ] No stuttering
-[ ] Smooth animations
-[ ] Quick page loads
+## 3. Interactive terminal test
 
-NOTES:
-_______________________________
-_______________________________
-_______________________________
-```
+1. Scroll to **Your shell. A different perspective.**
+2. Select **Launch interactive terminal**.
+3. Verify the prompt is `guest@azrael-security:~$`.
+4. Run `help`; compare the visible list with `docs/TERMINAL-COMMANDS.md`.
+5. Run `attack-sim`; it should list five simulations: `kerberoast`, `golden-ticket`, `as-rep-roast`, `dcsync`, and `lateral-movement`.
+6. Run `attack-sim as-rep-roast`; output should be a browser-only simulation with detection opportunities.
+7. Press Tab after a partial command; completion should appear.
+8. Press ArrowUp/ArrowDown; history should move through entered commands.
+9. Press Escape; keyboard focus should leave xterm and land on the site continuation link.
 
----
+Expected registry size is 20 commands. `telnet` and `man` should produce unknown-command handling because they are not implemented.
 
-## ✅ If All Tests Pass
+## 4. MITRE matrix test
 
-**You're ready to deploy! Next steps:**
+On `/projects`:
 
-1. **Stop dev server**: Press Ctrl+C in terminal
-2. **Read deployment docs**: See `DEPLOYMENT.md`
-3. **Create GitHub repo**: Follow instructions
-4. **Deploy to Vercel**: Import and deploy
-5. **Test live site**: Run same tests on production URL
+- Summary cards should read **5 Total Techniques**, **5 Fully Automated**, **0 Partial Coverage**, and **100% Coverage Rate**.
+- The matrix should include Discovery and Credential Access sections.
+- Technique cards should include T1087.002, T1558.003, T1558.004, T1003.006, and T1558.001.
+- Selecting T1087.002 opens a modal headed **Account Discovery: Domain Account**.
+- Tool coverage in the modal should say **Lant3rn**, not ACLGuard.
+- The **View on MITRE ATT&CK** link should point to the corresponding attack.mitre.org technique.
+- Escape, the close button, or backdrop interaction should dismiss the modal according to the component implementation.
 
----
+## 5. Research publication checks
 
-## 📞 Getting Help
+Verify these routes:
 
-If you encounter issues not covered here:
-1. Note the exact error message
-2. Check browser console for details
-3. Try clearing cache and sessionStorage
-4. Restart dev server
-5. Report specific symptoms
+| Route | Expected result |
+|---|---|
+| `/research` | Research library with publication rows/cards |
+| `/research/publications.json` | JSON catalog containing exactly two publications |
+| `/research/container-boundaries` | Executive report page |
+| `/research/container-boundaries/paper` | Compiled HTML paper |
+| `/research/container-boundaries/paper.md` | Raw Markdown response |
+| `/research/stacksmash-re-2` | Executive report page |
+| `/research/stacksmash-re-2/writeup` | Compiled HTML writeup |
+| `/research/stacksmash-re-2/writeup.md` | Raw Markdown response |
+| `/research/stacksmash-re-1/notes` | Compiled HTML notes |
 
----
+For compiled reports, confirm tables are horizontally scrollable and figure captions are readable. Build failure is expected if Markdown compilation fails.
 
-**Ready?** Open `http://localhost:3001` and start testing! 🚀
+## 6. Navigation and redirect checks
 
+- `/projects/aclguard` -> `/projects/lant3rn`
+- `/research/evasive-c2-implants` -> `/research/stacksmash-re-2`
+- `/services` and `/tools` are not valid site routes
+- Research, project, about, and contact links in the footer use the active routes
+- The Index dialog exposes the active section map and can be closed with Escape
 
+## 7. Contact and integrations
+
+Without Formspree configuration, do not treat end-to-end delivery as verified. To test the real form:
+
+1. Configure `NEXT_PUBLIC_FORMSPREE_ID` in `.env.local` or rely on the intentional fallback endpoint if appropriate.
+2. Restart the server.
+3. Submit a harmless test message.
+4. Confirm the UI success/error state and the Formspree dashboard.
+
+Google Analytics should appear only when `NEXT_PUBLIC_GA_ID` is configured. There is no active GitHub statistics widget to test.
+
+## 8. Responsive and accessibility checks
+
+Use browser device emulation for at least mobile portrait, tablet, and desktop:
+
+- navigation remains reachable and the mobile menu button stays on screen
+- project/research detail pages render one primary title
+- contact cards and certificate content wrap without clipping
+- tables in compiled research can be scrolled horizontally
+- keyboard focus is visible
+- the skip link appears on initial Tab focus
+- videos are muted and expose pause/play where implemented
+- reduced-motion users are not trapped in the intro or pinned scenes
+
+## 9. Security spot checks
+
+In browser developer tools or with `curl -I`, verify:
+
+- a `Content-Security-Policy` response header exists on HTML routes
+- the script nonce changes between requests
+- `script-src` does not contain `unsafe-inline` or `unsafe-eval`
+- XFO, nosniff, referrer-policy, and permissions-policy headers are present
+
+Do not paste real contact data, tokens, or private report content into public test artifacts.
+
+## 10. Documentation screenshot checks
+
+The README screenshots under `public/screenshots/` should match current UI:
+
+- `homepage-terminal.png`: crimson terminal section, guest prompt, 20-command help output
+- `mitre-matrix.png`: 5/5/0/100% matrix summary
+- `mitre-technique-detail.png`: T1087.002 modal with Lant3rn coverage
+
+When UI changes alter these elements, recapture all affected screenshots rather than editing images by hand.

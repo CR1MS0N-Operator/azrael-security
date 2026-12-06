@@ -1,3 +1,5 @@
+> **Archival note:** This file was written during earlier video setup/optimization work. The active videos are now committed and the current operational reference is `VIDEO_SETUP.md` at the repository root.
+
 # Video Requirements
 
 ## Sunrise Video (/public/videos/sunrise.mp4)
