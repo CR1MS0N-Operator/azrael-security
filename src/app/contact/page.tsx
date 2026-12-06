@@ -156,9 +156,9 @@ export default function ContactPage() {
                   {submitStatus === "success" && (
                     <div
                       role="status"
-                      className="mb-6 p-4 bg-green-900/50 border border-green-500/50 rounded-lg"
+                      className="mb-6 p-4 bg-brand-forest-900/50 border border-brand-forest-500/50 rounded-lg"
                     >
-                      <p className="text-green-400">
+                      <p className="text-brand-forest-400">
                         Message sent successfully. Thank you for getting in
                         touch.
                       </p>
@@ -168,9 +168,9 @@ export default function ContactPage() {
                   {submitStatus === "error" && (
                     <div
                       role="alert"
-                      className="mb-6 p-4 bg-[#F03553]/20 border border-[#F03553]/50 rounded-lg"
+                      className="mb-6 p-4 bg-brand-crimson-500/20 border border-brand-crimson-500/50 rounded-lg"
                     >
-                      <p className="text-[#F03553]">
+                      <p className="text-brand-crimson-500">
                         There was an error sending your message. Please try
                         again or contact me directly via email.
                       </p>
@@ -188,7 +188,7 @@ export default function ContactPage() {
                           htmlFor="name"
                           className="block text-sm font-medium text-gray-300 mb-2"
                         >
-                          Name <span className="text-[#F03553]">*</span>
+                          Name <span className="text-brand-crimson-500">*</span>
                           <span className="sr-only">(required)</span>
                         </label>
                         <input
@@ -200,7 +200,7 @@ export default function ContactPage() {
                           autoComplete="name"
                           value={formData.name}
                           onChange={handleInputChange}
-                          className="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg text-white placeholder-gray-400 focus:border-[#F03553] focus:ring-1 focus:ring-[#F03553] transition-colors"
+                          className="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg text-white placeholder-gray-400 focus:border-brand-crimson-500 focus:ring-1 focus:ring-brand-crimson-500 transition-colors"
                           placeholder="Your full name"
                         />
                       </div>
@@ -209,7 +209,7 @@ export default function ContactPage() {
                           htmlFor="email"
                           className="block text-sm font-medium text-gray-300 mb-2"
                         >
-                          Email <span className="text-[#F03553]">*</span>
+                          Email <span className="text-brand-crimson-500">*</span>
                           <span className="sr-only">(required)</span>
                         </label>
                         <input
@@ -221,7 +221,7 @@ export default function ContactPage() {
                           autoComplete="email"
                           value={formData.email}
                           onChange={handleInputChange}
-                          className="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg text-white placeholder-gray-400 focus:border-[#F03553] focus:ring-1 focus:ring-[#F03553] transition-colors"
+                          className="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg text-white placeholder-gray-400 focus:border-brand-crimson-500 focus:ring-1 focus:ring-brand-crimson-500 transition-colors"
                           placeholder="your@email.com"
                         />
                       </div>
@@ -241,7 +241,7 @@ export default function ContactPage() {
                         autoComplete="organization"
                         value={formData.company}
                         onChange={handleInputChange}
-                        className="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg text-white placeholder-gray-400 focus:border-[#F03553] focus:ring-1 focus:ring-[#F03553] transition-colors"
+                        className="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg text-white placeholder-gray-400 focus:border-brand-crimson-500 focus:ring-1 focus:ring-brand-crimson-500 transition-colors"
                         placeholder="Company or organization name"
                       />
                     </div>
@@ -251,7 +251,7 @@ export default function ContactPage() {
                         htmlFor="subject"
                         className="block text-sm font-medium text-gray-300 mb-2"
                       >
-                        Subject <span className="text-[#F03553]">*</span>
+                        Subject <span className="text-brand-crimson-500">*</span>
                         <span className="sr-only">(required)</span>
                       </label>
                       <select
@@ -261,7 +261,7 @@ export default function ContactPage() {
                         aria-required="true"
                         value={formData.subject}
                         onChange={handleInputChange}
-                        className="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg text-white focus:border-[#F03553] focus:ring-1 focus:ring-[#F03553] transition-colors"
+                        className="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg text-white focus:border-brand-crimson-500 focus:ring-1 focus:ring-brand-crimson-500 transition-colors"
                       >
                         <option value="">Select a subject</option>
                         <option value="general">General Inquiry</option>
@@ -286,7 +286,7 @@ export default function ContactPage() {
                         htmlFor="message"
                         className="block text-sm font-medium text-gray-300 mb-2"
                       >
-                        Message <span className="text-[#F03553]">*</span>
+                        Message <span className="text-brand-crimson-500">*</span>
                         <span className="sr-only">(required)</span>
                       </label>
                       <textarea
@@ -297,7 +297,7 @@ export default function ContactPage() {
                         rows={6}
                         value={formData.message}
                         onChange={handleInputChange}
-                        className="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg text-white placeholder-gray-400 focus:border-[#F03553] focus:ring-1 focus:ring-[#F03553] transition-colors resize-none"
+                        className="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg text-white placeholder-gray-400 focus:border-brand-crimson-500 focus:ring-1 focus:ring-brand-crimson-500 transition-colors resize-none"
                         placeholder="Describe your research interest, collaboration idea, or security topic..."
                       />
                     </div>
@@ -305,7 +305,7 @@ export default function ContactPage() {
                     <button
                       type="submit"
                       disabled={isSubmitting}
-                      className="w-full px-6 py-4 bg-gradient-to-r from-[#F03553] to-rose-600 text-white font-semibold rounded-lg hover:from-[#7B5FE0] hover:to-rose-700 transition-all duration-300 transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
+                      className="w-full px-6 py-4 bg-gradient-to-r from-brand-crimson-500 to-brand-crimson-600 text-white font-semibold rounded-lg hover:from-brand-purple-600 hover:to-brand-purple-700 transition-all duration-300 transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
                     >
                       {isSubmitting ? "Sending..." : "Send Message"}
                     </button>
@@ -345,7 +345,7 @@ export default function ContactPage() {
                               target: "_blank",
                               rel: "noopener noreferrer",
                             })}
-                            className="text-[#F03553] font-medium hover:text-[#9B7FF5] transition-colors"
+                            className="text-brand-crimson-500 font-medium hover:text-brand-purple-400 transition-colors"
                           >
                             {method.value}
                           </a>
@@ -371,7 +371,7 @@ export default function ContactPage() {
               transition={{ duration: 0.8, delay: 0.8 }}
               className="text-center mb-12"
             >
-              <h2 className="text-3xl md:text-4xl font-bold mb-4 bg-gradient-to-r from-white via-[#F03553] to-[#EDECE8] bg-clip-text text-transparent">
+              <h2 className="text-3xl md:text-4xl font-bold mb-4 bg-gradient-to-r from-white via-brand-crimson-500 to-brand-platinum-300 bg-clip-text text-transparent">
                 Why Azrael Security
               </h2>
               <p className="text-xl text-gray-300 max-w-3xl mx-auto">
@@ -386,7 +386,7 @@ export default function ContactPage() {
                   initial={{ opacity: 0, y: 30 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.6, delay: 1.0 + index * 0.1 }}
-                  className="bg-gray-900/50 backdrop-blur-sm border border-gray-800 rounded-xl p-8 text-center hover:border-[#F03553]/50 transition-all duration-300 hover:shadow-lg hover:shadow-[#F03553]/10"
+                  className="bg-gray-900/50 backdrop-blur-sm border border-gray-800 rounded-xl p-8 text-center hover:border-brand-crimson-500/50 transition-all duration-300 hover:shadow-lg hover:shadow-brand-crimson-500/10"
                 >
                   <h3 className="text-xl font-bold text-white mb-4">
                     {point.title}

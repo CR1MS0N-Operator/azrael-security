@@ -10,7 +10,7 @@ export default function CertificateCards() {
     >
       <div className="section-heading items-end justify-between gap-[32px] block mb-[28px] min-[641px]:flex min-[641px]:mb-[42px]">
         <div>
-          <span className="eyebrow font-normal block text-[#b2adb3] leading-[1.8] text-[length:8px] tracking-[0.09em] min-[641px]:text-[length:10px] min-[641px]:tracking-[0.13em]">
+          <span className="eyebrow font-normal block text-[var(--platinum-muted)] leading-[1.8] text-[length:8px] tracking-[0.09em] min-[641px]:text-[length:10px] min-[641px]:tracking-[0.13em]">
             <span className="accent text-[var(--crimson)]">04 /</span> PRACTICE,
             VALIDATED
           </span>
@@ -33,10 +33,10 @@ export default function CertificateCards() {
             href={certificate.verification || certificate.image}
             target="_blank"
             rel="noopener noreferrer"
-            className="group flex flex-col items-start border border-[var(--line)] bg-[var(--panel)] p-6 transition-colors hover:border-[var(--crimson)]"
+            className="group flex flex-col items-start border border-[var(--line)] bg-[var(--panel)] p-6 transition-colors hover:border-brand-purple-500"
           >
             <div className="mb-6 flex w-full items-center justify-between">
-              <span className="border border-[var(--crimson)]/40 px-3 py-2 font-mono text-xs tracking-wider text-[var(--crimson)]">
+              <span className="border border-brand-crimson-500/40 px-3 py-2 font-mono text-xs tracking-wider text-[var(--crimson)]">
                 {certificate.short}
               </span>
               <Arrow diagonal />

@@ -36,7 +36,7 @@ export default function Lant3rnProjectPage() {
       <div className="container pb-24 space-y-16 ml-[auto] mr-[auto] w-[calc(100%_-_40px)] min-[641px]:w-[calc(100%_-_64px)] min-[1051px]:w-[min(1280px,_calc(100%_-_112px))]">
         <section aria-labelledby="lant3rn-overview">
           <span id="aclguard-overview" aria-hidden="true" />
-          <span className="eyebrow accent font-normal block text-[#b2adb3] leading-[1.8] text-[length:8px] tracking-[0.09em] min-[641px]:text-[length:10px] min-[641px]:tracking-[0.13em] text-[var(--crimson)]">
+          <span className="eyebrow accent font-normal block text-[var(--platinum-muted)] leading-[1.8] text-[length:8px] tracking-[0.09em] min-[641px]:text-[length:10px] min-[641px]:tracking-[0.13em] text-[var(--crimson)]">
             IDENTITY & ACCESS / C · OPENLDAP · JSON-C
           </span>
           <h2 id="lant3rn-overview" className="text-3xl mt-6 mb-6">
@@ -62,7 +62,7 @@ export default function Lant3rnProjectPage() {
                 key={capability.title}
                 className="border border-gray-700 rounded-lg p-6"
               >
-                <span className="eyebrow accent font-normal block text-[#b2adb3] leading-[1.8] text-[length:8px] tracking-[0.09em] min-[641px]:text-[length:10px] min-[641px]:tracking-[0.13em] text-[var(--crimson)]">0{index + 1} /</span>
+                <span className="eyebrow accent font-normal block text-[var(--platinum-muted)] leading-[1.8] text-[length:8px] tracking-[0.09em] min-[641px]:text-[length:10px] min-[641px]:tracking-[0.13em] text-[var(--crimson)]">0{index + 1} /</span>
                 <h3 className="text-xl mt-4 mb-3">{capability.title}</h3>
                 <p className="muted leading-relaxed text-[var(--muted)]">
                   {capability.description}

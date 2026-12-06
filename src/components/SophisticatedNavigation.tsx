@@ -109,7 +109,7 @@ export default function SophisticatedNavigation() {
             </button>
           </div>
           <div
-            className="eyebrow font-normal block text-[#b2adb3] leading-[1.8] text-[length:8px] tracking-[0.09em] min-[641px]:text-[length:10px] min-[641px]:tracking-[0.13em]"
+            className="eyebrow font-normal block text-[var(--platinum-muted)] leading-[1.8] text-[length:8px] tracking-[0.09em] min-[641px]:text-[length:10px] min-[641px]:tracking-[0.13em]"
             id="index-title"
           >
             EXPLORE AZRAEL / SITE INDEX

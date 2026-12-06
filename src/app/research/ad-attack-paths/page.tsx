@@ -181,7 +181,7 @@ python3 MultiRelay.py -t target-ip -u ALL`
                     href={`#${section.id}`}
                     className={`block text-sm py-2 px-3 rounded-md transition-colors ${
                       activeSection === section.id
-                        ? 'bg-red-500/20 text-red-400 border border-red-500/30'
+                        ? 'bg-brand-crimson-500/20 text-brand-crimson-400 border border-brand-crimson-500/30'
                         : 'text-gray-400 hover:text-white hover:bg-gray-800/30'
                     }`}
                   >
@@ -219,7 +219,7 @@ python3 MultiRelay.py -t target-ip -u ALL`
                 {['Active Directory', 'Red Team', 'Lateral Movement', 'Privilege Escalation'].map((tag) => (
                   <span
                     key={tag}
-                    className="px-3 py-1 bg-red-500/20 text-red-400 text-sm rounded-full border border-red-500/30"
+                    className="px-3 py-1 bg-brand-crimson-500/20 text-brand-crimson-400 text-sm rounded-full border border-brand-crimson-500/30"
                   >
                     {tag}
                   </span>
@@ -269,37 +269,37 @@ python3 MultiRelay.py -t target-ip -u ALL`
               <div className="bg-gray-800/30 rounded-lg border border-gray-700/50 backdrop-blur-sm p-8">
                 <div className="flex flex-col md:flex-row items-center justify-between space-y-4 md:space-y-0 md:space-x-8">
                   <div className="text-center">
-                    <div className="w-16 h-16 bg-red-500/20 rounded-lg flex items-center justify-center border border-red-500/30 mx-auto mb-3">
+                    <div className="w-16 h-16 bg-brand-crimson-500/20 rounded-lg flex items-center justify-center border border-brand-crimson-500/30 mx-auto mb-3">
                       <span className="text-2xl">🎯</span>
                     </div>
                     <h3 className="text-lg font-semibold text-white mb-2">Initial Access</h3>
                     <p className="text-gray-300 text-sm">Phishing, Exploits, Credential Theft</p>
                   </div>
                   
-                  <div className="hidden md:block text-red-400 text-2xl">→</div>
+                  <div className="hidden md:block text-brand-crimson-400 text-2xl">→</div>
                   
                   <div className="text-center">
-                    <div className="w-16 h-16 bg-yellow-500/20 rounded-lg flex items-center justify-center border border-yellow-500/30 mx-auto mb-3">
+                    <div className="w-16 h-16 bg-brand-purple-500/20 rounded-lg flex items-center justify-center border border-brand-purple-500/30 mx-auto mb-3">
                       <span className="text-2xl">🔄</span>
                     </div>
                     <h3 className="text-lg font-semibold text-white mb-2">Lateral Movement</h3>
                     <p className="text-gray-300 text-sm">Pass-the-Hash, Token Manipulation</p>
                   </div>
                   
-                  <div className="hidden md:block text-red-400 text-2xl">→</div>
+                  <div className="hidden md:block text-brand-crimson-400 text-2xl">→</div>
                   
                   <div className="text-center">
-                    <div className="w-16 h-16 bg-purple-500/20 rounded-lg flex items-center justify-center border border-purple-500/30 mx-auto mb-3">
+                    <div className="w-16 h-16 bg-brand-purple-500/20 rounded-lg flex items-center justify-center border border-brand-purple-500/30 mx-auto mb-3">
                       <span className="text-2xl">⬆️</span>
                     </div>
                     <h3 className="text-lg font-semibold text-white mb-2">Privilege Escalation</h3>
                     <p className="text-gray-300 text-sm">Kerberos Delegation, NTLM Relay</p>
                   </div>
                   
-                  <div className="hidden md:block text-red-400 text-2xl">→</div>
+                  <div className="hidden md:block text-brand-crimson-400 text-2xl">→</div>
                   
                   <div className="text-center">
-                    <div className="w-16 h-16 bg-green-500/20 rounded-lg flex items-center justify-center border border-green-500/30 mx-auto mb-3">
+                    <div className="w-16 h-16 bg-brand-crimson-700/20 rounded-lg flex items-center justify-center border border-brand-crimson-700/40 mx-auto mb-3">
                       <span className="text-2xl">👑</span>
                     </div>
                     <h3 className="text-lg font-semibold text-white mb-2">Domain Admin</h3>
@@ -646,13 +646,13 @@ python3 MultiRelay.py -t target-ip -u ALL`
                 {relatedPosts.map((post, index) => (
                   <motion.div
                     key={post.title}
-                    className="bg-gray-800/30 rounded-lg border border-gray-700/50 backdrop-blur-sm p-6 hover:border-red-500/30 transition-colors"
+                    className="bg-gray-800/30 rounded-lg border border-gray-700/50 backdrop-blur-sm p-6 hover:border-brand-crimson-500/30 transition-colors"
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.6, delay: 1.1 + index * 0.1 }}
                     whileHover={{ scale: 1.02 }}
                   >
-                    <h3 className="text-lg font-semibold text-white mb-3 hover:text-red-400 transition-colors">
+                    <h3 className="text-lg font-semibold text-white mb-3 hover:text-brand-crimson-400 transition-colors">
                       {post.title}
                     </h3>
                     <p className="text-gray-300 text-sm leading-relaxed mb-4">
@@ -701,7 +701,7 @@ python3 MultiRelay.py -t target-ip -u ALL`
                 </div>
                 
                 <div className="flex items-center space-x-4">
-                  <div className="w-12 h-12 bg-red-500/20 rounded-full border border-red-500/30 flex items-center justify-center">
+                  <div className="w-12 h-12 bg-brand-crimson-500/20 rounded-full border border-brand-crimson-500/30 flex items-center justify-center">
                     <span className="text-xl">👨‍💻</span>
                   </div>
                   <div>

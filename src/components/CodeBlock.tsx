@@ -30,20 +30,20 @@ export default function CodeBlock({
 
   const getLanguageColor = (lang: string) => {
     const colors: { [key: string]: string } = {
-      'c': '#00599C',
-      'cpp': '#00599C',
-      'csharp': '#239120',
-      'powershell': '#012456',
-      'bash': '#4EAA25',
-      'python': '#3776ab',
-      'javascript': '#F7DF1E',
-      'typescript': '#3178C6',
-      'json': '#000000',
-      'xml': '#FF6600',
-      'yaml': '#CB171E',
-      'sql': '#336791'
+      'c': '#aeb8c6',
+      'cpp': '#8f9aaa',
+      'csharp': '#3fa66f',
+      'powershell': '#6b4fcf',
+      'bash': '#3fa66f',
+      'python': '#c8d0dc',
+      'javascript': '#9b7ff5',
+      'typescript': '#8b6fef',
+      'json': '#aeb8c6',
+      'xml': '#ff6b80',
+      'yaml': '#f03553',
+      'sql': '#6b4fcf'
     }
-    return colors[lang.toLowerCase()] || '#666666'
+    return colors[lang.toLowerCase()] || '#aeb8c6'
   }
 
   const lines = code.split('\n')
@@ -80,10 +80,10 @@ export default function CodeBlock({
         >
           {copied ? (
             <>
-              <svg className="w-3 h-3 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className="w-3 h-3 text-brand-forest-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
               </svg>
-              <span className="text-green-400">Copied!</span>
+              <span className="text-brand-forest-400">Copied!</span>
             </>
           ) : (
             <>

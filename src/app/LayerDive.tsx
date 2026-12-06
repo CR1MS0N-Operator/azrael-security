@@ -59,9 +59,9 @@ function LayerFrame({ layer, index, progress }: LayerFrameProps) {
   return (
     <motion.div
       style={{ scale, opacity }}
-      className="absolute flex h-[min(48svh,430px)] w-[min(68vw,760px)] flex-col items-center justify-center border border-[var(--crimson)]/50 bg-[#100b10] p-10 text-center shadow-[0_0_100px_#f0355310]"
+      className="absolute flex h-[min(48svh,430px)] w-[min(68vw,760px)] flex-col items-center justify-center border border-brand-crimson-500/50 bg-[#100b10] p-10 text-center shadow-[0_0_100px_#f0355310]"
     >
-      <div className="absolute inset-4 border border-[var(--crimson)]/10" />
+      <div className="absolute inset-4 border border-brand-purple-500/15" />
       <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--crimson)]">
         Layer {layer.number}
       </span>
@@ -103,7 +103,7 @@ export default function LayerDive() {
           }
         >
           <div>
-            <span className="eyebrow font-normal block text-[#b2adb3] leading-[1.8] text-[length:8px] tracking-[0.09em] min-[641px]:text-[length:10px] min-[641px]:tracking-[0.13em]">
+            <span className="eyebrow font-normal block text-[var(--platinum-muted)] leading-[1.8] text-[length:8px] tracking-[0.09em] min-[641px]:text-[length:10px] min-[641px]:tracking-[0.13em]">
               <span className="accent text-[var(--crimson)]">01 /</span> BELOW
               THE ABSTRACTION
             </span>

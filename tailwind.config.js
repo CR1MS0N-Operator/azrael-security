@@ -1,4 +1,39 @@
 /** @type {import('tailwindcss').Config} */
+const brand = {
+  crimson: {
+    300: '#ff9aad',
+    400: '#ff6b80',
+    500: '#f03553',
+    600: '#d12b48',
+    700: '#af1838',
+    900: '#4d101d',
+  },
+  purple: {
+    300: '#c4b5f8',
+    400: '#9b7ff5',
+    500: '#8b6fef',
+    600: '#7a5fe0',
+    700: '#6b4fcf',
+    900: '#241a4a',
+  },
+  forest: {
+    300: '#86dfae',
+    400: '#5fce91',
+    500: '#3fa66f',
+    600: '#2f8f60',
+    700: '#246f4c',
+    900: '#10291d',
+  },
+  platinum: {
+    300: '#e2e6ea',
+    400: '#c8d0dc',
+    500: '#aeb8c6',
+    600: '#8f9aaa',
+    700: '#697485',
+    900: '#20242c',
+  },
+}
+
 module.exports = {
   content: [
     './src/pages/**/*.{js,ts,jsx,tsx,mdx}',
@@ -8,33 +43,34 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        // Red Galaxy Color Scheme
+        brand,
+        // Legacy token names retained for compatibility, mapped into the brand palette.
         'galaxy-bg': '#0a0a0a',
         'galaxy-bg-secondary': '#1a1a1a',
         'galaxy-bg-accent': '#0d0d0d',
-        'galaxy-red': '#ff0040',
-        'galaxy-red-secondary': '#cc0033',
-        'galaxy-red-accent': '#ff4d6d',
-        'galaxy-purple': '#8b3a8b',
-        'galaxy-navy': '#1a1f3a',
+        'galaxy-red': brand.crimson[500],
+        'galaxy-red-secondary': brand.crimson[600],
+        'galaxy-red-accent': brand.crimson[400],
+        'galaxy-purple': brand.purple[500],
+        'galaxy-navy': brand.purple[900],
         'galaxy-text': '#e0e0e0',
         'galaxy-text-secondary': '#a0a0a0',
-        'galaxy-text-accent': '#ff0040',
-        
-        // Sunrise gradient colors (DARRIUS GRATE)
-        'sunrise-orange': '#ff6b35',
-        'sunrise-yellow': '#f7931e',
-        'sunrise-pink': '#ff9a9e',
-        
+        'galaxy-text-accent': brand.crimson[500],
+
+        // Sunrise gradient colors (DARRIUS GRATE), kept inside the site palette
+        'sunrise-orange': brand.crimson[400],
+        'sunrise-yellow': brand.platinum[400],
+        'sunrise-pink': brand.crimson[300],
+
         // Sunset gradient colors (CR1MS0N-Operator)
-        'sunset-red': '#ff0040',
-        'sunset-purple': '#8b3a8b',
-        'sunset-navy': '#1a1f3a',
+        'sunset-red': brand.crimson[500],
+        'sunset-purple': brand.purple[500],
+        'sunset-navy': brand.purple[900],
       },
       backgroundImage: {
-        'sunrise-gradient': 'linear-gradient(135deg, #ff6b35 0%, #f7931e 50%, #ff9a9e 100%)',
-        'sunset-gradient': 'linear-gradient(135deg, #ff0040 0%, #8b3a8b 50%, #1a1f3a 100%)',
-        'galaxy-gradient': 'linear-gradient(135deg, #ff0040 0%, #8b3a8b 50%, #1a1f3a 100%)',
+        'sunrise-gradient': `linear-gradient(135deg, ${brand.crimson[400]} 0%, ${brand.platinum[400]} 50%, ${brand.crimson[300]} 100%)`,
+        'sunset-gradient': `linear-gradient(135deg, ${brand.crimson[500]} 0%, ${brand.purple[500]} 50%, ${brand.purple[900]} 100%)`,
+        'galaxy-gradient': `linear-gradient(135deg, ${brand.crimson[500]} 0%, ${brand.purple[500]} 50%, ${brand.purple[900]} 100%)`,
       },
       fontFamily: {
         'display': ['var(--display)'],
@@ -52,8 +88,8 @@ module.exports = {
           '50%': { transform: 'translateY(-20px)' },
         },
         glow: {
-          '0%': { boxShadow: '0 0 5px #ff0040, 0 0 10px #ff0040, 0 0 15px #ff0040' },
-          '100%': { boxShadow: '0 0 10px #ff0040, 0 0 20px #ff0040, 0 0 30px #ff0040' },
+          '0%': { boxShadow: `0 0 5px ${brand.crimson[500]}, 0 0 10px ${brand.crimson[500]}, 0 0 15px ${brand.crimson[500]}` },
+          '100%': { boxShadow: `0 0 10px ${brand.crimson[500]}, 0 0 20px ${brand.crimson[500]}, 0 0 30px ${brand.crimson[500]}` },
         },
       },
     },

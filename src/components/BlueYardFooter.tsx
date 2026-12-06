@@ -9,7 +9,7 @@ export default function BlueYardFooter() {
       <div className="container ml-[auto] mr-[auto] w-[calc(100%_-_40px)] min-[641px]:w-[calc(100%_-_64px)] min-[1051px]:w-[min(1280px,_calc(100%_-_112px))]">
         <div className="footer-top flex justify-between items-center pt-[44px] pb-[44px] gap-[20px] min-[641px]:pt-[64px] min-[641px]:pb-[64px] min-[641px]:gap-[initial]">
           <div>
-            <span className="eyebrow font-normal block text-[#b2adb3] leading-[1.8] text-[length:8px] tracking-[0.09em] min-[641px]:text-[length:10px] min-[641px]:tracking-[0.13em]">
+            <span className="eyebrow font-normal block text-[var(--platinum-muted)] leading-[1.8] text-[length:8px] tracking-[0.09em] min-[641px]:text-[length:10px] min-[641px]:tracking-[0.13em]">
               GOOD QUESTIONS LEAD DEEPER.
             </span>
             <h2>
@@ -41,7 +41,7 @@ export default function BlueYardFooter() {
             <Link href="/about">About</Link>
             <Link href="/contact">Contact</Link>
           </nav>
-          <div className="footer-social text-[#a497a8] grid gap-[7px] min-[641px]:text-[length:11px]">
+          <div className="footer-social text-[var(--platinum-muted)] grid gap-[7px] min-[641px]:text-[length:11px]">
             <a
               href="https://github.com/CR1MS0N-Operator"
               target="_blank"
@@ -59,7 +59,7 @@ export default function BlueYardFooter() {
             </a>
           </div>
         </div>
-        <div className="footer-bottom mono flex justify-between pt-[22px] pb-[22px] text-[#9e8fa3] flex-wrap text-[length:6px] gap-[14px] min-[641px]:text-[length:7px] min-[641px]:gap-[20px] min-[641px]:flex-nowrap">
+        <div className="footer-bottom mono flex justify-between pt-[22px] pb-[22px] text-[var(--platinum-dim)] flex-wrap text-[length:6px] gap-[14px] min-[641px]:text-[length:7px] min-[641px]:gap-[20px] min-[641px]:flex-nowrap">
           <span>© {new Date().getFullYear()} AZRAEL SECURITY</span>
           <span>CR1MS0N-OPERATOR / BELOW THE ABSTRACTION</span>
           <FragmentLink href="#top">BACK TO TOP ↑</FragmentLink>

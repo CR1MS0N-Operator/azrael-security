@@ -1,6 +1,6 @@
 .terminalContainer {
-  background: #1a1a1a;
-  border: 2px solid #2a2a2a;
+  background: #101014;
+  border: 2px solid #343944;
   border-radius: 12px;
   overflow: hidden;
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
@@ -9,12 +9,12 @@
 }
 
 .terminalHeader {
-  background: #0d0d0d;
+  background: #0c0d10;
   padding: 0.75rem 1rem;
   display: flex;
   align-items: center;
   gap: 1rem;
-  border-bottom: 1px solid #2a2a2a;
+  border-bottom: 1px solid #343944;
 }
 
 .terminalButtons {
@@ -30,21 +30,21 @@
 }
 
 .terminalButton.close {
-  background: #ff5f56;
+  background: #f03553;
 }
 
 .terminalButton.minimize {
-  background: #ffbd2e;
+  background: #8b6fef;
 }
 
 .terminalButton.maximize {
-  background: #27c93f;
+  background: #3fa66f;
 }
 
 .terminalTitle {
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.875rem;
-  color: #a0a0a0;
+  color: #aeb8c6;
 }
 
 .terminalBody {
@@ -69,12 +69,12 @@
 }
 
 .terminalBody::-webkit-scrollbar-thumb {
-  background: #ff0040;
+  background: #f03553;
   border-radius: 4px;
 }
 
 .terminalBody::-webkit-scrollbar-thumb:hover {
-  background: #ff4d6d;
+  background: #ff6b80;
 }
 
 /* Animations */

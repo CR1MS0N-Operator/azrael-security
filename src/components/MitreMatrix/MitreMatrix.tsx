@@ -45,7 +45,7 @@ export function MitreMatrix() {
             transition={{ duration: 0.6 }}
             className="text-4xl font-bold mb-4"
           >
-            <span className="text-red-500">MITRE ATT&CK</span> Coverage
+            <span className="text-brand-crimson-500">MITRE ATT&CK</span> Coverage
           </motion.h2>
           <motion.p
             initial={{ opacity: 0, y: 20 }}
@@ -63,26 +63,26 @@ export function MitreMatrix() {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8"
           >
-            <div className="bg-black/30 border border-red-500/30 rounded-lg p-4 text-center">
+            <div className="bg-black/30 border border-brand-crimson-500/30 rounded-lg p-4 text-center">
               <div className="text-2xl font-bold text-white mb-1">
                 <AnimatedNumber value={stats.total} />
               </div>
               <div className="text-gray-300 text-xs">Total Techniques</div>
             </div>
-            <div className="bg-black/30 border border-red-500/30 rounded-lg p-4 text-center">
-              <div className="text-2xl font-bold text-green-400 mb-1">
+            <div className="bg-black/30 border border-brand-crimson-500/30 rounded-lg p-4 text-center">
+              <div className="text-2xl font-bold text-brand-forest-400 mb-1">
                 <AnimatedNumber value={stats.full} />
               </div>
               <div className="text-gray-300 text-xs">Fully Automated</div>
             </div>
-            <div className="bg-black/30 border border-red-500/30 rounded-lg p-4 text-center">
-              <div className="text-2xl font-bold text-yellow-400 mb-1">
+            <div className="bg-black/30 border border-brand-crimson-500/30 rounded-lg p-4 text-center">
+              <div className="text-2xl font-bold text-brand-purple-400 mb-1">
                 <AnimatedNumber value={stats.partial} />
               </div>
               <div className="text-gray-300 text-xs">Partial Coverage</div>
             </div>
-            <div className="bg-black/30 border border-red-500/30 rounded-lg p-4 text-center">
-              <div className="text-2xl font-bold text-red-400 mb-1">
+            <div className="bg-black/30 border border-brand-crimson-500/30 rounded-lg p-4 text-center">
+              <div className="text-2xl font-bold text-brand-crimson-400 mb-1">
                 <AnimatedNumber value={stats.coveragePercentage} suffix="%" />
               </div>
               <div className="text-gray-300 text-xs">Coverage Rate</div>
@@ -100,8 +100,8 @@ export function MitreMatrix() {
               onClick={() => setFilterCoverage('all')}
               className={`px-4 py-2 rounded-lg text-sm font-medium transition-all duration-300 ${
                 filterCoverage === 'all'
-                  ? 'bg-red-600 text-white border border-red-600'
-                  : 'bg-black/30 text-gray-300 border border-red-500/30 hover:border-red-500/50'
+                  ? 'bg-brand-crimson-600 text-white border border-brand-crimson-600'
+                  : 'bg-black/30 text-gray-300 border border-brand-crimson-500/30 hover:border-brand-crimson-500/50'
               }`}
             >
               All Techniques
@@ -110,22 +110,22 @@ export function MitreMatrix() {
               onClick={() => setFilterCoverage('full')}
               className={`px-4 py-2 rounded-lg text-sm font-medium transition-all duration-300 flex items-center gap-2 ${
                 filterCoverage === 'full'
-                  ? 'bg-red-600 text-white border border-red-600'
-                  : 'bg-black/30 text-gray-300 border border-red-500/30 hover:border-red-500/50'
+                  ? 'bg-brand-crimson-600 text-white border border-brand-crimson-600'
+                  : 'bg-black/30 text-gray-300 border border-brand-crimson-500/30 hover:border-brand-crimson-500/50'
               }`}
             >
-              <div className="w-2 h-2 rounded-full bg-green-400"></div>
+              <div className="w-2 h-2 rounded-full bg-brand-forest-400"></div>
               Fully Automated
             </button>
             <button
               onClick={() => setFilterCoverage('partial')}
               className={`px-4 py-2 rounded-lg text-sm font-medium transition-all duration-300 flex items-center gap-2 ${
                 filterCoverage === 'partial'
-                  ? 'bg-red-600 text-white border border-red-600'
-                  : 'bg-black/30 text-gray-300 border border-red-500/30 hover:border-red-500/50'
+                  ? 'bg-brand-crimson-600 text-white border border-brand-crimson-600'
+                  : 'bg-black/30 text-gray-300 border border-brand-crimson-500/30 hover:border-brand-crimson-500/50'
               }`}
             >
-              <div className="w-2 h-2 rounded-full bg-yellow-400"></div>
+              <div className="w-2 h-2 rounded-full bg-brand-purple-400"></div>
               Partial Coverage
             </button>
           </motion.div>
@@ -146,8 +146,8 @@ export function MitreMatrix() {
             if (filteredTacticTechniques.length === 0) return null
             
             return (
-              <div key={tactic} className="bg-black/40 backdrop-blur-sm border border-red-500/20 rounded-lg p-6">
-                <h3 className="text-xl font-bold text-red-500 mb-6 pb-3 border-b border-red-500/20">
+              <div key={tactic} className="bg-black/40 backdrop-blur-sm border border-brand-crimson-500/20 rounded-lg p-6">
+                <h3 className="text-xl font-bold text-brand-crimson-500 mb-6 pb-3 border-b border-brand-crimson-500/20">
                   {tactic}
                 </h3>
                 
@@ -163,22 +163,22 @@ export function MitreMatrix() {
                       onClick={() => setSelectedTechnique(technique.id)}
                       className={`relative bg-black/20 border-2 rounded-lg p-4 cursor-pointer transition-all duration-300 ${
                         technique.coverage === 'full'
-                          ? 'border-green-500/30 hover:border-green-500/60 hover:shadow-green-500/20'
+                          ? 'border-brand-platinum-700/50 hover:border-brand-platinum-500/70 hover:shadow-brand-platinum-500/10'
                           : technique.coverage === 'partial'
-                          ? 'border-yellow-500/30 hover:border-yellow-500/60 hover:shadow-yellow-500/20'
+                          ? 'border-brand-purple-500/30 hover:border-brand-purple-500/60 hover:shadow-brand-purple-500/20'
                           : 'border-gray-500/30 hover:border-gray-500/60'
                       } hover:shadow-lg`}
                     >
                       {/* Coverage indicator bar */}
                       <div className={`absolute top-0 left-0 right-0 h-1 rounded-t-lg ${
                         technique.coverage === 'full'
-                          ? 'bg-green-500'
+                          ? 'bg-brand-platinum-600'
                           : technique.coverage === 'partial'
-                          ? 'bg-yellow-500'
+                          ? 'bg-brand-purple-500'
                           : 'bg-gray-500'
                       }`} />
                       
-                      <div className="font-mono text-xs text-red-400 mb-2">
+                      <div className="font-mono text-xs text-brand-crimson-400 mb-2">
                         {technique.id}
                       </div>
                       
@@ -196,9 +196,9 @@ export function MitreMatrix() {
                         </div>
                         <div className={`w-2 h-2 rounded-full ${
                           technique.coverage === 'full'
-                            ? 'bg-green-400'
+                            ? 'bg-brand-forest-400'
                             : technique.coverage === 'partial'
-                            ? 'bg-yellow-400'
+                            ? 'bg-brand-purple-400'
                             : 'bg-gray-400'
                         }`} />
                       </div>
@@ -223,7 +223,7 @@ export function MitreMatrix() {
               href="https://attack.mitre.org/" 
               target="_blank" 
               rel="noopener noreferrer"
-              className="text-red-400 hover:text-red-300 ml-1"
+              className="text-brand-crimson-400 hover:text-brand-crimson-300 ml-1"
             >
               MITRE ATT&CK Framework
             </a>
