@@ -10,19 +10,23 @@
 
 Offensive security research, operator tooling, and the systems behind them. This repository builds the portfolio site: a place to explore the work through technical writeups, an interactive terminal, and a MITRE ATT&CK coverage explorer.
 
-[Visit the site](https://azraelsecurity.vercel.app) · [Read the raw research](https://github.com/CR1MS0N-Operator/security-research) · [Run locally](#run-locally) · [Architecture](docs/ARCHITECTURE.md)
+[Visit the site](https://azraelsecurity.vercel.app) · [Read the research](https://azraelsecurity.vercel.app/research) · [Run locally](#run-locally) · [Architecture](docs/ARCHITECTURE.md)
 
 ## Explore the work
+
+The homepage opens with a five-second crimson cinematic intro; **Skip** or **Escape** takes you straight to the page. Repeat visits skip it in the same session or within five minutes of the last viewing. The world backdrop starts after the intro and has a pause/play control. The hero globe lights on hover, can be dragged, and its markers link to the main sections. Reduced motion uses a static backdrop and normal-flow scenes instead of pinned scrolling.
 
 ### 01 / [Research & projects](https://azraelsecurity.vercel.app/research)
 
 Container boundary analysis, Active Directory security, and low-level systems research, alongside the tools built to investigate them. Browse the [project portfolio](https://azraelsecurity.vercel.app/projects) for the engineering side.
 
-The [security-research repository](https://github.com/CR1MS0N-Operator/security-research) is the source of record for raw findings and supporting material. Azrael Security is the public presentation layer, not the research archive or the tools' documentation.
+Raw research papers, writeups, and figures are published on this site under [/research](https://azraelsecurity.vercel.app/research). The security-research repository remains the archival source for material not yet migrated.
+
+The machine-readable publication catalog is served at [`/research/publications.json`](https://azraelsecurity.vercel.app/research/publications.json): `publications[]` with `title`, `published_at` (`YYYY-MM-DD`), `url` (raw Markdown source), and optional `summary_url` (executive report), all under `/research/`. Raw Markdown for each work is available at its `url` (e.g. `/research/container-boundaries/paper.md`).
 
 ### 02 / [Interactive terminal](https://azraelsecurity.vercel.app)
 
-Explore the portfolio from a browser terminal. Start with `help`, follow `tour`, or use `projects` to navigate the work. Built-in attack simulations are educational walkthroughs inside the site.
+Scroll to the terminal and select **Launch interactive terminal**. Then start with `help`, follow `tour`, or use `projects` to navigate the work. **Tab** completes commands; **Escape** returns focus to page navigation. Built-in attack simulations are educational walkthroughs inside the site.
 
 ![Azrael Security homepage with its interactive portfolio terminal](public/screenshots/homepage-terminal.png)
 

@@ -310,14 +310,14 @@ export default function VideoSunriseSunset({ mode, onIntroComplete, className = 
     <div className={`relative ${className}`}>
       {/* Typography with video masking */}
       <div className="relative z-10">
-        <motion.div
+        <motion.h1
           className="flex flex-col items-center gap-6"
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
         >
           {/* AZRAEL with sunrise video */}
-          <div className="relative w-full text-center">
+          <span className="relative block w-full text-center">
             {isClient && !hasVideoError && (
               <video
                 className="absolute inset-0 w-full h-full object-cover"
@@ -360,10 +360,10 @@ export default function VideoSunriseSunset({ mode, onIntroComplete, className = 
             >
               AZRAEL
             </motion.span>
-          </div>
+          </span>
           
           {/* SECURITY with sunset video */}
-          <div className="relative w-full text-center">
+          <span className="relative block w-full text-center">
             {isClient && !hasVideoError && (
               <video
                 className="absolute inset-0 w-full h-full object-cover"
@@ -404,8 +404,8 @@ export default function VideoSunriseSunset({ mode, onIntroComplete, className = 
             >
               SECURITY
             </motion.span>
-          </div>
-        </motion.div>
+          </span>
+        </motion.h1>
 
 
         {/* Traveling sun overlay */}

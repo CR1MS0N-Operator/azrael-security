@@ -1,171 +1,70 @@
-'use client'
-
-import { motion } from 'framer-motion'
-import Link from 'next/link'
-import TwoTreesLogo from './TwoTreesLogo'
+import Link from "next/link";
+import FragmentLink from "./design/FragmentLink";
+import Brand from "./design/Brand";
+import Arrow from "./design/Arrow";
 
 export default function BlueYardFooter() {
-  const currentYear = new Date().getFullYear()
-
-  const scrollToSection = (href: string) => {
-    if (href === '#home') {
-      window.scrollTo({ top: 0, behavior: 'smooth' })
-      return
-    }
-    
-    const element = document.querySelector(href)
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' })
-    }
-  }
-
-  const containerVariants = {
-    hidden: { opacity: 0, y: 50 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: 0.8,
-        ease: "easeOut",
-        staggerChildren: 0.1
-      }
-    }
-  }
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.5, ease: "easeOut" }
-    }
-  }
-
   return (
-    <motion.footer
-      className="bg-gray-900/80 border-t border-gray-800 backdrop-blur-sm"
-      variants={containerVariants}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true }}
-    >
-      <div className="max-w-7xl mx-auto px-6 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-12">
-          {/* Brand */}
-          <motion.div
-            className="col-span-1 md:col-span-2"
-            variants={itemVariants}
+    <footer className="site-footer">
+      <div className="container ml-[auto] mr-[auto] w-[calc(100%_-_40px)] min-[641px]:w-[calc(100%_-_64px)] min-[1051px]:w-[min(1280px,_calc(100%_-_112px))]">
+        <div className="footer-top flex justify-between items-center pt-[44px] pb-[44px] gap-[20px] min-[641px]:pt-[64px] min-[641px]:pb-[64px] min-[641px]:gap-[initial]">
+          <div>
+            <span className="eyebrow font-normal block text-[#b2adb3] leading-[1.8] text-[length:8px] tracking-[0.09em] min-[641px]:text-[length:10px] min-[641px]:tracking-[0.13em]">
+              GOOD QUESTIONS LEAD DEEPER.
+            </span>
+            <h2>
+              LET’S COMPARE
+              <br />
+              NOTES<span className="accent text-[var(--crimson)]">.</span>
+            </h2>
+          </div>
+          <Link
+            className="footer-contact flex items-center justify-center text-[var(--crimson)] w-[62px] h-[62px] shrink-0 min-[641px]:w-[104px] min-[641px]:h-[104px] min-[641px]:shrink"
+            href="/contact"
+            aria-label="Get in touch"
           >
-            <div className="flex items-center space-x-3 mb-6">
-              <TwoTreesLogo size="navigation" variant="transparent" className="scale-75" />
-              <span className="text-white font-medium text-lg">
-                Azrael Security
-              </span>
-            </div>
-            <p className="text-gray-400 text-base max-w-md leading-relaxed">
-              Offensive security research, tooling, and community leadership.
-              Focused on AD security, container boundary research, and red team infrastructure.
-            </p>
-          </motion.div>
-
-          {/* Quick Links */}
-          <motion.div variants={itemVariants}>
-            <h3 className="text-gray-100 font-semibold text-lg mb-6">Quick Links</h3>
-            <ul className="space-y-3">
-              <li>
-                <Link 
-                  href="/about"
-                  className="text-gray-400 hover:text-[#8B6FEF] transition-colors duration-200"
-                >
-                  About
-                </Link>
-              </li>
-              <li>
-                <Link 
-                  href="/research"
-                  className="text-gray-400 hover:text-[#8B6FEF] transition-colors duration-200"
-                >
-                  Research
-                </Link>
-              </li>
-              <li>
-                <Link 
-                  href="/projects"
-                  className="text-gray-400 hover:text-[#8B6FEF] transition-colors duration-200"
-                >
-                  Projects
-                </Link>
-              </li>
-              <li>
-                <Link 
-                  href="/contact"
-                  className="text-gray-400 hover:text-[#8B6FEF] transition-colors duration-200"
-                >
-                  Contact
-                </Link>
-              </li>
-            </ul>
-          </motion.div>
-
-          {/* Contact */}
-          <motion.div variants={itemVariants}>
-            <h3 className="text-gray-100 font-semibold text-lg mb-6">Connect</h3>
-            <ul className="space-y-3">
-              <li>
-                <a
-                 href="mailto:Darrius.G@proton.me"
-                  className="text-gray-400 hover:text-[#8B6FEF] transition-colors duration-200"
-                >
-                  Email
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://github.com/CR1MS0N-Operator"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-gray-400 hover:text-[#8B6FEF] transition-colors duration-200"
-                >
-                  GitHub
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://www.linkedin.com/in/darrius-grate"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-gray-400 hover:text-[#8B6FEF] transition-colors duration-200"
-                >
-                  LinkedIn
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://x.com/DarriusGrate"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-gray-400 hover:text-[#8B6FEF] transition-colors duration-200"
-                >
-                  Twitter/X
-                </a>
-              </li>
-            </ul>
-          </motion.div>
+            <Arrow diagonal />
+          </Link>
         </div>
-
-        {/* Bottom Bar */}
-        <motion.div
-          className="border-t border-gray-800 mt-12 pt-8 flex flex-col sm:flex-row justify-between items-center"
-          variants={itemVariants}
-        >
-          <p className="text-gray-400 text-sm">
-            © {currentYear} Azrael Security. All rights reserved.
+        <div className="footer-middle grid grid-cols-[1fr_1fr] pt-[34px] pb-[34px] gap-[28px] min-[641px]:grid-cols-[1fr_1.2fr_1fr_1fr] min-[641px]:pt-[48px] min-[641px]:pb-[48px] min-[641px]:gap-[32px]">
+          <Link href="/" aria-label="Azrael Security home">
+            <Brand />
+          </Link>
+          <p>
+            Independent research.
+            <br />
+            Operational understanding.
           </p>
-          <p className="text-gray-400 text-sm mt-2 sm:mt-0">
-            Built with Next.js & Tailwind CSS
-          </p>
-        </motion.div>
+          <nav aria-label="Footer navigation">
+            <Link href="/research">Research</Link>
+            <Link href="/projects">Projects</Link>
+            <Link href="/about">About</Link>
+            <Link href="/contact">Contact</Link>
+          </nav>
+          <div className="footer-social text-[#a497a8] grid gap-[7px] min-[641px]:text-[length:11px]">
+            <a
+              href="https://github.com/CR1MS0N-Operator"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              GitHub ↗
+            </a>
+            <a href="mailto:Darrius.G@proton.me">Email ↗</a>
+            <a
+              href="https://www.linkedin.com/in/darrius-grate"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              LinkedIn ↗
+            </a>
+          </div>
+        </div>
+        <div className="footer-bottom mono flex justify-between pt-[22px] pb-[22px] text-[#9e8fa3] flex-wrap text-[length:6px] gap-[14px] min-[641px]:text-[length:7px] min-[641px]:gap-[20px] min-[641px]:flex-nowrap">
+          <span>© {new Date().getFullYear()} AZRAEL SECURITY</span>
+          <span>CR1MS0N-OPERATOR / BELOW THE ABSTRACTION</span>
+          <FragmentLink href="#top">BACK TO TOP ↑</FragmentLink>
+        </div>
       </div>
-    </motion.footer>
-  )
+    </footer>
+  );
 }

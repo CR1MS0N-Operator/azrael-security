@@ -10,15 +10,15 @@ export interface MitreTechnique {
 }
 
 export interface ToolCoverage {
-  name: 'ACLGuard'
+  name: 'Lant3rn'
   capability: string
   implementation: 'automated' | 'manual' | 'planned'
   githubLink?: string
   blogLink?: string
 }
 
-const ACLGUARD_REPO_URL = 'https://github.com/CR1MS0N-Operator/Lant3rn'
-const ACLGUARD_DOCS_PATH = '/projects/aclguard'
+const LANT3RN_REPO_URL = 'https://github.com/CR1MS0N-Operator/Lant3rn'
+const LANT3RN_DOCS_PATH = '/projects/lant3rn'
 
 // Red Team Operations Toolkit Coverage
 export const mitreCoverage: MitreTechnique[] = [
@@ -31,11 +31,11 @@ export const mitreCoverage: MitreTechnique[] = [
     coverage: 'full',
     tools: [
       {
-        name: 'ACLGuard',
+        name: 'Lant3rn',
         capability: 'Automated LDAP enumeration of all domain accounts',
         implementation: 'automated',
-        githubLink: ACLGUARD_REPO_URL,
-        blogLink: ACLGUARD_DOCS_PATH
+        githubLink: LANT3RN_REPO_URL,
+        blogLink: LANT3RN_DOCS_PATH
       }
     ],
     detectionOpportunities: [
@@ -55,11 +55,11 @@ export const mitreCoverage: MitreTechnique[] = [
     coverage: 'full',
     tools: [
       {
-        name: 'ACLGuard',
+        name: 'Lant3rn',
         capability: 'Automated Kerberoasting: SPN enumeration, TGS request, hash extraction',
         implementation: 'automated',
-        githubLink: ACLGUARD_REPO_URL,
-        blogLink: ACLGUARD_DOCS_PATH
+        githubLink: LANT3RN_REPO_URL,
+        blogLink: LANT3RN_DOCS_PATH
       }
     ],
     detectionOpportunities: [
@@ -78,10 +78,10 @@ export const mitreCoverage: MitreTechnique[] = [
     coverage: 'full',
     tools: [
       {
-        name: 'ACLGuard',
+        name: 'Lant3rn',
         capability: 'Automated AS-REP Roasting: Identify accounts with preauth disabled, request AS-REP, crack offline',
         implementation: 'automated',
-        githubLink: ACLGUARD_REPO_URL
+        githubLink: LANT3RN_REPO_URL
       }
     ],
     detectionOpportunities: [
@@ -100,10 +100,10 @@ export const mitreCoverage: MitreTechnique[] = [
     coverage: 'full',
     tools: [
       {
-        name: 'ACLGuard',
+        name: 'Lant3rn',
         capability: 'Automated DCSync: Exploit replication rights to dump NTLM hashes including KRBTGT',
         implementation: 'automated',
-        githubLink: ACLGUARD_REPO_URL
+        githubLink: LANT3RN_REPO_URL
       }
     ],
     detectionOpportunities: [
@@ -122,10 +122,10 @@ export const mitreCoverage: MitreTechnique[] = [
     coverage: 'full',
     tools: [
       {
-        name: 'ACLGuard',
+        name: 'Lant3rn',
         capability: 'Golden Ticket generation after DCSync obtains KRBTGT hash',
         implementation: 'automated',
-        githubLink: ACLGUARD_REPO_URL
+        githubLink: LANT3RN_REPO_URL
       }
     ],
     detectionOpportunities: [

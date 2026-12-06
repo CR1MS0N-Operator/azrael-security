@@ -1,94 +1,109 @@
-'use client'
-
-import { motion } from 'framer-motion'
-import Link from 'next/link'
-
-const researchTopics = [
-  {
-    title: 'Container Boundary Research',
-    description: 'Analysis of the CVE-2024-0132 → CVE-2025-23359 → CVE-2025-23266 chain — OCI hook isolation failures in the NVIDIA Container Toolkit. Original research into container boundary weaknesses.',
-    tags: ['CVE-2025-23266', 'Container Security', 'NVIDIA'],
-    href: '/research/ad-attack-paths',
-    featured: true,
-  },
-  {
-    title: 'Active Directory Security Research',
-    description: 'Detailed analysis of Active Directory attack vectors, defensive techniques, and tool development insights.',
-    tags: ['AD Security', 'Attack Paths', 'Defense'],
-    href: '/research/ad-attack-paths',
-  },
-  {
-    title: 'Evasive C2 Implants',
-    description: 'Research into command and control architecture, implant development, and evasion techniques for red team operations.',
-    tags: ['C2', 'Implant Dev', 'Evasion'],
-    href: '/research/evasive-c2-implants',
-  },
-  {
-    title: 'Kernel Exploitation',
-    description: 'Low-level kernel vulnerability research, exploitation primitives, and mitigation bypass techniques.',
-    tags: ['Kernel', 'Exploitation', 'Low-Level'],
-    href: '/research/kernel-exploitation',
-  },
-]
+import PageIntro from "@/components/design/PageIntro";
+import { ResearchRow } from "@/components/design/PortfolioCards";
+import { research } from "@/lib/portfolio";
+import Arrow from "@/components/design/Arrow";
+import publications from "@/data/research/publications.json";
 
 export default function ResearchPage() {
   return (
-    <div className="min-h-screen bg-black text-white">
-      {/* Hero Section */}
-      <section className="relative py-20 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="text-center"
+    <>
+      <PageIntro
+        number="01"
+        label="RESEARCH & ANALYSIS"
+        title={
+          <>
+            ASSUMPTIONS
+            <br />
+            UNDER PRESSURE
+          </>
+        }
+      >
+        A closer look at the systems we trust. Container boundaries, identity
+        attack paths, and the mechanics behind offensive security.
+      </PageIntro>
+      <section
+        className="container research-page-list ml-[auto] mr-[auto] w-[calc(100%_-_40px)] min-[641px]:w-[calc(100%_-_64px)] min-[1051px]:w-[min(1280px,_calc(100%_-_112px))] mt-[45px]"
+        aria-label="Research library"
+      >
+        <div className="library-header mono flex justify-between text-[#9a8c9f] mb-[22px] text-[length:7px] min-[641px]:text-[length:8px]">
+          <span>
+            SELECTED RESEARCH / {String(research.length).padStart(2, "0")} AREAS
+          </span>
+          <span>ANALYSIS & TECHNICAL OVERVIEWS</span>
+        </div>
+        {research.map((item) => (
+          <ResearchRow key={item.number} item={item} />
+        ))}
+      </section>
+      <section
+        className="container research-publications ml-[auto] mr-[auto] w-[calc(100%_-_40px)] min-[641px]:w-[calc(100%_-_64px)] min-[1051px]:w-[min(1280px,_calc(100%_-_112px))] pt-[64px] min-[641px]:pt-[90px]"
+        aria-label="Publications"
+      >
+        <div className="library-header mono flex justify-between text-[#9a8c9f] mb-[22px] text-[length:7px] min-[641px]:text-[length:8px]">
+          <span>PUBLICATIONS / {String(publications.publications.length).padStart(2, "0")} WORKS</span>
+          <span>RAW SOURCES &amp; REPORTS</span>
+        </div>
+        {publications.publications.map((pub) => (
+          <article
+            key={pub.url}
+            className="research-row grid items-center py-[26px] px-[0] grid-cols-[auto_minmax(0,1fr)_auto] gap-x-[10px] gap-y-[12px] min-[641px]:py-[35px] min-[1051px]:gap-x-[24px] border-t border-[var(--line)]"
           >
-            <h1 className="text-4xl md:text-6xl font-bold mb-6 bg-gradient-to-r from-white via-[#8B6FEF] to-[#C8D0DC] bg-clip-text text-transparent">
-              Research & Analysis
-            </h1>
-            <p className="text-xl text-gray-300 max-w-3xl mx-auto">
-              Deep-dive technical research, security findings, and analysis from offensive security operations.
-            </p>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Research Content */}
-      <section className="py-16 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {researchTopics.map((topic, index) => (
-              <motion.div
-                key={topic.title}
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.2 + index * 0.1 }}
-                className="bg-gray-900/50 backdrop-blur-sm border border-gray-800 rounded-xl p-8 hover:border-[#8B6FEF]/50 transition-all duration-300 hover:shadow-lg hover:shadow-[#8B6FEF]/10"
-              >
-                <h2 className="text-2xl font-bold text-white mb-4">
-                  {topic.title}
-                </h2>
-                <p className="text-gray-300 mb-6">
-                  {topic.description}
-                </p>
-                <div className="flex flex-wrap gap-2 mb-6">
-                  {topic.tags.map((tag) => (
-                    <span key={tag} className="px-3 py-1 bg-gray-700 rounded-full text-sm text-gray-200">
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-                <Link
-                  href={topic.href}
-                  className="block w-full px-6 py-3 bg-gradient-to-r from-[#8B6FEF] to-[#6B4FCF] text-white font-semibold rounded-lg hover:from-[#7A5FE0] hover:to-[#5B3FBF] transition-all duration-300 transform hover:scale-105 text-center"
+            <span className="research-number mono text-[#7c727f] pt-[3px] text-[length:8px] min-[641px]:text-[length:initial]">
+              {pub.published_at}
+            </span>
+            <div>
+              <span className="eyebrow font-normal block text-[#b2adb3] leading-[1.8] text-[length:8px] tracking-[0.09em] min-[641px]:text-[length:10px] min-[641px]:tracking-[0.13em]">
+                PUBLICATION
+              </span>
+              <h3 className="mt-[10px] text-[16px] font-medium text-[var(--paper)] min-[641px]:text-[18px]">
+                {pub.title}
+              </h3>
+            </div>
+            <span className="flex flex-col items-end gap-[10px] min-[641px]:flex-row min-[641px]:items-center min-[641px]:justify-end">
+              {pub.summary_url && (
+                <a
+                  href={pub.summary_url?.replace("https://azraelsecurity.vercel.app", "") ?? "#"}
+                  className="text-link inline-flex items-center whitespace-nowrap text-[length:10px] gap-[6px] min-[641px]:text-[length:12px] min-[641px]:gap-[12px]"
                 >
-                  Read Research
-                </Link>
-              </motion.div>
-            ))}
-          </div>
-        </div>
+                  Report <Arrow />
+                </a>
+              )}
+              <a
+                href={pub.url?.replace("https://azraelsecurity.vercel.app", "") ?? "#"}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-link inline-flex items-center whitespace-nowrap text-[length:10px] gap-[6px] min-[641px]:text-[length:12px] min-[641px]:gap-[12px]"
+              >
+                Raw source <Arrow diagonal />
+              </a>
+            </span>
+          </article>
+        ))}
+        <p className="pt-8 font-mono text-[11px] text-[#7c727f]">
+          Unfinished investigation notes (StackSmash re-1) are published separately and are not part of the catalog.
+        </p>
       </section>
-    </div>
-  )
+      <aside className="container source-note ml-[auto] mr-[auto] w-[calc(100%_-_40px)] min-[641px]:w-[calc(100%_-_64px)] min-[1051px]:w-[min(1280px,_calc(100%_-_112px))] pt-[64px] pb-[64px] min-[641px]:pt-[90px] min-[641px]:pb-[90px]">
+        <span className="eyebrow font-normal block text-[#b2adb3] leading-[1.8] text-[length:8px] tracking-[0.09em] min-[641px]:text-[length:10px] min-[641px]:tracking-[0.13em]">
+          OPEN BY DESIGN
+        </span>
+        <h2>
+          The evidence belongs
+          <br />
+          in the open.
+        </h2>
+        <p>
+          Raw research documents, figures, and evidence are published on this
+          site under each work. The research repository remains the archival
+          source for material not yet migrated.
+        </p>
+        <a
+          href="/research/container-boundaries/paper"
+          className="text-link inline-flex items-center whitespace-nowrap text-[length:10px] gap-[10px] min-[641px]:text-[length:12px] min-[641px]:gap-[18px]"
+        >
+          Read a raw paper <Arrow />
+        </a>
+      </aside>
+    </>
+  );
 }

@@ -77,7 +77,7 @@ export class TerminalErrorBoundary extends Component<Props, State> {
               Try Again
             </button>
             <a 
-              href="#projects"
+              href="/projects"
               className="px-6 py-2 bg-gray-700 hover:bg-gray-600 text-white rounded transition-colors duration-200 font-medium"
             >
               View Projects Instead
@@ -90,4 +90,3 @@ export class TerminalErrorBoundary extends Component<Props, State> {
     return this.props.children
   }
 }
-

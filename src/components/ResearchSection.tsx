@@ -97,7 +97,7 @@ export default function ResearchSection() {
               <span className="px-3 py-1 bg-[#8B6FEF]/20 text-[#8B6FEF] text-sm rounded-full">Evasion</span>
             </div>
             <MotionLink
-              href="/research/evasive-c2-implants"
+              href="/research/stacksmash-re-2"
               className="inline-block text-[#8B6FEF] hover:text-[#9B7FF5] transition-colors duration-200 font-medium"
               whileHover={{ scale: 1.05 }}
             >
