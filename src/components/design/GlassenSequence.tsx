@@ -374,7 +374,7 @@ export default function GlassenSequence() {
       ref={root}
       className="glassen-sequence"
       role="img"
-      aria-label="Morphing glass emblems cycling through a shield, crossed daggers, Azrael wings, a cyber lock, and the word cr1ms0n"
+      aria-label="Morphing glass emblems cycling through a shield, crossed daggers, Azrael wings, a cyber lock, and the word CR1MS0N"
     >
       <canvas ref={fallbackCanvas} className="glassen-fallback" aria-hidden="true" />
       <div ref={surfaceElement} className="glassen-surface goop-orb-surface" aria-hidden="true">

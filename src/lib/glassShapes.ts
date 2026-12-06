@@ -14,7 +14,7 @@ export interface ShapeDistanceField {
 }
 
 const SHAPE_VIEWBOX = 100;
-const WORDMARK = "cr1ms0n";
+const WORDMARK = "CR1MS0N";
 const WORDMARK_WIDTH = 58;
 
 interface ShapePaths {
@@ -35,16 +35,15 @@ function lockBodyPath() {
   const y = 42;
   const width = 54;
   const height = 43;
-  const radius = 7;
-  path.moveTo(x + radius, y);
-  path.lineTo(x + width - radius, y);
-  path.quadraticCurveTo(x + width, y, x + width, y + radius);
-  path.lineTo(x + width, y + height - radius);
-  path.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
-  path.lineTo(x + radius, y + height);
-  path.quadraticCurveTo(x, y + height, x, y + height - radius);
-  path.lineTo(x, y + radius);
-  path.quadraticCurveTo(x, y, x + radius, y);
+  const cut = 8;
+  path.moveTo(x + cut, y);
+  path.lineTo(x + width - cut, y);
+  path.lineTo(x + width, y + cut);
+  path.lineTo(x + width, y + height - cut);
+  path.lineTo(x + width - cut, y + height);
+  path.lineTo(x + cut, y + height);
+  path.lineTo(x, y + height - cut);
+  path.lineTo(x, y + cut);
   path.closePath();
   return path;
 }
@@ -53,7 +52,7 @@ function shapePaths() {
   if (cachedPaths) return cachedPaths;
   cachedPaths = {
     shield: new Path2D(
-      "M50 7 L84 16 V43 C84 66 72 82 50 93 C28 82 16 66 16 43 V16 Z",
+      "M50 5.5 L82 14 L78 42 C76 62 66 78 50 91.5 C34 78 24 62 22 42 L18 14 Z",
     ),
     dagger: new Path2D(
       "M0 -42 L4.8 -13 L2.2 3 L-2.2 3 L-4.8 -13 Z " +
@@ -73,7 +72,7 @@ function shapePaths() {
     ),
     wingCore: new Path2D("M48 25 L56 47 L48 68 L40 47 Z"),
     lockShackle: new Path2D(
-      "M32 45 V32 C32 21 40 13 50 13 C60 13 68 21 68 32 V45",
+      "M32 46 L32 31 L39 21 L50 15.5 L61 21 L68 31 L68 46",
     ),
     lockBody: lockBodyPath(),
   };
@@ -118,10 +117,13 @@ function drawWingsSilhouette(context: CanvasRenderingContext2D) {
 function drawLockSilhouette(context: CanvasRenderingContext2D) {
   const paths = shapePaths();
   context.save();
+  context.translate(50, 50);
+  context.scale(0.92, 0.92);
+  context.translate(-50, -50);
   context.lineCap = "round";
   context.lineJoin = "round";
   context.strokeStyle = "#fff";
-  context.lineWidth = 9;
+  context.lineWidth = 7.5;
   context.stroke(paths.lockShackle);
   context.fill(paths.lockBody);
   context.restore();
@@ -130,13 +132,13 @@ function drawLockSilhouette(context: CanvasRenderingContext2D) {
 function drawWordSilhouette(context: CanvasRenderingContext2D) {
   context.save();
   context.fillStyle = "#fff";
-  context.font = '700 27px "Azrael Display", Impact, sans-serif';
+  context.font = '700 26px "Azrael Display", Impact, sans-serif';
   context.textAlign = "center";
   context.textBaseline = "middle";
   const width = context.measureText(WORDMARK).width;
   const fit = Math.min(1, WORDMARK_WIDTH / Math.max(width, 1));
   context.translate(50, 52);
-  context.scale(fit, 1.22);
+  context.scale(fit, 1.18);
   context.lineJoin = "round";
   context.lineWidth = 0.55;
   context.strokeText(WORDMARK, 0, 0);
@@ -351,46 +353,56 @@ function paintBackdrop(
 
 function paintShieldArt(context: CanvasRenderingContext2D) {
   const paths = shapePaths();
-  const body = context.createLinearGradient(18, 8, 82, 94);
-  body.addColorStop(0, "rgba(240,53,83,0.88)");
-  body.addColorStop(0.48, "rgba(73,24,76,0.92)");
-  body.addColorStop(1, "rgba(12,10,18,0.96)");
+  const body = context.createLinearGradient(20, 7, 78, 92);
+  body.addColorStop(0, "rgba(240,53,83,0.9)");
+  body.addColorStop(0.38, "rgba(111,24,67,0.94)");
+  body.addColorStop(0.72, "rgba(35,20,55,0.96)");
+  body.addColorStop(1, "rgba(8,8,14,0.98)");
   context.fillStyle = body;
   context.fill(paths.shield);
-  context.lineWidth = 0.85;
-  context.strokeStyle = "rgba(226,230,234,0.82)";
-  context.stroke(paths.shield);
+
+  context.save();
+  context.clip(paths.shield);
+  const sideShade = context.createLinearGradient(18, 12, 82, 84);
+  sideShade.addColorStop(0, "rgba(255,120,145,0.2)");
+  sideShade.addColorStop(0.48, "rgba(139,111,239,0.08)");
+  sideShade.addColorStop(1, "rgba(0,0,0,0.34)");
+  context.fillStyle = sideShade;
+  context.fillRect(16, 5, 68, 88);
+
+  context.fillStyle = "rgba(237,236,232,0.075)";
+  context.beginPath();
+  context.moveTo(24, 14);
+  context.lineTo(39, 9);
+  context.lineTo(31, 75);
+  context.lineTo(22, 48);
+  context.closePath();
+  context.fill();
+
+  const ridge = context.createLinearGradient(50, 12, 50, 87);
+  ridge.addColorStop(0, "rgba(237,236,232,0.28)");
+  ridge.addColorStop(0.48, "rgba(139,111,239,0.14)");
+  ridge.addColorStop(1, "rgba(240,53,83,0.08)");
+  context.lineWidth = 0.48;
+  context.strokeStyle = ridge;
+  context.beginPath();
+  context.moveTo(50, 13);
+  context.lineTo(50, 85);
+  context.stroke();
+  context.restore();
 
   context.save();
   context.translate(50, 50);
-  context.scale(0.72, 0.72);
+  context.scale(0.78, 0.78);
   context.translate(-50, -50);
-  context.lineWidth = 1.15;
-  context.strokeStyle = "rgba(139,111,239,0.78)";
+  context.lineWidth = 1.05;
+  context.strokeStyle = "rgba(139,111,239,0.62)";
   context.stroke(paths.shield);
   context.restore();
 
-  context.lineWidth = 0.9;
-  context.strokeStyle = "rgba(226,230,234,0.68)";
-  context.beginPath();
-  context.moveTo(50, 17);
-  context.lineTo(50, 82);
-  context.moveTo(29, 37);
-  context.lineTo(50, 48);
-  context.lineTo(71, 37);
-  context.stroke();
-
-  context.fillStyle = "rgba(240,53,83,0.95)";
-  for (const [x, y] of [
-    [50, 17],
-    [29, 37],
-    [71, 37],
-    [50, 82],
-  ]) {
-    context.beginPath();
-    context.arc(x, y, 1.7, 0, Math.PI * 2);
-    context.fill();
-  }
+  context.lineWidth = 0.95;
+  context.strokeStyle = "rgba(226,230,234,0.86)";
+  context.stroke(paths.shield);
 }
 
 function paintDaggersArt(context: CanvasRenderingContext2D) {
@@ -451,68 +463,147 @@ function paintLockArt(context: CanvasRenderingContext2D) {
   context.save();
   context.lineCap = "round";
   context.lineJoin = "round";
-  context.lineWidth = 9;
-  context.strokeStyle = "rgba(226,230,234,0.9)";
+
+  const shackleMetal = context.createLinearGradient(32, 15, 68, 46);
+  shackleMetal.addColorStop(0, "rgba(226,230,234,0.68)");
+  shackleMetal.addColorStop(0.42, "rgba(139,111,239,0.86)");
+  shackleMetal.addColorStop(1, "rgba(112,19,39,0.94)");
+  context.lineWidth = 7.5;
+  context.strokeStyle = "rgba(22,16,34,0.94)";
   context.stroke(paths.lockShackle);
-  context.lineWidth = 5.2;
-  context.strokeStyle = "rgba(139,111,239,0.82)";
+  context.lineWidth = 4.2;
+  context.strokeStyle = shackleMetal;
+  context.stroke(paths.lockShackle);
+  context.lineWidth = 0.75;
+  context.strokeStyle = "rgba(237,236,232,0.32)";
   context.stroke(paths.lockShackle);
 
-  const body = context.createLinearGradient(23, 42, 77, 85);
-  body.addColorStop(0, "rgba(36,20,52,0.98)");
-  body.addColorStop(0.55, "rgba(112,19,39,0.94)");
-  body.addColorStop(1, "rgba(8,7,12,0.98)");
+  const body = context.createLinearGradient(24, 42, 76, 85);
+  body.addColorStop(0, "rgba(83,53,129,0.72)");
+  body.addColorStop(0.34, "rgba(31,21,50,0.98)");
+  body.addColorStop(0.7, "rgba(91,19,44,0.96)");
+  body.addColorStop(1, "rgba(7,7,12,0.99)");
   context.fillStyle = body;
   context.fill(paths.lockBody);
-  context.lineWidth = 0.85;
-  context.strokeStyle = "rgba(226,230,234,0.8)";
-  context.stroke(paths.lockBody);
 
-  context.strokeStyle = "rgba(155,127,245,0.78)";
-  context.lineWidth = 1.15;
-  for (const [x1, y1, x2, y2] of [
-    [29, 54, 40, 54],
-    [60, 54, 71, 54],
-    [29, 72, 40, 72],
-    [60, 72, 71, 72],
-    [35, 48, 35, 42],
-    [65, 48, 65, 42],
+  context.save();
+  context.clip(paths.lockBody);
+  const plateShade = context.createLinearGradient(23, 43, 77, 85);
+  plateShade.addColorStop(0, "rgba(237,236,232,0.12)");
+  plateShade.addColorStop(0.42, "rgba(139,111,239,0.05)");
+  plateShade.addColorStop(1, "rgba(0,0,0,0.42)");
+  context.fillStyle = plateShade;
+  context.fillRect(22, 41, 56, 45);
+
+  context.fillStyle = "rgba(237,236,232,0.07)";
+  context.beginPath();
+  context.moveTo(28, 43);
+  context.lineTo(43, 42);
+  context.lineTo(33, 84);
+  context.lineTo(24, 73);
+  context.closePath();
+  context.fill();
+
+  context.strokeStyle = "rgba(155,127,245,0.3)";
+  context.lineWidth = 0.65;
+  for (const [x1, y1, x2, y2, x3, y3] of [
+    [30, 55, 39, 55, 43, 59],
+    [70, 55, 61, 55, 57, 59],
+    [30, 74, 39, 74, 42, 71],
+    [70, 74, 61, 74, 58, 71],
   ]) {
     context.beginPath();
     context.moveTo(x1, y1);
     context.lineTo(x2, y2);
-    context.stroke();
-    context.beginPath();
-    context.arc(x2, y2, 1.4, 0, Math.PI * 2);
+    context.lineTo(x3, y3);
     context.stroke();
   }
+  context.restore();
 
-  context.fillStyle = "rgba(240,53,83,0.98)";
+  context.save();
+  context.translate(50, 63.5);
+  context.scale(0.88, 0.88);
+  context.translate(-50, -63.5);
+  context.lineWidth = 0.95;
+  context.strokeStyle = "rgba(139,111,239,0.58)";
+  context.stroke(paths.lockBody);
+  context.restore();
+
+  context.lineWidth = 0.72;
+  context.strokeStyle = "rgba(226,230,234,0.34)";
   context.beginPath();
-  context.arc(50, 60, 4.2, 0, Math.PI * 2);
+  for (let point = 0; point < 6; point += 1) {
+    const angle = -Math.PI / 2 + point * Math.PI / 3;
+    const x = 50 + Math.cos(angle) * 10.5;
+    const y = 63 + Math.sin(angle) * 10.5;
+    if (point === 0) context.moveTo(x, y);
+    else context.lineTo(x, y);
+  }
+  context.closePath();
+  context.stroke();
+
+  const keyGlow = context.createRadialGradient(50, 61, 1, 50, 61, 9);
+  keyGlow.addColorStop(0, "rgba(240,53,83,0.66)");
+  keyGlow.addColorStop(0.55, "rgba(139,111,239,0.2)");
+  keyGlow.addColorStop(1, "rgba(139,111,239,0)");
+  context.fillStyle = keyGlow;
+  context.beginPath();
+  context.arc(50, 61, 9, 0, Math.PI * 2);
   context.fill();
-  context.fillRect(48.2, 61, 3.6, 10);
+
+  const keyMetal = context.createLinearGradient(47, 56, 53, 73);
+  keyMetal.addColorStop(0, "rgba(255,91,115,0.98)");
+  keyMetal.addColorStop(1, "rgba(151,31,62,0.98)");
+  context.fillStyle = keyMetal;
+  context.beginPath();
+  context.arc(50, 60, 3.8, 0, Math.PI * 2);
+  context.fill();
+  context.beginPath();
+  context.moveTo(48.4, 62);
+  context.lineTo(51.6, 62);
+  context.lineTo(52.4, 72.5);
+  context.lineTo(47.6, 72.5);
+  context.closePath();
+  context.fill();
+
+  context.lineWidth = 0.9;
+  context.strokeStyle = "rgba(226,230,234,0.82)";
+  context.stroke(paths.lockBody);
   context.restore();
 }
 
 function paintWordArt(context: CanvasRenderingContext2D) {
   context.save();
-  context.font = '700 27px "Azrael Display", Impact, sans-serif';
+  context.font = '700 26px "Azrael Display", Impact, sans-serif';
   context.textAlign = "center";
   context.textBaseline = "middle";
   const width = context.measureText(WORDMARK).width;
   const fit = Math.min(1, WORDMARK_WIDTH / Math.max(width, 1));
   context.translate(50, 52);
-  context.scale(fit, 1.22);
-  context.fillStyle = "rgba(240,53,83,0.78)";
-  context.fillText(WORDMARK, 1.1, 1.1);
-  context.fillStyle = "rgba(139,111,239,0.66)";
-  context.fillText(WORDMARK, -0.9, -0.7);
+  context.scale(fit, 1.18);
+
+  context.fillStyle = "rgba(8,7,14,0.72)";
+  context.fillText(WORDMARK, 0.9, 1);
+  context.fillStyle = "rgba(139,111,239,0.34)";
+  context.fillText(WORDMARK, -0.75, -0.65);
+
+  const lettering = context.createLinearGradient(-width / 2, 0, width / 2, 0);
+  lettering.addColorStop(0, "rgba(240,53,83,0.98)");
+  lettering.addColorStop(0.36, "rgba(151,31,62,0.98)");
+  lettering.addColorStop(0.68, "rgba(91,42,129,0.98)");
+  lettering.addColorStop(1, "rgba(139,111,239,0.96)");
   context.lineJoin = "round";
-  context.lineWidth = 0.55;
-  context.strokeStyle = "rgba(237,236,232,0.9)";
+  context.lineWidth = 0.68;
+  context.strokeStyle = "rgba(8,7,14,0.9)";
   context.strokeText(WORDMARK, 0, 0);
-  context.fillStyle = "rgba(237,236,232,0.98)";
+  context.fillStyle = lettering;
+  context.fillText(WORDMARK, 0, 0);
+
+  const sheen = context.createLinearGradient(0, -13, 0, 6);
+  sheen.addColorStop(0, "rgba(237,236,232,0.24)");
+  sheen.addColorStop(0.45, "rgba(237,236,232,0.055)");
+  sheen.addColorStop(1, "rgba(237,236,232,0)");
+  context.fillStyle = sheen;
   context.fillText(WORDMARK, 0, 0);
   context.restore();
 }
@@ -533,8 +624,14 @@ function paintShapeArt(
       context.restore();
     } else if (id === "daggers") paintDaggersArt(context);
     else if (id === "wings") paintWingsArt(context);
-    else if (id === "lock") paintLockArt(context);
-    else paintWordArt(context);
+    else if (id === "lock") {
+      context.save();
+      context.translate(50, 50);
+      context.scale(0.92, 0.92);
+      context.translate(-50, -50);
+      paintLockArt(context);
+      context.restore();
+    } else paintWordArt(context);
   });
 }
 
@@ -564,13 +661,6 @@ export function paintSequenceSource(
     context.restore();
   }
 
-  context.globalAlpha = 0.7;
-  context.strokeStyle = "rgba(226,230,234,0.34)";
-  context.lineWidth = Math.max(1, size * 0.002);
-  context.beginPath();
-  context.moveTo(size * 0.18, size * 0.82);
-  context.lineTo(size * 0.82, size * 0.18);
-  context.stroke();
   context.restore();
 }
 
