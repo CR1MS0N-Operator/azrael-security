@@ -1,7 +1,6 @@
 "use client";
 
-import { useReducedMotion } from "framer-motion";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import type {
   GlassMount,
   GlassShape,
@@ -35,7 +34,15 @@ export default function GlassenSequence() {
   const surfaceElement = useRef<HTMLDivElement>(null);
   const surfaceCanvas = useRef<HTMLCanvasElement>(null);
   const lensElement = useRef<HTMLDivElement>(null);
-  const reduced = useReducedMotion() === true;
+  const [reduced, setReduced] = useState(false);
+
+  useEffect(() => {
+    const query = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setReduced(query.matches);
+    update();
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
+  }, []);
 
   useEffect(() => {
     const canvas = fallbackCanvas.current;

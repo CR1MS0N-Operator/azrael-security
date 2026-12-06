@@ -15,7 +15,7 @@ export interface ShapeDistanceField {
 
 const SHAPE_VIEWBOX = 100;
 const WORDMARK = "cr1ms0n";
-const WORDMARK_WIDTH = 62;
+const WORDMARK_WIDTH = 58;
 
 interface ShapePaths {
   shield: Path2D;
@@ -107,7 +107,7 @@ function drawWingsSilhouette(context: CanvasRenderingContext2D) {
   const paths = shapePaths();
   context.save();
   context.translate(50, 50);
-  context.scale(0.72, 0.72);
+  context.scale(0.68, 0.68);
   context.translate(-48, -36);
   context.fill(paths.wingLeft);
   context.fill(paths.wingRight);
@@ -426,7 +426,7 @@ function paintWingsArt(context: CanvasRenderingContext2D) {
   const paths = shapePaths();
   context.save();
   context.translate(50, 50);
-  context.scale(0.72, 0.72);
+  context.scale(0.68, 0.68);
   context.translate(-48, -36);
   const feathers = context.createLinearGradient(4, 7, 92, 69);
   feathers.addColorStop(0, "rgba(226,230,234,0.92)");
