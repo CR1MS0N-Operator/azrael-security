@@ -1,4 +1,4 @@
-import { portfolioContent, PortfolioContent } from '../data/portfolioContent';
+import { portfolioContent } from '../data/portfolioContent';
 
 export interface SearchResult {
   file: string;
@@ -52,7 +52,7 @@ export function formatSearchResults(results: SearchResult[], term: string): stri
   let currentFile = '';
   let currentCategory = '';
   
-  results.forEach((result, index) => {
+  results.forEach((result) => {
     // Add category header if changed
     if (result.category !== currentCategory) {
       if (currentCategory !== '') {
