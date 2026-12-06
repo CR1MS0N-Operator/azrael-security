@@ -1,25 +1,16 @@
 "use client";
 
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { useReducedMotion } from "framer-motion";
 import { useEffect, useRef } from "react";
+import type {
+  GlassMount,
+  GlassShape,
+  GlassSource,
+  GlassSurfaceMount,
+} from "glassen";
 
 type GlobeVariant = "hero" | "page";
-
-interface Destination {
-  href: string;
-  label: string;
-  short: string;
-  lat: number;
-  lon: number;
-}
-
-const destinations: Destination[] = [
-  { href: "/research", label: "Research", short: "R", lat: 22, lon: -38 },
-  { href: "/projects", label: "Projects", short: "P", lat: -30, lon: 52 },
-  { href: "/about", label: "About", short: "A", lat: 38, lon: 128 },
-  { href: "/contact", label: "Contact", short: "C", lat: -14, lon: -126 },
-];
 
 const routeAngles: Record<string, number> = {
   "/": 0,
@@ -29,7 +20,58 @@ const routeAngles: Record<string, number> = {
   "/contact": 126,
 };
 
+const GLASS_SHAPE_RESOLUTION = 128;
+const GLASS_MORPH_STEPS = 6;
+const GLASS_MORPH_INTERVAL = 140;
+const GLASS_SHAPE_HOLD = 2800;
+const GLASS_REFRACTION = 150;
+
 const GOLDEN = Math.PI * (3 - Math.sqrt(5));
+
+interface ShapeSpec {
+  sides: number;
+  rotation: number;
+  scale: number;
+}
+
+// Crystal silhouettes, rotated so each keyframe reads as a distinct shape.
+const GLASS_SHAPE_KEYS: ShapeSpec[] = [
+  { sides: 3, rotation: -Math.PI / 2, scale: 0.4 },
+  { sides: 4, rotation: Math.PI / 4, scale: 0.39 },
+  { sides: 5, rotation: -Math.PI / 2, scale: 0.38 },
+  { sides: 6, rotation: 0, scale: 0.37 },
+];
+
+function polygonRadius(theta: number, shape: ShapeSpec) {
+  const sector = (Math.PI * 2) / shape.sides;
+  const local = (((theta - shape.rotation + sector / 2) % sector) + sector) % sector - sector / 2;
+  return shape.scale * Math.cos(Math.PI / shape.sides) / Math.cos(local);
+}
+
+function drawMorphShape(
+  context: CanvasRenderingContext2D,
+  size: number,
+  from: ShapeSpec,
+  to: ShapeSpec,
+  amount: number,
+) {
+  const center = size / 2;
+  context.fillStyle = "#fff";
+  context.beginPath();
+  for (let index = 0; index <= 240; index += 1) {
+    const theta = (index / 240) * Math.PI * 2;
+    const radius = size * (
+      polygonRadius(theta, from) * (1 - amount) +
+      polygonRadius(theta, to) * amount
+    );
+    const x = center + Math.cos(theta) * radius;
+    const y = center + Math.sin(theta) * radius;
+    if (index === 0) context.moveTo(x, y);
+    else context.lineTo(x, y);
+  }
+  context.closePath();
+  context.fill();
+}
 
 function hash(x: number, y: number) {
   const value = Math.sin(x * 127.1 + y * 311.7) * 43758.5453123;
@@ -90,18 +132,21 @@ interface GlobeProps {
 }
 
 export default function InteractiveGlobe({ variant = "page" }: GlobeProps) {
+  const container = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
-  const router = useRouter();
+  const glassSurface = useRef<HTMLDivElement>(null);
+  const glassCanvas = useRef<HTMLCanvasElement>(null);
+  const glassContent = useRef<HTMLDivElement>(null);
+  const glassLens = useRef<HTMLDivElement>(null);
+  const glassVersion = useRef(0);
+  const glassNotify = useRef<(() => void) | null>(null);
   const pathname = usePathname();
   const reduced = useReducedMotion() === true;
   const angle = useRef(variant === "hero" ? -18 : routeAngle(pathname));
   const tilt = useRef(-0.34);
   const velocity = useRef(0);
   const dragging = useRef(false);
-  const moved = useRef(0);
   const last = useRef({ x: 0, y: 0 });
-  const markers = useRef<{ x: number; y: number; href: string }[]>([]);
-  const hovered = useRef<string | null>(null);
   const pointer = useRef({ x: 0, y: 0, inside: false });
   const light = useRef(0);
   const beam = useRef({
@@ -112,7 +157,8 @@ export default function InteractiveGlobe({ variant = "page" }: GlobeProps) {
 
   useEffect(() => {
     const element = canvas.current;
-    if (!element) return;
+    const inputElement = container.current;
+    if (!element || !inputElement) return;
     const context = element.getContext("2d");
     if (!context) return;
 
@@ -229,7 +275,7 @@ export default function InteractiveGlobe({ variant = "page" }: GlobeProps) {
           angle.current = (angle.current + delta * 0.055 + 360) % 360;
         }
       } else {
-        const auto = dragging.current ? 0 : delta * 0.045;
+        const auto = dragging.current ? 0 : delta * 0.009;
         const inertia = dragging.current ? 0 : velocity.current;
         angle.current = (angle.current + auto + inertia) % 360;
         if (!dragging.current) velocity.current *= 0.95;
@@ -375,54 +421,8 @@ export default function InteractiveGlobe({ variant = "page" }: GlobeProps) {
       }
       context.restore();
 
-      markers.current = [];
-      const markerRadius = variant === "hero" ? 15 : 12;
-      for (const destination of destinations) {
-        const point = project(destination.lat, destination.lon, spin, radius, cx, cy, tilt.current);
-        const front = point.z > 0.08;
-        const active = currentRoute === destination.href;
-        if (front) {
-          markers.current.push({ x: point.x, y: point.y, href: destination.href });
-          const isHovered = hovered.current === destination.href;
-          if (isHovered) {
-            context.save();
-            context.shadowColor = "rgba(63,166,111,0.85)";
-            context.shadowBlur = variant === "hero" ? 16 : 10;
-          }
-          context.strokeStyle = active ? "#f03553" : isHovered ? "#3fa66f" : "rgba(139,111,239,0.85)";
-          context.fillStyle = active ? "#f03553" : isHovered ? "#0e211a" : "#151222";
-          context.lineWidth = active || isHovered ? 1.8 : 1;
-          context.beginPath();
-          context.arc(point.x, point.y, markerRadius, 0, Math.PI * 2);
-          context.fill();
-          context.stroke();
-          if (isHovered) context.restore();
-          context.fillStyle = active ? "#ffffff" : isHovered ? "#c9f2dc" : "#d9ccff";
-          context.font = `${variant === "hero" ? 8 : 7}px "IBM Plex Mono", monospace`;
-          context.textAlign = "center";
-          context.textBaseline = "middle";
-          context.fillText(destination.short, point.x, point.y + 0.4);
-          context.fillStyle = active ? "rgba(255,190,198,0.85)" : isHovered ? "rgba(201,242,220,0.72)" : "rgba(174,184,198,0.66)";
-          context.font = `${variant === "hero" ? 7.5 : 6.5}px "IBM Plex Mono", monospace`;
-          context.fillText(destination.label.toUpperCase(), point.x, point.y - markerRadius - 7);
-        } else if (point.z > -0.35) {
-          context.fillStyle = active ? "rgba(240,53,83,0.22)" : "rgba(139,111,239,0.2)";
-          context.beginPath();
-          context.arc(point.x, point.y, 2, 0, Math.PI * 2);
-          context.fill();
-        }
-      }
-
-      if (!dragging.current && pointer.current.inside) {
-        const hit = markers.current.find(
-          (marker) => Math.hypot(marker.x - pointer.current.x, marker.y - pointer.current.y) < (variant === "hero" ? 22 : 18),
-        );
-        const next = hit?.href ?? null;
-        if (next !== hovered.current) {
-          hovered.current = next;
-          element.style.cursor = hit ? "pointer" : "grab";
-        }
-      }
+      glassVersion.current += 1;
+      glassNotify.current?.();
     };
 
     const loop = (time: number) => {
@@ -435,17 +435,19 @@ export default function InteractiveGlobe({ variant = "page" }: GlobeProps) {
     const onPointerDown = (event: PointerEvent) => {
       if (event.button !== 0) return;
       dragging.current = true;
-      hovered.current = null;
       pointer.current.inside = true;
-      moved.current = 0;
       last.current = { x: event.clientX, y: event.clientY };
       if (reduced) return;
-      try {
-        element.setPointerCapture(event.pointerId);
-      } catch {
-        // Synthetic and older pointer events may not have an active capture target.
+      // Glassen captures and preventDefault only for hits inside its current mask.
+      // Capture the remaining presses here so outer-ring drags still release outside the globe.
+      if (!event.defaultPrevented) {
+        try {
+          inputElement.setPointerCapture(event.pointerId);
+        } catch {
+          // Synthetic and older pointer events may not have an active capture target.
+        }
       }
-      element.style.cursor = "grabbing";
+      inputElement.style.cursor = "grabbing";
     };
 
     const onPointerMove = (event: PointerEvent) => {
@@ -455,7 +457,6 @@ export default function InteractiveGlobe({ variant = "page" }: GlobeProps) {
       if (dragging.current) {
         const dx = event.clientX - last.current.x;
         const dy = event.clientY - last.current.y;
-        moved.current += Math.abs(dx) + Math.abs(dy);
         if (!reduced) {
           angle.current = (angle.current + dx * 0.42 + 360) % 360;
           tilt.current = Math.max(-0.62, Math.min(0.22, tilt.current + dy * 0.0022));
@@ -471,39 +472,25 @@ export default function InteractiveGlobe({ variant = "page" }: GlobeProps) {
         beamTrail.push({ x, y, life: 1 });
         if (beamTrail.length > 18) beamTrail.shift();
       }
-      const hit = markers.current.find(
-        (marker) => Math.hypot(marker.x - x, marker.y - y) < (variant === "hero" ? 22 : 18),
-      );
-      hovered.current = hit?.href ?? null;
-      element.style.cursor = hit ? "pointer" : "grab";
+      inputElement.style.cursor = "grab";
       if (reduced) draw(performance.now());
     };
 
     const onPointerCancel = () => {
       dragging.current = false;
-      hovered.current = null;
-      element.style.cursor = "grab";
+      inputElement.style.cursor = "grab";
     };
 
     const onPointerLeave = () => {
       pointer.current.inside = false;
-      hovered.current = null;
-      if (!dragging.current) element.style.cursor = "grab";
+      if (!dragging.current) inputElement.style.cursor = "grab";
       if (reduced) draw(performance.now());
     };
 
-    const onPointerUp = (event: PointerEvent) => {
+    const onPointerUp = () => {
       if (!dragging.current) return;
       dragging.current = false;
-      element.style.cursor = "grab";
-      if (moved.current > 7) return;
-      const rect = element.getBoundingClientRect();
-      const x = event.clientX - rect.left;
-      const y = event.clientY - rect.top;
-      const marker = markers.current.find(
-        (item) => Math.hypot(item.x - x, item.y - y) < (variant === "hero" ? 24 : 20),
-      );
-      if (marker) router.push(marker.href);
+      inputElement.style.cursor = "grab";
     };
 
     resize();
@@ -516,11 +503,11 @@ export default function InteractiveGlobe({ variant = "page" }: GlobeProps) {
       { rootMargin: "120px" },
     );
     visibility.observe(element);
-    element.addEventListener("pointerdown", onPointerDown);
-    element.addEventListener("pointermove", onPointerMove);
-    element.addEventListener("pointerup", onPointerUp);
-    element.addEventListener("pointercancel", onPointerCancel);
-    element.addEventListener("pointerleave", onPointerLeave);
+    inputElement.addEventListener("pointerdown", onPointerDown);
+    inputElement.addEventListener("pointermove", onPointerMove);
+    inputElement.addEventListener("pointerup", onPointerUp);
+    inputElement.addEventListener("pointercancel", onPointerCancel);
+    inputElement.addEventListener("pointerleave", onPointerLeave);
 
     if (reduced) {
       draw(performance.now());
@@ -532,21 +519,166 @@ export default function InteractiveGlobe({ variant = "page" }: GlobeProps) {
       cancelAnimationFrame(frame);
       observer.disconnect();
       visibility.disconnect();
-      element.removeEventListener("pointerdown", onPointerDown);
-      element.removeEventListener("pointermove", onPointerMove);
-      element.removeEventListener("pointerup", onPointerUp);
-      element.removeEventListener("pointercancel", onPointerCancel);
-      element.removeEventListener("pointerleave", onPointerLeave);
+      inputElement.removeEventListener("pointerdown", onPointerDown);
+      inputElement.removeEventListener("pointermove", onPointerMove);
+      inputElement.removeEventListener("pointerup", onPointerUp);
+      inputElement.removeEventListener("pointercancel", onPointerCancel);
+      inputElement.removeEventListener("pointerleave", onPointerLeave);
     };
-  }, [pathname, reduced, router, variant]);
+  }, [pathname, reduced, variant]);
+
+  useEffect(() => {
+    if (variant !== "hero" || reduced) return;
+    const sourceCanvas = canvas.current;
+    const surfaceElement = glassSurface.current;
+    const surfaceCanvas = glassCanvas.current;
+    const contentElement = glassContent.current;
+    const lensElement = glassLens.current;
+    if (!sourceCanvas || !surfaceElement || !surfaceCanvas || !contentElement || !lensElement) {
+      return;
+    }
+    if (!document.createElement("canvas").getContext("webgl2")) return;
+
+    let disposed = false;
+    let surface: GlassSurfaceMount | null = null;
+    let lensMount: GlassMount | null = null;
+    let shapeTimer = 0;
+    const shapeMorphs: GlassShape[][] = [];
+    const mounts: GlassMount[] = [];
+    const source: GlassSource = {
+      sample: () => ({
+        image: sourceCanvas,
+        version: glassVersion.current,
+        sampling: "linear",
+      }),
+      subscribe(notify) {
+        glassNotify.current = notify;
+        return () => {
+          if (glassNotify.current === notify) glassNotify.current = null;
+        };
+      },
+    };
+
+    const destroyShapes = () => {
+      while (shapeMorphs.length) {
+        for (const shape of shapeMorphs.pop() ?? []) shape.destroy();
+      }
+    };
+
+    const destroy = () => {
+      if (shapeTimer) {
+        window.clearTimeout(shapeTimer);
+        shapeTimer = 0;
+      }
+      lensMount = null;
+      sourceCanvas.classList.remove("globe-source-copied");
+      surfaceElement.classList.remove("glassen-active");
+      while (mounts.length) mounts.pop()?.destroy();
+      surface?.destroy();
+      surface = null;
+      destroyShapes();
+    };
+
+    const mount = async () => {
+      try {
+        const { createGlassSurface, createMaskShape, initGlass } = await import("glassen");
+        await initGlass("/glassen/goo_core_bg.wasm");
+        if (disposed) return;
+
+        for (let transition = 0; transition < GLASS_SHAPE_KEYS.length; transition += 1) {
+          const from = GLASS_SHAPE_KEYS[transition];
+          const to = GLASS_SHAPE_KEYS[(transition + 1) % GLASS_SHAPE_KEYS.length];
+          const frames: GlassShape[] = [];
+          try {
+            for (let step = 0; step < GLASS_MORPH_STEPS; step += 1) {
+              const amount = smooth(step / (GLASS_MORPH_STEPS - 1));
+              frames.push(await createMaskShape({
+                resolution: GLASS_SHAPE_RESOLUTION,
+                draw(context, size) {
+                  drawMorphShape(context, size, from, to, amount);
+                },
+              }));
+            }
+          } catch (error) {
+            for (const shape of frames) shape.destroy();
+            throw error;
+          }
+          shapeMorphs.push(frames);
+        }
+        if (disposed) {
+          destroyShapes();
+          return;
+        }
+
+        const nextSurface = await createGlassSurface(surfaceCanvas, {
+          onError: (error) => console.warn("Glassen globe render error:", error),
+        });
+        if (disposed) {
+          surface = nextSurface;
+          destroy();
+          return;
+        }
+        surface = nextSurface;
+        mounts.push(surface.addContent(contentElement, { source }));
+        lensMount = surface.add(lensElement, {
+          appearance: "dark",
+          dispersion: 5,
+          highlights: 1.2,
+          refraction: GLASS_REFRACTION,
+          shadow: 1.4,
+          shape: shapeMorphs[0][0],
+        });
+        mounts.push(lensMount);
+
+        let transition = 0;
+        let morphStep = 1;
+        const advanceShape = () => {
+          if (disposed || !lensMount) return;
+          lensMount.update({ shape: shapeMorphs[transition][morphStep] });
+          morphStep += 1;
+          if (morphStep >= shapeMorphs[transition].length) {
+            morphStep = 0;
+            transition = (transition + 1) % shapeMorphs.length;
+            shapeTimer = window.setTimeout(advanceShape, GLASS_SHAPE_HOLD);
+          } else {
+            shapeTimer = window.setTimeout(advanceShape, GLASS_MORPH_INTERVAL);
+          }
+        };
+        shapeTimer = window.setTimeout(advanceShape, GLASS_SHAPE_HOLD);
+
+        await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
+        if (disposed) {
+          destroy();
+          return;
+        }
+        surfaceElement.classList.add("glassen-active");
+        sourceCanvas.classList.add("globe-source-copied");
+      } catch (error) {
+        console.warn("Glassen globe unavailable; using the canvas fallback:", error);
+        destroy();
+      }
+    };
+
+    void mount();
+    return () => {
+      disposed = true;
+      destroy();
+    };
+  }, [reduced, variant]);
 
   return (
-    <div className={`interactive-globe interactive-globe-${variant}`}>
+    <div ref={container} className={`interactive-globe interactive-globe-${variant}`}>
       <canvas ref={canvas} aria-hidden="true" />
       {variant === "hero" && (
+        <div ref={glassSurface} className="globe-glass goop-orb-surface" aria-hidden="true">
+          <canvas ref={glassCanvas} />
+          <div ref={glassContent} className="globe-glass-content goop-orb-scene-content" />
+          <div ref={glassLens} className="globe-glass-lens goop-orb" />
+        </div>
+      )}
+      {variant === "hero" && (
         <span className="globe-hint" aria-hidden="true">
-          <span className="globe-hint-drag">Drag to rotate · </span>hover to light · click a
-          marker
+          <span className="globe-hint-drag">Drag to rotate · </span>hover to light
         </span>
       )}
     </div>
