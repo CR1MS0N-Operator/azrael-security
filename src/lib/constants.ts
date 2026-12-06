@@ -23,17 +23,3 @@ export const TOUR_CONFIG = {
 export const FORMSPREE_CONFIG = {
   ENDPOINT_ID: process.env.NEXT_PUBLIC_FORMSPREE_ID || 'mjkalgaj',
 } as const
-
-// Content Configuration
-export const CONTENT_CONFIG = {
-  ACHIEVEMENTS: {
-    PROJECTS: 6,
-    WRITEUPS: 4,
-    CERTIFICATIONS: 3,
-  },
-  SOCIAL_LINKS: {
-    GITHUB: 'https://github.com/CR1MS0N-Operator',
-    LINKEDIN: 'https://www.linkedin.com/in/darrius-grate',
-    EMAIL: 'Darrius.G@proton.me',
-  },
-} as const
