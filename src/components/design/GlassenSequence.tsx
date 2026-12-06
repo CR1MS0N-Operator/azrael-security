@@ -12,13 +12,14 @@ import {
   GLASS_SHAPE_ORDER,
   createShapeDistanceField,
   drawMorphedMask,
+  drawShapeSilhouette,
   paintSequenceSource,
   paintStaticFallback,
   type GlassShapeId,
   type ShapeDistanceField,
 } from "@/lib/glassShapes";
 
-const SHAPE_RESOLUTION = 192;
+const SHAPE_RESOLUTION = 384;
 const SOURCE_RESOLUTION = 768;
 const MORPH_STEPS = 10;
 const MORPH_INTERVAL = 88;
@@ -129,7 +130,16 @@ export default function GlassenSequence() {
       const fromField = fields.get(from);
       const toField = fields.get(to);
       if (fromField && toField) {
-        drawMorphedMask(maskContext, SHAPE_RESOLUTION, fromField, toField, amount);
+        if (amount <= 0 || amount >= 1 || from === to) {
+          maskContext.clearRect(0, 0, SHAPE_RESOLUTION, SHAPE_RESOLUTION);
+          drawShapeSilhouette(
+            maskContext,
+            SHAPE_RESOLUTION,
+            amount >= 1 ? to : from,
+          );
+        } else {
+          drawMorphedMask(maskContext, SHAPE_RESOLUTION, fromField, toField, amount);
+        }
         sourceContext.save();
         sourceContext.setTransform(1, 0, 0, 1, 0, 0);
         sourceContext.globalCompositeOperation = "destination-in";
@@ -222,7 +232,16 @@ export default function GlassenSequence() {
 
         const keyShapes: GlassShape[] = [];
         for (const id of GLASS_SHAPE_ORDER) {
-          keyShapes.push(track(await createMorphShape(id, id, 0)));
+          keyShapes.push(
+            track(
+              await createMaskShape({
+                resolution: SHAPE_RESOLUTION,
+                draw(context, size) {
+                  drawShapeSilhouette(context, size, id);
+                },
+              }),
+            ),
+          );
           if (disposed) return;
         }
 
@@ -285,9 +304,9 @@ export default function GlassenSequence() {
         lensMount = glassSurface.add(lens, {
           appearance: "dark",
           dispersion: 0,
-          highlights: 1,
+          highlights: 0.55,
           interactive: false,
-          refraction: 72,
+          refraction: 36,
           shadow: 0,
           shape: keyShapes[0],
           source,

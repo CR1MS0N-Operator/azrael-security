@@ -15,6 +15,7 @@ export interface ShapeDistanceField {
 
 const SHAPE_VIEWBOX = 100;
 const WORDMARK = "cr1ms0n";
+const WORDMARK_WIDTH = 62;
 
 interface ShapePaths {
   shield: Path2D;
@@ -106,7 +107,7 @@ function drawWingsSilhouette(context: CanvasRenderingContext2D) {
   const paths = shapePaths();
   context.save();
   context.translate(50, 50);
-  context.scale(0.92, 0.92);
+  context.scale(0.72, 0.72);
   context.translate(-48, -36);
   context.fill(paths.wingLeft);
   context.fill(paths.wingRight);
@@ -133,9 +134,12 @@ function drawWordSilhouette(context: CanvasRenderingContext2D) {
   context.textAlign = "center";
   context.textBaseline = "middle";
   const width = context.measureText(WORDMARK).width;
-  const fit = Math.min(1, 88 / Math.max(width, 1));
+  const fit = Math.min(1, WORDMARK_WIDTH / Math.max(width, 1));
   context.translate(50, 52);
   context.scale(fit, 1.22);
+  context.lineJoin = "round";
+  context.lineWidth = 0.55;
+  context.strokeText(WORDMARK, 0, 0);
   context.fillText(WORDMARK, 0, 0);
   context.restore();
 }
@@ -148,8 +152,14 @@ export function drawShapeSilhouette(
   normalized(context, size, () => {
     context.fillStyle = "#fff";
     context.strokeStyle = "#fff";
-    if (id === "shield") context.fill(shapePaths().shield);
-    else if (id === "daggers") drawDaggersSilhouette(context);
+    if (id === "shield") {
+      context.save();
+      context.translate(50, 50);
+      context.scale(0.88, 0.88);
+      context.translate(-50, -50);
+      context.fill(shapePaths().shield);
+      context.restore();
+    } else if (id === "daggers") drawDaggersSilhouette(context);
     else if (id === "wings") drawWingsSilhouette(context);
     else if (id === "lock") drawLockSilhouette(context);
     else drawWordSilhouette(context);
@@ -255,7 +265,7 @@ export function drawMorphedMask(
   }
   const image = context.createImageData(size, size);
   const pixels = image.data;
-  const feather = 1.35;
+  const feather = Math.max(1.35, resolution * 0.007);
   for (let index = 0; index < from.distances.length; index += 1) {
     const distance =
       from.distances[index] * (1 - amount) + to.distances[index] * amount;
@@ -347,8 +357,8 @@ function paintShieldArt(context: CanvasRenderingContext2D) {
   body.addColorStop(1, "rgba(12,10,18,0.96)");
   context.fillStyle = body;
   context.fill(paths.shield);
-  context.lineWidth = 1.4;
-  context.strokeStyle = "rgba(226,230,234,0.86)";
+  context.lineWidth = 0.85;
+  context.strokeStyle = "rgba(226,230,234,0.82)";
   context.stroke(paths.shield);
 
   context.save();
@@ -360,8 +370,8 @@ function paintShieldArt(context: CanvasRenderingContext2D) {
   context.stroke(paths.shield);
   context.restore();
 
-  context.lineWidth = 1.1;
-  context.strokeStyle = "rgba(226,230,234,0.72)";
+  context.lineWidth = 0.9;
+  context.strokeStyle = "rgba(226,230,234,0.68)";
   context.beginPath();
   context.moveTo(50, 17);
   context.lineTo(50, 82);
@@ -399,8 +409,8 @@ function paintDaggersArt(context: CanvasRenderingContext2D) {
     metal.addColorStop(1, "rgba(18,15,24,0.95)");
     context.fillStyle = metal;
     context.fill(paths.dagger);
-    context.lineWidth = 1.3;
-    context.strokeStyle = "rgba(226,230,234,0.82)";
+    context.lineWidth = 1;
+    context.strokeStyle = "rgba(226,230,234,0.78)";
     context.stroke(paths.dagger);
     context.lineWidth = 0.75;
     context.strokeStyle = crimsonFirst ? "rgba(255,107,128,0.85)" : "rgba(155,127,245,0.8)";
@@ -416,7 +426,7 @@ function paintWingsArt(context: CanvasRenderingContext2D) {
   const paths = shapePaths();
   context.save();
   context.translate(50, 50);
-  context.scale(0.92, 0.92);
+  context.scale(0.72, 0.72);
   context.translate(-48, -36);
   const feathers = context.createLinearGradient(4, 7, 92, 69);
   feathers.addColorStop(0, "rgba(226,230,234,0.92)");
@@ -454,8 +464,8 @@ function paintLockArt(context: CanvasRenderingContext2D) {
   body.addColorStop(1, "rgba(8,7,12,0.98)");
   context.fillStyle = body;
   context.fill(paths.lockBody);
-  context.lineWidth = 1.4;
-  context.strokeStyle = "rgba(226,230,234,0.88)";
+  context.lineWidth = 0.85;
+  context.strokeStyle = "rgba(226,230,234,0.8)";
   context.stroke(paths.lockBody);
 
   context.strokeStyle = "rgba(155,127,245,0.78)";
@@ -491,13 +501,17 @@ function paintWordArt(context: CanvasRenderingContext2D) {
   context.textAlign = "center";
   context.textBaseline = "middle";
   const width = context.measureText(WORDMARK).width;
-  const fit = Math.min(1, 88 / Math.max(width, 1));
+  const fit = Math.min(1, WORDMARK_WIDTH / Math.max(width, 1));
   context.translate(50, 52);
   context.scale(fit, 1.22);
   context.fillStyle = "rgba(240,53,83,0.78)";
   context.fillText(WORDMARK, 1.1, 1.1);
   context.fillStyle = "rgba(139,111,239,0.66)";
   context.fillText(WORDMARK, -0.9, -0.7);
+  context.lineJoin = "round";
+  context.lineWidth = 0.55;
+  context.strokeStyle = "rgba(237,236,232,0.9)";
+  context.strokeText(WORDMARK, 0, 0);
   context.fillStyle = "rgba(237,236,232,0.98)";
   context.fillText(WORDMARK, 0, 0);
   context.restore();
@@ -510,8 +524,14 @@ function paintShapeArt(
 ) {
   normalized(context, size, () => {
     context.lineJoin = "round";
-    if (id === "shield") paintShieldArt(context);
-    else if (id === "daggers") paintDaggersArt(context);
+    if (id === "shield") {
+      context.save();
+      context.translate(50, 50);
+      context.scale(0.88, 0.88);
+      context.translate(-50, -50);
+      paintShieldArt(context);
+      context.restore();
+    } else if (id === "daggers") paintDaggersArt(context);
     else if (id === "wings") paintWingsArt(context);
     else if (id === "lock") paintLockArt(context);
     else paintWordArt(context);
