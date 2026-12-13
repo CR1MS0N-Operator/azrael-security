@@ -5,7 +5,7 @@ All notable changes to the CR1MS0N-Operator Red Team Portfolio project will be d
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased] - documentation synchronization through 2026-12-06
+## [Unreleased] - documentation synchronization through 2026-12-13
 
 > Historical entries below describe the release-time state when they were written. They are not a description of the current site; use `docs/ARCHITECTURE.md` and the other current maintainer docs for present behavior.
 
@@ -13,7 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Migrated security research into the site with build-time Markdown compilation, styled tables/figures, raw `.md` download routes, and `/research/publications.json`.
 - Added the crimson editorial redesign, cinematic five-second intro with a five-minute repeat-visit skip window, interactive globe, layer-based scroll narrative, redesigned project reel, and certificate presentation.
 - Added the Lant3rn project identity and redirects from the former ACLGuard route.
-- Added educational terminal coverage for lateral movement; the terminal registry currently has 20 implemented commands.
+- Added educational terminal coverage for lateral movement; the terminal registry currently has 21 registered command names.
 
 ### Changed
 - Upgraded the runtime/dependency baseline to Next.js 15.5.29, React 19.3.1, and Node 26.x.

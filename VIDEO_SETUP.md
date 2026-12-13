@@ -28,11 +28,11 @@ Poster/fallback imagery includes `public/images/hero-world-poster.jpg` and gradi
 
 ### Cinematic intro
 
-`CinematicIntro` uses `/videos/sunrise.mp4` and `/videos/sunrise`/`sunset` imagery in a five-second crimson intro sequence. It is skipped for reduced-motion users, fragment navigation, same-session visitors, and repeat visits within five minutes.
+`CinematicIntro` uses `/videos/sunrise.mp4` and `/videos/sunset.mp4` in a five-second crimson intro sequence. It is skipped for reduced-motion users, fragment navigation, same-session visitors, and repeat visits within five minutes.
 
-### Non-active legacy components
+### Removed legacy components
 
-`VideoSunriseSunset.tsx` and `SequentialIntro.tsx` remain in the component tree but are not part of the active homepage composition. Documentation and replacement work should target `CinematicIntro` and `HeroVideo`, not those legacy components.
+`SequentialIntro.tsx`, `HomepageVideoBackground.tsx`, and the inactive `SignatureHero`/`VideoSunriseSunset` tree have been removed from the repository. Documentation and replacement work should target `CinematicIntro` and `HeroVideo`.
 
 ## Replacing a video
 
@@ -74,4 +74,4 @@ After replacing media:
 
 ## Archival note
 
-`public/videos/README.md` and `public/videos/optimized/OPTIMIZATION-REPORT.md` contain older setup instructions written before the current assets were committed. Treat them as historical implementation notes unless they are updated alongside a future media replacement.
+`public/videos/README.md` and `public/videos/optimized/optimization-report.md` contain older setup instructions written before the current assets were committed. Treat them as historical implementation notes unless they are updated alongside a future media replacement.

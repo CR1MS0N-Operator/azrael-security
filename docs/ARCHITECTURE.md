@@ -97,7 +97,7 @@ TerminalSection
     └── Terminal
         ├── xterm.js + fit addon + web-links addon
         ├── CommandParser (unknown-command suggestions)
-        ├── CommandRegistry (20 registered commands)
+        ├── CommandRegistry (21 registered command names)
         ├── commands/index.ts (portfolio and system-style commands)
         ├── commands/attackSim.ts (5 educational simulations)
         ├── commands/easterEggs.ts
@@ -156,7 +156,7 @@ Vercel builds the same `npm run build` command. `npm run dev` and `npm run start
 
 ```text
 src/app/                 Routes, route handlers, and page-specific components
-src/components/          Shared and legacy UI components
+src/components/          Shared UI components
 src/components/Terminal/ xterm terminal implementation
 src/components/MitreMatrix/ ATT&CK matrix and static coverage data
 src/content/research/    Markdown sources and generated HTML
@@ -168,16 +168,14 @@ docs/archive/            Historical reports kept for context
 scripts/                 Video utility scripts
 ```
 
-Some files under `src/components/` are legacy and not reachable from the active route tree. When documenting user-facing behavior, verify actual route composition rather than assuming every component file is live.
-
 ## Current build snapshot
 
-A production build on 2026-12-06 completed successfully with Next.js 15.5.29:
+A production build on 2026-12-13 completed successfully with Next.js 15.5.29:
 
 - 19 generated routes
 - shared first-load JavaScript: **103 kB**
 - homepage: **15.2 kB route / 163 kB first load**
-- middleware: **34.5 kB**
+- middleware: **34.4 kB**
 - most routes marked dynamic (`ƒ`) because of nonce middleware
 
 These numbers are a snapshot, not a permanent budget. Recheck `npm run build` after dependency or layout changes.

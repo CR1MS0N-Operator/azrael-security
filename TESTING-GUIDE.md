@@ -57,7 +57,7 @@ The navigation should contain Research, Projects, About, Contact, and the Index 
 8. Press ArrowUp/ArrowDown; history should move through entered commands.
 9. Press Escape; keyboard focus should leave xterm and land on the site continuation link.
 
-Expected registry size is 20 commands. `telnet` and `man` should produce unknown-command handling because they are not implemented.
+Expected registry size is 21 command names. `telnet` and `man` should produce unknown-command handling because they are not implemented.
 
 ## 4. MITRE matrix test
 
@@ -136,7 +136,7 @@ Do not paste real contact data, tokens, or private report content into public te
 
 The README screenshots under `public/screenshots/` should match current UI:
 
-- `homepage-terminal.png`: crimson terminal section, guest prompt, 20-command help output
+- `homepage-terminal.png`: crimson terminal section, guest prompt, 21-command help output
 - `mitre-matrix.png`: 5/5/0/100% matrix summary
 - `mitre-technique-detail.png`: T1087.002 modal with Lant3rn coverage
 

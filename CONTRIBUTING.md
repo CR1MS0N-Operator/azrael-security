@@ -45,7 +45,7 @@ For documentation/screenshot changes, also inspect the rendered page locally whe
 
 ```text
 src/app/                 App Router routes and route-specific components
-src/components/          Shared UI components plus some legacy unused components
+src/components/          Shared UI components
 src/components/Terminal/ xterm terminal implementation
 src/components/MitreMatrix/ ATT&CK coverage matrix
 src/content/research/    Markdown sources and generated HTML
@@ -56,7 +56,7 @@ docs/                    Maintainer documentation
 scripts/                 Utility scripts (not part of the Next runtime)
 ```
 
-Before documenting or editing behavior, verify that a component is actually reached from the active route tree. Some legacy components remain in the repository but are not live.
+Before documenting or editing behavior, verify that a component is actually reached from the active route tree rather than assuming every file is live.
 
 ## Coding conventions
 

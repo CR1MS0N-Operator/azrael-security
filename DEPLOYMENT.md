@@ -97,4 +97,4 @@ They total about 4.5 MiB at repository precision, not the older documented 9.7 M
 
 ## Scope caution
 
-This repository contains some legacy components and utility scripts that are not part of the active route tree or assume old local paths. Do not treat the presence of a file as evidence that it is deployed behavior. Validate user-facing behavior against `src/app/` composition and the deployed site.
+Utility scripts in `scripts/` are operator helpers rather than deployed application code, and some assume old local paths. Do not treat the presence of a file as evidence that it is deployed behavior. Validate user-facing behavior against `src/app/` composition and the deployed site.

@@ -16,7 +16,7 @@ The interactive terminal on the homepage is a browser-only xterm.js simulation. 
 
 ## Command registry
 
-There are exactly **20 registered commands**.
+There are exactly **21 registered command names** (`neofetch` is an alias for `fastfetch`).
 
 | Command | Arguments / examples | Behavior |
 |---|---|---|
@@ -30,8 +30,8 @@ There are exactly **20 registered commands**.
 | `pwd` | none | Prints the simulated working directory. |
 | `clear` | none | Clears the terminal. |
 | `fastfetch` | none | Prints an Azrael-themed system-information panel. |
-| `neofetch` | none | Alias-style system-information output. |
-| `history` | none | Prints commands entered during the terminal session. |
+| `neofetch` | none | Alias for `fastfetch`. |
+| `history` | none | Prints the professional research-journey milestones. |
 | `ps` | none | Displays projects as simulated running processes. |
 | `attack-sim` | list or one technique | Runs a console-only attack simulation. See below. |
 | `grep` | `grep <term>` | Searches curated portfolio content and prints file-style matches. |
