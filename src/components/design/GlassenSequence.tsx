@@ -18,7 +18,8 @@ import {
   type ShapeDistanceField,
 } from "@/lib/glassShapes";
 
-const SHAPE_RESOLUTION = 384;
+const KEY_SHAPE_RESOLUTION = 384;
+const MORPH_SHAPE_RESOLUTION = 192;
 const SOURCE_RESOLUTION = 768;
 const MORPH_STEPS = 10;
 const MORPH_INTERVAL = 88;
@@ -26,6 +27,16 @@ const SHAPE_HOLD = 2600;
 
 function smooth(value: number) {
   return value * value * (3 - 2 * value);
+}
+
+function yieldToBrowser() {
+  return new Promise<void>((resolve) => {
+    if (typeof window.requestIdleCallback === "function") {
+      window.requestIdleCallback(() => resolve(), { timeout: 40 });
+    } else {
+      window.setTimeout(resolve, 0);
+    }
+  });
 }
 
 export default function GlassenSequence() {
@@ -113,11 +124,15 @@ export default function GlassenSequence() {
       return;
     }
 
-    const maskCanvas = document.createElement("canvas");
-    maskCanvas.width = SHAPE_RESOLUTION;
-    maskCanvas.height = SHAPE_RESOLUTION;
-    const maskContext = maskCanvas.getContext("2d");
-    if (!maskContext) {
+    const endpointMaskCanvas = document.createElement("canvas");
+    endpointMaskCanvas.width = KEY_SHAPE_RESOLUTION;
+    endpointMaskCanvas.height = KEY_SHAPE_RESOLUTION;
+    const endpointMaskContext = endpointMaskCanvas.getContext("2d");
+    const morphMaskCanvas = document.createElement("canvas");
+    morphMaskCanvas.width = MORPH_SHAPE_RESOLUTION;
+    morphMaskCanvas.height = MORPH_SHAPE_RESOLUTION;
+    const morphMaskContext = morphMaskCanvas.getContext("2d");
+    if (!endpointMaskContext || !morphMaskContext) {
       rootElement.dataset.glassen = "fallback";
       return;
     }
@@ -137,15 +152,28 @@ export default function GlassenSequence() {
       const fromField = fields.get(from);
       const toField = fields.get(to);
       if (fromField && toField) {
+        let maskCanvas = endpointMaskCanvas;
         if (amount <= 0 || amount >= 1 || from === to) {
-          maskContext.clearRect(0, 0, SHAPE_RESOLUTION, SHAPE_RESOLUTION);
+          endpointMaskContext.clearRect(
+            0,
+            0,
+            KEY_SHAPE_RESOLUTION,
+            KEY_SHAPE_RESOLUTION,
+          );
           drawShapeSilhouette(
-            maskContext,
-            SHAPE_RESOLUTION,
+            endpointMaskContext,
+            KEY_SHAPE_RESOLUTION,
             amount >= 1 ? to : from,
           );
         } else {
-          drawMorphedMask(maskContext, SHAPE_RESOLUTION, fromField, toField, amount);
+          maskCanvas = morphMaskCanvas;
+          drawMorphedMask(
+            morphMaskContext,
+            MORPH_SHAPE_RESOLUTION,
+            fromField,
+            toField,
+            amount,
+          );
         }
         sourceContext.save();
         sourceContext.setTransform(1, 0, 0, 1, 0, 0);
@@ -211,7 +239,9 @@ export default function GlassenSequence() {
         if (disposed) return;
 
         for (const id of GLASS_SHAPE_ORDER) {
-          fields.set(id, createShapeDistanceField(id, SHAPE_RESOLUTION));
+          fields.set(id, createShapeDistanceField(id, MORPH_SHAPE_RESOLUTION));
+          await yieldToBrowser();
+          if (disposed) return;
         }
         paintSource("shield", "shield", 0);
 
@@ -219,7 +249,7 @@ export default function GlassenSequence() {
           createdShapes.add(shape);
           return shape;
         };
-        const createMorphShape = (
+        const createMorphShape = async (
           from: GlassShapeId,
           to: GlassShapeId,
           amount: number,
@@ -229,52 +259,66 @@ export default function GlassenSequence() {
           if (!fromField || !toField) {
             throw new Error("A glass shape distance field is missing.");
           }
-          return createMaskShape({
-            resolution: SHAPE_RESOLUTION,
+          await yieldToBrowser();
+          const shape = await createMaskShape({
+            resolution: MORPH_SHAPE_RESOLUTION,
             draw(context, size) {
               drawMorphedMask(context, size, fromField, toField, amount);
             },
           });
+          if (disposed) {
+            shape.destroy();
+            throw new Error("Glassen hero was disposed during shape creation.");
+          }
+          return track(shape);
         };
 
-        const keyShapes: GlassShape[] = [];
-        for (const id of GLASS_SHAPE_ORDER) {
-          keyShapes.push(
-            track(
-              await createMaskShape({
-                resolution: SHAPE_RESOLUTION,
-                draw(context, size) {
-                  drawShapeSilhouette(context, size, id);
-                },
-              }),
-            ),
-          );
-          if (disposed) return;
-        }
+        const keyShapes = new Map<GlassShapeId, GlassShape>();
+        const createKeyShape = async (id: GlassShapeId) => {
+          const cached = keyShapes.get(id);
+          if (cached) return cached;
+          await yieldToBrowser();
+          const shape = await createMaskShape({
+            resolution: KEY_SHAPE_RESOLUTION,
+            draw(context, size) {
+              drawShapeSilhouette(context, size, id);
+            },
+          });
+          if (disposed) {
+            shape.destroy();
+            throw new Error("Glassen hero was disposed during shape creation.");
+          }
+          keyShapes.set(id, track(shape));
+          return shape;
+        };
 
+        const transitionCache = new Map<string, GlassShape[]>();
+        const transitionKey = (fromIndex: number, toIndex: number) =>
+          `${fromIndex}:${toIndex}`;
         const buildTransition = async (fromIndex: number, toIndex: number) => {
+          const key = transitionKey(fromIndex, toIndex);
+          const cached = transitionCache.get(key);
+          if (cached) return cached;
+
           const frames: GlassShape[] = [];
           const from = GLASS_SHAPE_ORDER[fromIndex];
           const to = GLASS_SHAPE_ORDER[toIndex];
           for (let step = 1; step < MORPH_STEPS; step += 1) {
-            frames.push(
-              track(
-                await createMorphShape(from, to, smooth(step / MORPH_STEPS)),
-              ),
-            );
-            await new Promise<void>((resolve) => {
-              window.setTimeout(resolve, 0);
-            });
+            frames.push(await createMorphShape(from, to, smooth(step / MORPH_STEPS)));
             if (disposed) return frames;
           }
-          frames.push(keyShapes[toIndex]);
+          frames.push(await createKeyShape(to));
+          transitionCache.set(key, frames);
           return frames;
         };
 
         const discardIntermediates = (frames: GlassShape[]) => {
-          for (const shape of frames.slice(0, -1)) {
-            shape.destroy();
-            createdShapes.delete(shape);
+          const endpoints = new Set(keyShapes.values());
+          for (const shape of frames) {
+            if (!endpoints.has(shape)) {
+              shape.destroy();
+              createdShapes.delete(shape);
+            }
           }
         };
 
@@ -297,7 +341,7 @@ export default function GlassenSequence() {
             });
         };
 
-        transitionFrames = await buildTransition(0, 1);
+        const initialShape = await createKeyShape("shield");
         if (disposed) return;
 
         const nextSurface = await createGlassSurface(surfaceGL, {
@@ -315,7 +359,7 @@ export default function GlassenSequence() {
           interactive: false,
           refraction: 36,
           shadow: 0,
-          shape: keyShapes[0],
+          shape: initialShape,
           source,
         });
 
@@ -336,10 +380,8 @@ export default function GlassenSequence() {
           morphStep += 1;
 
           if (morphStep >= transitionFrames.length) {
-            const finished = transitionFrames;
             transitionFrames = [];
             morphStep = 0;
-            discardIntermediates(finished);
             currentIndex = nextIndex;
             nextIndex = (nextIndex + 1) % GLASS_SHAPE_ORDER.length;
             rootElement.dataset.shape = GLASS_SHAPE_ORDER[currentIndex];
@@ -354,9 +396,12 @@ export default function GlassenSequence() {
         rootElement.dataset.shape = "shield";
         surface.classList.add("glassen-active");
         rootElement.classList.add("glassen-active");
+        prepareTransition();
         shapeTimer = window.setTimeout(advanceShape, SHAPE_HOLD);
       } catch (error) {
-        console.warn("Glassen hero unavailable; using the canvas fallback:", error);
+        if (!disposed) {
+          console.warn("Glassen hero unavailable; using the canvas fallback:", error);
+        }
         destroyGlass();
       }
     };

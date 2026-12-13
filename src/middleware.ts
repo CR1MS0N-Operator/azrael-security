@@ -8,8 +8,10 @@ export function middleware(request: NextRequest) {
   // gtag.js) load their own dependencies without a host allowlist.
   const csp = [
     "default-src 'self'",
-    // Glassen's optics core is WASM; wasm-unsafe-eval permits compilation without JS eval.
-    `script-src 'self' 'nonce-${nonce}' 'strict-dynamic' 'wasm-unsafe-eval' https://www.googletagmanager.com`,
+    // Glassen's optics core is WASM; only the homepage hero needs to compile it.
+    `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'${
+      request.nextUrl.pathname === '/' ? " 'wasm-unsafe-eval'" : ''
+    } https://www.googletagmanager.com`,
     // React/Next inject inline styles; nonce-per-style is impractical, kept scoped.
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data: https:",

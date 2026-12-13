@@ -635,6 +635,37 @@ function paintShapeArt(
   });
 }
 
+const paintedLayerCache = new Map<string, HTMLCanvasElement>();
+
+function paintedLayer(
+  key: string,
+  size: number,
+  paint: (context: CanvasRenderingContext2D) => void,
+) {
+  const cacheKey = `${size}:${key}`;
+  const cached = paintedLayerCache.get(cacheKey);
+  if (cached) return cached;
+
+  const canvas = document.createElement("canvas");
+  canvas.width = size;
+  canvas.height = size;
+  const context = canvas.getContext("2d");
+  if (!context) throw new Error("Canvas 2D is unavailable for glass artwork.");
+  paint(context);
+  paintedLayerCache.set(cacheKey, canvas);
+  return canvas;
+}
+
+function backdropLayer(size: number) {
+  return paintedLayer("backdrop", size, (context) => paintBackdrop(context, size));
+}
+
+function shapeArtLayer(size: number, id: GlassShapeId) {
+  return paintedLayer(`shape:${id}`, size, (context) => {
+    paintShapeArt(context, size, id);
+  });
+}
+
 export function paintSequenceSource(
   context: CanvasRenderingContext2D,
   size: number,
@@ -645,19 +676,19 @@ export function paintSequenceSource(
   context.save();
   context.setTransform(1, 0, 0, 1, 0, 0);
   context.clearRect(0, 0, size, size);
-  paintBackdrop(context, size);
+  context.drawImage(backdropLayer(size), 0, 0);
   if (amount <= 0 || from === to) {
-    paintShapeArt(context, size, from);
+    context.drawImage(shapeArtLayer(size, from), 0, 0);
   } else if (amount >= 1) {
-    paintShapeArt(context, size, to);
+    context.drawImage(shapeArtLayer(size, to), 0, 0);
   } else {
     context.save();
     context.globalAlpha = 1 - amount;
-    paintShapeArt(context, size, from);
+    context.drawImage(shapeArtLayer(size, from), 0, 0);
     context.restore();
     context.save();
     context.globalAlpha = amount;
-    paintShapeArt(context, size, to);
+    context.drawImage(shapeArtLayer(size, to), 0, 0);
     context.restore();
   }
 
