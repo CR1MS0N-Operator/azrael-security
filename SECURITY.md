@@ -31,7 +31,7 @@ script-src 'self' 'nonce-<random>' 'strict-dynamic' https://www.googletagmanager
 style-src 'self' 'unsafe-inline';
 img-src 'self' data: https:;
 font-src 'self';
-connect-src 'self' https://api.github.com https://formspree.io https://www.google-analytics.com;
+connect-src 'self' https://formspree.io https://www.google-analytics.com;
 media-src 'self';
 base-uri 'none';
 frame-ancestors 'none';
@@ -45,7 +45,6 @@ Important details:
 - The nonce is generated with `crypto.getRandomValues` on every matched request.
 - `script-src` does **not** include `unsafe-inline` or `unsafe-eval`.
 - `unsafe-inline` remains in `style-src` because Next/React runtime styling uses inline styles.
-- `https://api.github.com` is still present in `connect-src`, but the active site does not currently make a GitHub API call. It is legacy compatibility rather than a functioning integration.
 - The middleware skips `_next/static`, `_next/image`, favicon requests, and prefetch requests.
 
 ### Other headers

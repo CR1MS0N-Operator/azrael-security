@@ -45,8 +45,6 @@ graph TD
     Assets --> Videos[Videos, images, certificates, fonts]
 ```
 
-`connect-src` still contains `https://api.github.com`, but there is currently no active GitHub-stats component or client-side GitHub API caller. Treat that allowance as legacy compatibility, not as a live data dependency.
-
 ## Route map
 
 ```text
