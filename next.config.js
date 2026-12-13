@@ -10,6 +10,7 @@
   const remarkParse = require('remark-parse');
   const remarkGfm = require('remark-gfm');
   const remarkRehype = require('remark-rehype');
+  const rehypeSanitize = require('rehype-sanitize');
   const rehypeStringify = require('rehype-stringify');
 
   const researchDocs = [
@@ -21,6 +22,7 @@
     .use(remarkParse.default || remarkParse)
     .use(remarkGfm.default || remarkGfm)
     .use(remarkRehype.default || remarkRehype)
+    .use(rehypeSanitize.default || rehypeSanitize)
     .use(rehypeStringify.default || rehypeStringify);
 
   for (const [name] of researchDocs) {
