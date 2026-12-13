@@ -1,4 +1,4 @@
-export interface PortfolioContent {
+interface PortfolioContent {
   file: string;
   line: number;
   content: string;

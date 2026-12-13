@@ -48,7 +48,7 @@ function wrapText(text: string, maxWidth: number = TERMINAL_CONFIG.WIDTH): strin
   return lines;
 }
 
-export interface TourStep {
+interface TourStep {
   type: 'narrative' | 'command' | 'choice' | 'complete';
   narrative?: string;
   command?: string;
