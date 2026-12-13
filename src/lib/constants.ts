@@ -9,13 +9,11 @@
 export const TERMINAL_CONFIG = {
   WIDTH: 75,
   TYPEWRITER_DELAY: 50,
-  PROMPT_DELAY: 100,
 } as const
 
 // Tour Mode Configuration
 export const TOUR_CONFIG = {
   STEP_DELAY: 500,
-  TOTAL_STEPS: 9,
   TYPEWRITER_SPEED: 30,
 } as const
 

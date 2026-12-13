@@ -13,7 +13,6 @@ const colors = {
   white: '\x1b[1;37m',
   magenta: '\x1b[1;35m',
   cyan: '\x1b[1;36m',
-  red: '\x1b[1;35m', // mapped to brand purple
   blue: '\x1b[1;37m', // mapped to accent white
 };
 

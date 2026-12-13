@@ -8,8 +8,6 @@ const colors = {
   red: '\x1b[1;35m',
   green: '\x1b[1;32m',
   yellow: '\x1b[1;33m',
-  blue: '\x1b[1;37m',
-  magenta: '\x1b[1;35m',
   cyan: '\x1b[1;36m',
   white: '\x1b[1;37m',
 };
