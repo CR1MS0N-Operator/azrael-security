@@ -4,14 +4,14 @@ This document records the current performance shape of the Azrael Security portf
 
 ## Current build snapshot
 
-Measured locally on 2026-12-06 with Next.js 15.5.29 and Node 26:
+Measured locally on 2026-12-13 with Next.js 15.5.29 and Node 26:
 
 - production build: passing
 - generated routes: 19
 - shared first-load JavaScript: **103 kB**
 - homepage route JavaScript: **15.2 kB**
 - homepage first-load JavaScript: **163 kB**
-- middleware: **34.5 kB**
+- middleware: **34.4 kB**
 - only `/research/publications.json` is statically generated in the build table; nonce middleware causes most HTML routes to be server-rendered on demand
 
 These are diagnostic numbers from `next build`, not Lighthouse scores. Re-measure after dependency, layout, font, media, or middleware changes.
@@ -77,7 +77,7 @@ If a change exceeds a trigger, measure and explain the tradeoff. These triggers 
 - Do not remove the nonce CSP merely to recover static HTML generation without a security decision.
 - Do not replace xterm.js with a custom terminal unless behavior, accessibility, and maintenance cost are measured.
 - Do not strip reduced-motion handling as a performance optimization.
-- Do not optimize legacy inactive components as if they affect the production bundle; first verify whether they are imported by the active route tree.
+- Do not optimize inactive files as if they affect the production bundle; first verify whether they are imported by the active route tree.
 - Do not cite Lighthouse CI as an implemented control; it is not currently configured in this repository.
 
 ## Measuring changes
