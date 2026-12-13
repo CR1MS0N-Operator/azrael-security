@@ -1,6 +1,6 @@
 import { portfolioContent } from '../data/portfolioContent';
 
-export interface SearchResult {
+interface SearchResult {
   file: string;
   line: number;
   content: string;

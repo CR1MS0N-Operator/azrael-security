@@ -1,4 +1,4 @@
-export interface TypewriterOptions {
+interface TypewriterOptions {
   speed?: number; // ms per character
   onComplete?: () => void;
   onInterrupt?: () => void;
