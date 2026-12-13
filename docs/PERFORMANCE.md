@@ -9,9 +9,9 @@ Measured locally on 2026-12-13 with Next.js 15.5.29 and Node 26:
 - production build: passing
 - generated routes: 19
 - shared first-load JavaScript: **103 kB**
-- homepage route JavaScript: **15.2 kB**
-- homepage first-load JavaScript: **163 kB**
-- middleware: **34.4 kB**
+- homepage route JavaScript: **20.3 kB**
+- homepage first-load JavaScript: **164 kB**
+- middleware: **34.5 kB**
 - only `/research/publications.json` is statically generated in the build table; nonce middleware causes most HTML routes to be server-rendered on demand
 
 These are diagnostic numbers from `next build`, not Lighthouse scores. Re-measure after dependency, layout, font, media, or middleware changes.
@@ -33,7 +33,7 @@ The active primary set totals about **4.5 MiB**. This corrects the older 9.7 MB 
 ### Rendering and JavaScript
 
 - App Router routes use React Server Components where browser state is not required.
-- Client interactivity is concentrated in the intro, scroll scenes, globe, terminal, MITRE modal, contact form, analytics loader, and carousels.
+- Client interactivity is concentrated in the intro, scroll scenes, Glassen hero sequence, terminal, MITRE modal, contact form, analytics loader, and carousels.
 - xterm.js is imported dynamically with server-side rendering disabled, keeping the terminal implementation out of the initial server-rendered HTML path.
 - Framer Motion is already in the client bundle where used; adding additional animation libraries should be justified.
 - The CSP nonce middleware intentionally trades static HTML generation for stronger script policy on most routes.
@@ -50,6 +50,11 @@ The active primary set totals about **4.5 MiB**. This corrects the older 9.7 MB 
 - Homepage world playback is deferred until intro completion.
 - Playback pauses or is avoided for hidden/offscreen/error/reduced-motion states as implemented.
 - Fallback poster/gradient rendering prevents a failed video from blocking content.
+
+### Glass hero assets
+
+- `next.config.js` copies Glassen's roughly 46 KiB `goo_core_bg.wasm` optics core into `public/glassen/` while the config loads.
+- The component performs its capability checks in the browser after hydration. Browsers without WebGL2 do not initialize the WebGL glass surface; reduced-motion visitors receive the static canvas fallback as the visual path. When the enhanced sequence is used, the browser dynamically imports `glassen` and fetches the copied WASM core during hero initialization.
 
 ### Research content
 

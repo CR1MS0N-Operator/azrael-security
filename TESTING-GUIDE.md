@@ -22,20 +22,20 @@ A successful build is the required baseline. Do not run `npm run lint` as a sile
 2. The cinematic intro should play for about five seconds: crimson AZRAEL/SECURITY type, sunrise/sunset imagery, and the wing mark docking into the header.
 3. **Skip intro** and Escape should both end it immediately.
 4. After completion, the world backdrop video may begin; it is muted and should not overlap the footer.
-5. The hero should expose the interactive globe. Dragging rotates it; selecting markers navigates to Research, Projects, About, or Contact.
+5. The hero should show the Glassen/WebGL2 morphing glass emblem sequence cycling through a shield, crossed daggers, Azrael wings, a cyber lock, and the CR1MS0N wordmark. When WebGL2 is available and reduced motion is off, loading `/` should fetch `/glassen/goo_core_bg.wasm`.
 
 ### Repeat and reduced-motion behavior
 
 - Reload within the same session: the intro should be skipped.
 - Reload in a new session but within five minutes: `localStorage.introLastSeen` should skip it.
-- Emulate `prefers-reduced-motion: reduce`: intro and enhanced scroll scenes should not force animation.
+- Emulate `prefers-reduced-motion: reduce`: intro and enhanced scroll scenes should not force animation, and the hero should render the static shield/CR1MS0N canvas fallback rather than the morphing Glassen sequence.
 - Narrow and short desktop windows should use normal document flow. The enhanced pinned/horizontal scenes require at least 1024x900, a fine pointer, and no reduced-motion preference.
 
 ### Homepage sections
 
 Confirm this order and content:
 
-1. Hero / world backdrop
+1. Hero / world backdrop and glass-emblem sequence
 2. LayerDive layer narrative
 3. Project reel
 4. Research rows
@@ -127,7 +127,8 @@ In browser developer tools or with `curl -I`, verify:
 
 - a `Content-Security-Policy` response header exists on HTML routes
 - the script nonce changes between requests
-- `script-src` does not contain `unsafe-inline` or `unsafe-eval`
+- `/` includes `'wasm-unsafe-eval'` in `script-src` for the Glassen WebAssembly core; non-homepage HTML routes such as `/projects` omit it
+- `script-src` does not contain the exact `'unsafe-inline'` or `'unsafe-eval'` keywords on any route
 - `base-uri 'none'`, `frame-ancestors 'none'`, `object-src 'none'`, and a Formspree-scoped `form-action` are present
 - XFO, nosniff, referrer-policy, and permissions-policy headers are present
 - `secscan scan .` exits 0 with no unsuppressed findings

@@ -65,7 +65,7 @@ Before documenting or editing behavior, verify that a component is actually reac
 - Tailwind CSS for styling, following the existing custom utility patterns in `globals.css`; prefer `brand-*` palette tokens and matching CSS variables over new hard-coded hex values.
 - Keep dependencies minimal and justified.
 - Prefer editing existing components/docs over creating parallel implementations.
-- Do not weaken the nonce CSP or introduce `unsafe-eval`/broad script allowances.
+- Do not weaken the nonce CSP, broaden the homepage-only `'wasm-unsafe-eval'` allowance, or introduce `unsafe-eval`/broad script allowances.
 - Keep the terminal simulation isolated in the browser; never turn it into a real shell or network control surface.
 - Use RFC 5737 documentation IP addresses in examples.
 
