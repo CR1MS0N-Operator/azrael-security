@@ -5,27 +5,20 @@ export interface SearchResult {
   line: number;
   content: string;
   category: string;
-  matchCount: number;
 }
 
 export function searchPortfolioContent(term: string): SearchResult[] {
   const searchTerm = term.toLowerCase();
   const results: SearchResult[] = [];
-  const fileMatches = new Map<string, number>();
 
   // Search through all portfolio content
   portfolioContent.forEach(item => {
     if (item.content.toLowerCase().includes(searchTerm)) {
-      const file = item.file;
-      const existingMatch = fileMatches.get(file) || 0;
-      fileMatches.set(file, existingMatch + 1);
-
       results.push({
         file: item.file,
         line: item.line,
         content: item.content,
-        category: item.category,
-        matchCount: fileMatches.get(file) || 1
+        category: item.category
       });
     }
   });

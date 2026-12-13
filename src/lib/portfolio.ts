@@ -49,7 +49,6 @@ export const research = [
   {
     title: "Container boundaries are only as strong as their assumptions.",
     category: "CONTAINER SECURITY",
-    label: "Container Boundary Research",
     description:
       "Tracing OCI hook isolation failures through the NVIDIA Container Toolkit vulnerability chain: CVE-2024-0132, CVE-2025-23359, and CVE-2025-23266.",
     href: "/research/container-boundaries",
@@ -59,7 +58,6 @@ export const research = [
   {
     title: "Follow the permissions. Find the attack path.",
     category: "IDENTITY SECURITY",
-    label: "Active Directory Attack Paths",
     description:
       "Privilege escalation, permission misconfigurations, and the defensive controls that break the chain.",
     href: "/research/ad-attack-paths",
@@ -69,7 +67,6 @@ export const research = [
   {
     title: "A stripped binary. A traceable explanation.",
     category: "REVERSE ENGINEERING",
-    label: "StackSmash re-2",
     description:
       "Static and dynamic analysis of a stripped 64-bit ELF validator, with validation evidence and defensive notes.",
     href: "/research/stacksmash-re-2",
@@ -79,7 +76,6 @@ export const research = [
   {
     title: "Where abstractions meet the kernel.",
     category: "LOW-LEVEL RESEARCH",
-    label: "Kernel Exploitation",
     description:
       "Kernel vulnerability classes, exploitation primitives, and the mitigations that shape the attack surface.",
     href: "/research/kernel-exploitation",
