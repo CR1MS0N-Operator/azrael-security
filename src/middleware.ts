@@ -13,7 +13,7 @@ export function middleware(request: NextRequest) {
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data: https:",
     "font-src 'self'",
-    "connect-src 'self' https://api.github.com https://formspree.io https://www.google-analytics.com",
+    "connect-src 'self' https://formspree.io https://www.google-analytics.com",
     "media-src 'self'",
   ].join('; ')
 

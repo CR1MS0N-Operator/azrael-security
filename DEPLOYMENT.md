@@ -23,7 +23,6 @@ Copy `.env.example` to `.env.local` for local development or configure the same 
 | `NEXT_PUBLIC_FORMSPREE_ID` | Optional | Selects the Formspree form endpoint. A fallback endpoint is compiled in when absent. |
 | `NEXT_PUBLIC_GA_ID` | Optional | Enables Google Analytics scripts. Omit it to disable analytics. |
 | `NEXT_PUBLIC_BASE_URL` | Optional | Overrides the canonical metadata base URL. |
-| `NEXT_PUBLIC_GITHUB_USERNAME` | No active use | Legacy environment example; current active components do not call the GitHub API. |
 
 The site builds with none of these variables set. Configure them before treating form delivery, analytics, or canonical-domain behavior as production-verified.
 
