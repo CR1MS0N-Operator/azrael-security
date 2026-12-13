@@ -203,10 +203,6 @@ export class TourMode {
     this.callbacks.onSkip();
   }
 
-  public isRunning(): boolean {
-    return this.isActive;
-  }
-
   public getCurrentStep(): number {
     return this.currentStep + 1;
   }
