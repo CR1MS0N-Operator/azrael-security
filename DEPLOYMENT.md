@@ -42,7 +42,7 @@ The research compiler runs while `next.config.js` loads. A Markdown compilation 
 Pull requests and pushes are covered by these workflows:
 
 - **Build:** Node 26, `npm ci --no-audit --no-fund`, `npm run build`
-- **Security:** Node 20, `npm ci`, `npm audit --audit-level=high`
+- **Security:** estate `secscan`; Node 26, `npm ci`, `npm audit --audit-level=high`
 - **Commitlint:** shared conventional-commit validation
 
 A green build is the primary portability check for documentation/content work because there is no unit-test suite in this repository.

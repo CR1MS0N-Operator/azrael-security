@@ -7,6 +7,9 @@
 # inside it do not start with a dot.
 !/.github/
 
+# Secscan policy must be tracked even though it lives in a dot-directory.
+!/.security/
+
 # Node.js
 node_modules/
 npm-debug.log*

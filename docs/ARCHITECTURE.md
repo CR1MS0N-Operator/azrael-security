@@ -10,7 +10,7 @@ This document describes the current Azrael Security portfolio site as it exists 
 - **Terminal:** xterm.js 5.5, loaded only in the browser
 - **Research content:** Markdown compiled to HTML while `next.config.js` loads
 - **Deployment:** Vercel
-- **CI:** GitHub Actions build, npm audit, and conventional-commit checks
+- **CI:** GitHub Actions build, npm audit, secscan, and conventional-commit checks
 
 The visual system uses centralized brand tokens: `brand.crimson`,
 `brand.purple`, `brand.forest`, and `brand.platinum` scales in
@@ -129,14 +129,16 @@ graph LR
     Catalog[src/data/research/publications.json] --> JSONRoute[/research/publications.json]
 ```
 
-The compiler is intentionally part of `next.config.js` so every Next command regenerates the HTML and a compilation failure fails the build. Lone image paragraphs become figures with captions; tables receive keyboard-focusable horizontal scroll wrappers. The compiled HTML is trusted build output and is inserted with `dangerouslySetInnerHTML`; user-supplied HTML is not accepted through this path.
+The compiler is intentionally part of `next.config.js` so every Next command regenerates the HTML and a compilation failure fails the build. Lone image paragraphs become figures with captions; tables receive keyboard-focusable horizontal scroll wrappers. The compiled HTML is sanitized with `rehype-sanitize` before stringification and is inserted with `dangerouslySetInnerHTML`; user-supplied HTML is not accepted through this path.
 
 ## Security architecture
 
 - Static security headers are configured in `next.config.js`.
-- A nonce-based Content Security Policy is created per request in `src/middleware.ts`.
+- A nonce-based Content Security Policy is created per request in `src/middleware.ts`; see `SECURITY.md` and `docs/THREAT-MODEL.md` for the exact policy and invariants.
 - `script-src` uses a nonce plus `strict-dynamic`; it does not use `unsafe-inline` or `unsafe-eval`.
 - Inline styles remain allowed because React/Next inject inline styles.
+- `base-uri`, framing, form actions, plugins, images, and outbound fetch/connect destinations are restricted by CSP.
+- Build-generated research HTML is sanitized before rendering.
 - The contact form posts directly to Formspree as `FormData` and uses the configured or fallback endpoint.
 - Google Analytics is emitted only when `NEXT_PUBLIC_GA_ID` is set.
 - There is no server-side database, session system, authentication layer, or privileged backend API in this repository.
@@ -146,7 +148,7 @@ The compiler is intentionally part of `next.config.js` so every Next command reg
 ```text
 push / pull request
 ├── commitlint workflow
-├── security workflow: npm ci + npm audit --audit-level=high
+├── security workflow: secscan + npm ci + npm audit --audit-level=high
 └── build workflow: Node 26 + npm ci + npm run build
 ```
 

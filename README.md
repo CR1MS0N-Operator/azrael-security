@@ -108,7 +108,8 @@ The site deploys to **Vercel**. See [deployment guidance](DEPLOYMENT.md) for set
 - **[Performance](docs/PERFORMANCE.md)** — optimization strategy and budgets.
 - **[Lessons learned](docs/LESSONS-LEARNED.md)** — engineering notes and tradeoffs.
 - **[Contributing](CONTRIBUTING.md)** — development and review workflow.
-- **[Security policy](SECURITY.md)** — vulnerability reporting guidance.
+- **[Security policy](SECURITY.md)** — vulnerability reporting, controls, and secscan usage.
+- **[Threat model](docs/THREAT-MODEL.md)** — trust boundaries, assets, attacker profiles, and security invariants.
 - **[Changelog](CHANGELOG.md)** — release history.
 
 Built with [Next.js](https://nextjs.org/), [Tailwind CSS](https://tailwindcss.com/), [xterm.js](https://xtermjs.org/), and [Framer Motion](https://www.framer.com/motion/). Technique references use [MITRE ATT&CK](https://attack.mitre.org/).

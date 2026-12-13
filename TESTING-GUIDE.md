@@ -128,7 +128,9 @@ In browser developer tools or with `curl -I`, verify:
 - a `Content-Security-Policy` response header exists on HTML routes
 - the script nonce changes between requests
 - `script-src` does not contain `unsafe-inline` or `unsafe-eval`
+- `base-uri 'none'`, `frame-ancestors 'none'`, `object-src 'none'`, and a Formspree-scoped `form-action` are present
 - XFO, nosniff, referrer-policy, and permissions-policy headers are present
+- `secscan scan .` exits 0 with no unsuppressed findings
 
 Do not paste real contact data, tokens, or private report content into public test artifacts.
 

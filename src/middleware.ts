@@ -14,10 +14,15 @@ export function middleware(request: NextRequest) {
     } https://www.googletagmanager.com`,
     // React/Next inject inline styles; nonce-per-style is impractical, kept scoped.
     "style-src 'self' 'unsafe-inline'",
-    "img-src 'self' data: https:",
+    "img-src 'self' data:",
     "font-src 'self'",
     "connect-src 'self' https://formspree.io https://www.google-analytics.com",
     "media-src 'self'",
+    "base-uri 'none'",
+    "frame-ancestors 'none'",
+    "form-action 'self' https://formspree.io",
+    "object-src 'none'",
+    "upgrade-insecure-requests",
   ].join('; ')
 
   const requestHeaders = new Headers(request.headers)

@@ -75,7 +75,7 @@ When behavior changes, update the affected documentation in the same PR:
 
 - `README.md` for visitor-facing feature summaries and screenshots
 - `docs/ARCHITECTURE.md` for structure, rendering, or data-flow changes
-- `SECURITY.md` for headers, CSP, forms, analytics, or trust boundaries
+- `SECURITY.md` and `docs/THREAT-MODEL.md` for headers, CSP, forms, analytics, or trust boundaries
 - `DEPLOYMENT.md` for runtime, environment, build, or deployment behavior
 - `TESTING-GUIDE.md` for manual verification behavior
 - `docs/TERMINAL-COMMANDS.md` for terminal registry/behavior changes
