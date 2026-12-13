@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { headers } from "next/headers";
+import "glassen/style.css";
 import "./globals.css";
 import SimpleLayout from "@/components/SimpleLayout";
 import GoogleAnalytics from "@/components/GoogleAnalytics";

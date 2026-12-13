@@ -4,7 +4,7 @@ import Link from "next/link";
 import FragmentLink from "@/components/design/FragmentLink";
 import { useRef } from "react";
 import Arrow from "@/components/design/Arrow";
-import InteractiveGlobe from "@/components/design/InteractiveGlobe";
+import GlassenSequence from "@/components/design/GlassenSequence";
 import useSceneMotion from "./useSceneMotion";
 import HeroVideo from "./HeroVideo";
 
@@ -48,7 +48,7 @@ export default function Hero({ videoEnabled }: HeroProps) {
         <HeroVideo enabled={videoEnabled} />
         <div className="hero-grid absolute z-[-2]" aria-hidden="true" />
         <div className="hero-art absolute z-[-1] right-[-23%] top-[100px] w-[100vw] min-[641px]:w-[64vw] min-[641px]:top-[25px] min-[641px]:right-[-11%] min-[1051px]:right-[-3%] min-[1051px]:top-[-12px] min-[1051px]:w-[min(56vw,_770px)] min-[1600px]:right-[calc((100%_-_1440px)_/_2)]">
-          <InteractiveGlobe variant="hero" />
+          <GlassenSequence />
         </div>
         <div className="container hero-content ml-[auto] mr-[auto] w-[calc(100%_-_40px)] min-[641px]:w-[calc(100%_-_64px)] min-[1051px]:w-[min(1280px,_calc(100%_-_112px))]">
           <div className="eyebrow font-normal block text-[var(--platinum-muted)] leading-[1.8] text-[length:8px] tracking-[0.09em] min-[641px]:text-[length:10px] min-[641px]:tracking-[0.13em]">

@@ -58,3 +58,6 @@ superproductivity/
 .oh-my-zsh/
 .var/
 .vscode-oss/
+
+# Generated package assets
+/public/glassen/goo_core_bg.wasm
