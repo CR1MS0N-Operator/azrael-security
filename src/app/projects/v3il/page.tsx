@@ -275,28 +275,25 @@ ping -c 1 10.10.10.5  # Hermes`
         >
           <div className="flex justify-center space-x-8 mb-6">
             <a
-              href="https://github.com/CR1MS0N-Operator/veil"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="/research"
               className="flex items-center space-x-2 text-gray-400 hover:text-white transition-colors"
             >
-              <span className="text-xl">🐙</span>
-              <span>GitHub Repository</span>
+              <span className="text-xl">📄</span>
+              <span>Research & Analysis</span>
             </a>
             <a
-              href="https://github.com/CR1MS0N-Operator/veil/issues"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="/contact"
               className="flex items-center space-x-2 text-gray-400 hover:text-white transition-colors"
             >
-              <span className="text-xl">🐛</span>
-              <span>Report Issues</span>
+              <span className="text-xl">💬</span>
+              <span>Contact</span>
             </a>
           </div>
           
-          <Callout type="success" title="Contributing">
-            We welcome contributions! Please read our contributing guidelines and submit pull requests 
-            for any improvements or bug fixes.
+          <Callout type="success" title="Get in touch">
+            V3IL is a private, operator-run infrastructure program. For research
+            inquiries or collaboration questions, reach out through the contact
+            page.
           </Callout>
         </motion.div>
       </div>

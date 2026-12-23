@@ -41,9 +41,9 @@ const trustPoints = [
       "Clear scope, structured recon-to-delivery pipeline, and documentation-first execution.",
   },
   {
-    title: "Research-First Approach",
+    title: "Operator-Validated Execution",
     description:
-      "Original security research, reproducible findings, and community-driven disclosure. Every capability is validated through operational testing.",
+      "Original security research, reproducible findings, and community-driven disclosure. Every capability is validated through live operational testing.",
   },
 ];
 

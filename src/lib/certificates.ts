@@ -37,11 +37,11 @@ export const certificates: Certificate[] = [
   },
   {
     short: "Cyberdyne",
-    title: "Operation Cyberdyne — Capture the Flag",
+    title: "Operation Cyberdyne — Adversary Emulation / Capture the Flag",
     issuer: "Rogue Labs",
     image: "/certificates/Operation-Cyberdyne.webp",
     verification: "https://credsverse.com/credentials/d4f7cc4c-535a-45ba-8189-dbeef27d7512?preview=1",
-    featured: false,
+    featured: true,
   },
 ];
 

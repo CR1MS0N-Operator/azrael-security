@@ -5,8 +5,8 @@ export const projects = [
     category: "OPERATOR ENVIRONMENT",
     status: "Flagship project",
     description:
-      "An Omarchy-based operator workstation. Inspectable desktop configuration, rootless Podman toolchains, and the TETHER monitoring harness.",
-    tags: ["Go", "Omarchy", "Podman"],
+      "An Omarchy-based Arch Linux operator workstation with inspectable desktop configuration, isolated rootless Podman toolchains, read-only host/repo security auditing (auditctl), and local-agent provenance diffing (local-agent-audit).",
+    tags: ["Go", "Rust", "Arch Linux", "Omarchy", "Podman"],
     href: "/projects/nightforge",
     symbol: "N/",
   },
@@ -16,7 +16,7 @@ export const projects = [
     category: "RED TEAM INFRASTRUCTURE",
     status: "Active development",
     description:
-      "Infrastructure as code, with OPSEC built in. Multi-node WireGuard mesh, Mythic C2, and automated threat scoring.",
+      "Four-node hub-and-spoke WireGuard mesh across Arch Linux, NixOS, and Alpine Linux with Mythic C2, a disposable Nginx redirector, and Cowrie/Suricata/nftables threat scoring (NightForge Shield).",
     tags: ["WireGuard", "Mythic C2", "Go"],
     href: "/projects/v3il",
     symbol: "V/",
@@ -38,8 +38,8 @@ export const projects = [
     category: "COMMAND & CONTROL",
     status: "Active development",
     description:
-      "One interface for Mythic and generic exec providers. Manage an existing Compose installation and inspect its GraphQL API; Mythic destroy is not implemented.",
-    tags: ["Go", "Mythic", "Docker Compose"],
+      "Go CLI control plane for adversary-emulation C2 infrastructure — native Mythic (Docker Compose lifecycle & Hasura GraphQL API), AdaptixC2, Sliver daemon management, and YAML exec providers.",
+    tags: ["Go", "Mythic", "AdaptixC2", "Sliver", "Docker Compose", "GraphQL"],
     href: "https://github.com/CR1MS0N-Operator/c4",
     symbol: "C/",
   },
