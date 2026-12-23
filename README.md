@@ -14,7 +14,7 @@ Offensive security research, operator tooling, and the systems behind them. This
 
 ## Explore the work
 
-The homepage opens with a five-second crimson cinematic intro; **Skip** or **Escape** takes you straight to the page. Repeat visits skip it in the same session or within five minutes of the last viewing. The world backdrop starts after the intro and has a pause/play control. The hero globe lights on hover, can be dragged, and its markers link to the main sections. Reduced motion uses a static backdrop and normal-flow scenes instead of pinned scrolling.
+The homepage opens with a five-second crimson cinematic intro; **Skip** or **Escape** takes you straight to the page. Repeat visits skip it in the same session or within five minutes of the last viewing. The world backdrop starts after the intro and has a pause/play control. The hero centerpiece uses Glassen/WebGL2 to morph through five glass emblems — a shield, crossed daggers, Azrael wings, a cyber lock, and the CR1MS0N wordmark — with a static canvas fallback for reduced-motion visitors or browsers without WebGL2. Reduced motion uses a static backdrop and normal-flow scenes instead of pinned scrolling.
 
 ### 01 / [Research & projects](https://azraelsecurity.vercel.app/research)
 
@@ -89,7 +89,7 @@ The site can build without local environment variables. To configure integration
 
 ## Inside the repository
 
-`Next.js App Router` · `React` · `TypeScript` · `Tailwind CSS` · `xterm.js` · `Framer Motion` · `MDX`
+`Next.js App Router` · `React` · `TypeScript` · `Tailwind CSS` · `Glassen/WebGL2` · `xterm.js` · `Framer Motion` · `MDX`
 
 | Path | Contents |
 | --- | --- |
@@ -99,7 +99,7 @@ The site can build without local environment variables. To configure integration
 | [`public/`](public/) | Static images, certificates, and media. |
 | [`docs/`](docs/) | Architecture, command reference, and engineering notes. |
 
-The site deploys to **Vercel**. See [deployment guidance](DEPLOYMENT.md) for setup and configuration.
+The site deploys to **Vercel**. It uses a per-request nonce CSP; only the exact homepage path `/` adds `'wasm-unsafe-eval'` for the Glassen WebAssembly core. See [deployment guidance](DEPLOYMENT.md) for setup and configuration, and the [security policy](SECURITY.md) for exact headers.
 
 ## Documentation & contributions
 
@@ -112,7 +112,7 @@ The site deploys to **Vercel**. See [deployment guidance](DEPLOYMENT.md) for set
 - **[Threat model](docs/THREAT-MODEL.md)** — trust boundaries, assets, attacker profiles, and security invariants.
 - **[Changelog](CHANGELOG.md)** — release history.
 
-Built with [Next.js](https://nextjs.org/), [Tailwind CSS](https://tailwindcss.com/), [xterm.js](https://xtermjs.org/), and [Framer Motion](https://www.framer.com/motion/). Technique references use [MITRE ATT&CK](https://attack.mitre.org/).
+Built with [Next.js](https://nextjs.org/), [Tailwind CSS](https://tailwindcss.com/), [Glassen](https://github.com/OutThisLife/glassen), [xterm.js](https://xtermjs.org/), and [Framer Motion](https://www.framer.com/motion/). Technique references use [MITRE ATT&CK](https://attack.mitre.org/).
 
 [MIT License](LICENSE) · [GitHub](https://github.com/CR1MS0N-Operator) · [LinkedIn](https://www.linkedin.com/in/darrius-grate)
 

@@ -8,6 +8,7 @@ This document describes the current Azrael Security portfolio site as it exists 
 - **Runtime:** Node.js 26.x
 - **UI:** React 19, TypeScript strict mode, Tailwind CSS 3.4, Framer Motion 11
 - **Terminal:** xterm.js 5.5, loaded only in the browser
+- **Hero centerpiece:** Glassen/WebGL2 morphing glass emblems backed by a Rust/WASM optics core, with a static canvas fallback
 - **Research content:** Markdown compiled to HTML while `next.config.js` loads
 - **Deployment:** Vercel
 - **CI:** GitHub Actions build, npm audit, secscan, and conventional-commit checks
@@ -35,7 +36,7 @@ graph TD
     Routes --> Assets[Public static assets]
 
     Client --> Terminal[xterm.js terminal<br/>client-only dynamic import]
-    Client --> Globe[Interactive globe]
+    Client --> HeroEmblems[Glassen/WebGL2 hero emblems]
     Client --> Motion[Scroll and intro scenes]
     Client --> Contact[Contact form]
 
@@ -43,13 +44,14 @@ graph TD
     Layout --> GA[Google Analytics<br/>when NEXT_PUBLIC_GA_ID is set]
     Research --> Markdown[Checked-in Markdown<br/>src/content/research]
     Assets --> Videos[Videos, images, certificates, fonts]
+    Assets --> GlassenWasm[Glassen WASM core<br/>/glassen/goo_core_bg.wasm]
 ```
 
 ## Route map
 
 ```text
-/                                   Homepage: intro/hero, layer dive, project reel,
-                                     research rows, certificates, terminal
+/                                   Homepage: intro/glass-emblem hero, layer dive,
+                                     project reel, research rows, certificates, terminal
 /about                              Profile, capabilities, credentials, certificate carousel
 /contact                            Contact methods and Formspree-backed form
 /projects                           Project index plus MITRE ATT&CK coverage matrix
@@ -79,7 +81,7 @@ graph TD
     Opening --> Intro[CinematicIntro]
     Opening --> Hero[Hero]
     Hero --> HeroVideo[HeroVideo<br/>world backdrop after intro]
-    Hero --> Globe[InteractiveGlobe]
+    Hero --> Glassen[GlassenSequence<br/>five morphing glass emblems]
     Home --> Dive[LayerDive<br/>application → network → OS → kernel]
     Home --> Reel[ProjectReel<br/>NightForge, c4, Lant3rn]
     Home --> ResearchRows[Research rows]
@@ -88,6 +90,8 @@ graph TD
 ```
 
 The cinematic intro lasts five seconds and uses `sunrise.mp4`, `sunset.mp4`, crimson type, and the wing mark. It is skipped for reduced-motion users, fragment navigation, same-session visitors, and repeat visits within five minutes. Enhanced pinned/horizontal scenes only activate on large, fine-pointer, no-reduced-motion viewports; other visitors receive normal document flow.
+
+In the enhanced path, `GlassenSequence` dynamically imports the `glassen` package, initializes `/glassen/goo_core_bg.wasm`, and uses WebGL2 to morph through a shield, crossed daggers, Azrael wings, a cyber lock, and the CR1MS0N wordmark. Reduced-motion visitors, browsers without WebGL2, and initialization failures retain the static canvas fallback (shield plus CR1MS0N wordmark). While `next.config.js` loads, it copies the WASM optics core from the installed `glassen` package into `public/glassen/`; that generated file is intentionally not committed.
 
 ## Interactive terminal architecture
 
@@ -135,7 +139,7 @@ The compiler is intentionally part of `next.config.js` so every Next command reg
 
 - Static security headers are configured in `next.config.js`.
 - A nonce-based Content Security Policy is created per request in `src/middleware.ts`; see `SECURITY.md` and `docs/THREAT-MODEL.md` for the exact policy and invariants.
-- `script-src` uses a nonce plus `strict-dynamic`; it does not use `unsafe-inline` or `unsafe-eval`.
+- `script-src` uses a nonce plus `strict-dynamic`; it does not use the exact `'unsafe-inline'` or `'unsafe-eval'` keywords. The exact homepage path `/` also receives `'wasm-unsafe-eval'` for the Glassen WebAssembly core, while other routes omit it.
 - Inline styles remain allowed because React/Next inject inline styles.
 - `base-uri`, framing, form actions, plugins, images, and outbound fetch/connect destinations are restricted by CSP.
 - Build-generated research HTML is sanitized before rendering.
@@ -159,6 +163,7 @@ Vercel builds the same `npm run build` command. `npm run dev` and `npm run start
 ```text
 src/app/                 Routes, route handlers, and page-specific components
 src/components/          Shared UI components
+src/components/design/   Visual design system components, including GlassenSequence
 src/components/Terminal/ xterm terminal implementation
 src/components/MitreMatrix/ ATT&CK matrix and static coverage data
 src/content/research/    Markdown sources and generated HTML
@@ -176,8 +181,8 @@ A production build on 2026-12-13 completed successfully with Next.js 15.5.29:
 
 - 19 generated routes
 - shared first-load JavaScript: **103 kB**
-- homepage: **15.2 kB route / 163 kB first load**
-- middleware: **34.4 kB**
+- homepage: **20.3 kB route / 164 kB first load**
+- middleware: **34.5 kB**
 - most routes marked dynamic (`ƒ`) because of nonce middleware
 
 These numbers are a snapshot, not a permanent budget. Recheck `npm run build` after dependency or layout changes.

@@ -51,7 +51,7 @@ See [the upstream secscan documentation](https://github.com/CR1MS0N-Operator/.gi
 
 ### Content Security Policy
 
-`src/middleware.ts` creates a fresh nonce per request and emits a Content Security Policy equivalent to:
+`src/middleware.ts` creates a fresh nonce per request. The baseline Content Security Policy is:
 
 ```text
 default-src 'self';
@@ -68,10 +68,13 @@ object-src 'none';
 upgrade-insecure-requests
 ```
 
+On the exact homepage path `/`, the middleware inserts `'wasm-unsafe-eval'` immediately after `'strict-dynamic'` in `script-src` so the Glassen hero can compile its WebAssembly optics core. Other routes omit that source expression.
+
 Important details:
 
 - The nonce is generated with `crypto.randomUUID` on every matched request.
-- `script-src` does **not** include `unsafe-inline` or `unsafe-eval`.
+- `script-src` does **not** include the exact `'unsafe-inline'` or `'unsafe-eval'` keywords on any route.
+- `'wasm-unsafe-eval'` permits WebAssembly compilation and execution; it is not JavaScript `eval` permission. It is present only on `/` because the Glassen hero needs it, and non-homepage routes omit it.
 - `unsafe-inline` remains in `style-src` because Next/React runtime styling uses inline styles.
 - The middleware skips `_next/static`, `_next/image`, favicon requests, and prefetch requests.
 

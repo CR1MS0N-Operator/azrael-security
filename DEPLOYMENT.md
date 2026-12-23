@@ -42,7 +42,7 @@ The research compiler runs while `next.config.js` loads. A Markdown compilation 
 Pull requests and pushes are covered by these workflows:
 
 - **Build:** Node 26, `npm ci --no-audit --no-fund`, `npm run build`
-- **Security:** estate `secscan`; Node 26, `npm ci`, `npm audit --audit-level=high`
+- **Security:** estate `secscan` reusable workflow, plus Node 26 `npm ci` and `npm audit --audit-level=high`
 - **Commitlint:** shared conventional-commit validation
 
 A green build is the primary portability check for documentation/content work because there is no unit-test suite in this repository.
@@ -63,7 +63,7 @@ Then open `http://localhost:3001` and check the routes most affected by the chan
 
 Verify these items on the deployed site after a production deployment:
 
-1. `/` loads with the crimson editorial design; repeat visits within five minutes skip the cinematic intro.
+1. `/` loads with the crimson editorial design and Glassen morphing-emblem hero; repeat visits within five minutes skip the cinematic intro.
 2. The navigation exposes Research, Projects, About, and Contact. There is no Services page.
 3. `/projects` shows the MITRE matrix with **5 total / 5 full / 0 partial / 100% coverage**.
 4. Selecting a technique opens a modal naming **Lant3rn** coverage.
@@ -72,7 +72,7 @@ Verify these items on the deployed site after a production deployment:
 7. `/research/container-boundaries/paper.md` and `/research/stacksmash-re-2/writeup.md` return `text/markdown`.
 8. `/projects/aclguard` redirects to `/projects/lant3rn`.
 9. The contact form posts to Formspree if `NEXT_PUBLIC_FORMSPREE_ID` or the fallback endpoint is intended for use.
-10. Browser response headers include the nonce-based CSP and static security headers.
+10. Browser response headers include the nonce-based CSP and static security headers; `/` includes `'wasm-unsafe-eval'` in `script-src`, while non-homepage HTML routes such as `/projects` omit it.
 
 ## Media deployment notes
 

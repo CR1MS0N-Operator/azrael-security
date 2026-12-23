@@ -11,7 +11,7 @@ The site is a static-content Next.js application deployed to Vercel. It has brow
 Major components:
 
 1. **Next.js/Vercel edge** — serves App Router pages, fixed-path Markdown route handlers, static assets, redirects, middleware, and security headers.
-2. **Browser client** — React pages and client components, including the interactive terminal, globe, motion scenes, contact forms, and optional analytics.
+2. **Browser client** — React pages and client components, including the interactive terminal, Glassen/WebGL2 hero emblems, motion scenes, contact forms, and optional analytics.
 3. **Research pipeline** — checked-in Markdown under `src/content/research/` compiled at build time by unified/remark/rehype into sanitized HTML, then rendered by compiled report pages.
 4. **Terminal simulator** — an xterm.js presentation component backed by a fixed local command registry. It does not execute host commands, open sockets, read local files, or contact a remote shell.
 5. **External integrations** — Formspree receives contact-form submissions; Google Analytics is emitted only when `NEXT_PUBLIC_GA_ID` is configured. GitHub, LinkedIn, X, MITRE, and project links are ordinary outbound links.
@@ -66,7 +66,7 @@ Account compromise of the operator, GitHub, Vercel, Formspree, or Google is outs
 
 ### Browser injection and XSS (CWE-79)
 
-- Only nonce-tagged scripts execute. `script-src` must not gain `unsafe-inline` or `unsafe-eval`.
+- Only nonce-tagged scripts execute. `script-src` must not gain the exact `'unsafe-inline'` or `'unsafe-eval'` keywords; the scoped `'wasm-unsafe-eval'` relaxation may appear only on the exact homepage path `/`, where the Glassen hero requires WebAssembly compilation and execution, and must not be broadened without review.
 - `dangerouslySetInnerHTML` is limited to build-generated, sanitized research HTML. New user-controlled HTML rendering is a security defect.
 - Raw HTML in research Markdown must remain absent or ineffective; dangerous URL schemes such as `javascript:` must be removed by the sanitizer.
 - Inline event handlers, `<script>` tags, iframes, objects, and embeds must not be introduced through the research pipeline.
@@ -112,7 +112,7 @@ Account compromise of the operator, GitHub, Vercel, Formspree, or Google is outs
 
 ## Existing controls
 
-- Per-request CSP nonce in `src/middleware.ts` with strict script policy.
+- Per-request CSP nonce in `src/middleware.ts` with strict script policy and a homepage-only WebAssembly compilation allowance for the Glassen hero.
 - Static security headers in `next.config.js`: `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, and `Permissions-Policy`.
 - Sanitized build-time research compilation with `rehype-sanitize`.
 - Locked npm dependencies and weekly Dependabot coverage for npm and GitHub Actions.
@@ -135,4 +135,4 @@ These exclusions do not excuse repository-controlled defects in the excluded are
 
 ## Review trigger
 
-Review this threat model when adding an API route, authentication, a database, server-side user input, a new external integration, a new deployment target, or a workflow that handles secrets or contributor-controlled code.
+Review this threat model when adding an API route, authentication, a database, server-side user input, a new external integration, a new browser WebAssembly use, a new deployment target, or a workflow that handles secrets or contributor-controlled code.
