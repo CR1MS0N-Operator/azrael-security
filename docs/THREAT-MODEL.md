@@ -11,7 +11,7 @@ The site is a static-content Next.js application deployed to Vercel. It has brow
 Major components:
 
 1. **Next.js/Vercel edge** — serves App Router pages, fixed-path Markdown route handlers, static assets, redirects, middleware, and security headers.
-2. **Browser client** — React pages and client components, including the interactive terminal, globe, motion scenes, contact forms, and optional analytics.
+2. **Browser client** — React pages and client components, including the interactive terminal, morphing glass emblems, motion scenes, contact forms, and optional analytics.
 3. **Research pipeline** — checked-in Markdown under `src/content/research/` compiled at build time by unified/remark/rehype into sanitized HTML, then rendered by compiled report pages.
 4. **Terminal simulator** — an xterm.js presentation component backed by a fixed local command registry. It does not execute host commands, open sockets, read local files, or contact a remote shell.
 5. **External integrations** — Formspree receives contact-form submissions; Google Analytics is emitted only when `NEXT_PUBLIC_GA_ID` is configured. GitHub, LinkedIn, X, MITRE, and project links are ordinary outbound links.

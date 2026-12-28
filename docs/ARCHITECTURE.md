@@ -35,7 +35,7 @@ graph TD
     Routes --> Assets[Public static assets]
 
     Client --> Terminal[xterm.js terminal<br/>client-only dynamic import]
-    Client --> Globe[Interactive globe]
+    Client --> Glass[Morphing glass emblems]
     Client --> Motion[Scroll and intro scenes]
     Client --> Contact[Contact form]
 
@@ -79,7 +79,7 @@ graph TD
     Opening --> Intro[CinematicIntro]
     Opening --> Hero[Hero]
     Hero --> HeroVideo[HeroVideo<br/>world backdrop after intro]
-    Hero --> Globe[InteractiveGlobe]
+    Hero --> Glass[GlassenSequence]
     Home --> Dive[LayerDive<br/>application → network → OS → kernel]
     Home --> Reel[ProjectReel<br/>NightForge, c4, Lant3rn]
     Home --> ResearchRows[Research rows]
