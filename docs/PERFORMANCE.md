@@ -33,7 +33,7 @@ The active primary set totals about **4.5 MiB**. This corrects the older 9.7 MB 
 ### Rendering and JavaScript
 
 - App Router routes use React Server Components where browser state is not required.
-- Client interactivity is concentrated in the intro, scroll scenes, globe, terminal, MITRE modal, contact form, analytics loader, and carousels.
+- Client interactivity is concentrated in the intro, scroll scenes, morphing glass emblems, terminal, MITRE modal, contact form, analytics loader, and carousels.
 - xterm.js is imported dynamically with server-side rendering disabled, keeping the terminal implementation out of the initial server-rendered HTML path.
 - Framer Motion is already in the client bundle where used; adding additional animation libraries should be justified.
 - The CSP nonce middleware intentionally trades static HTML generation for stronger script policy on most routes.
@@ -93,4 +93,4 @@ Record changed route sizes from the build table. For UI/media changes, also test
 
 ## Historical documents
 
-`docs/archive/PERFORMANCE-OPTIMIZATION-REPORT.md` and `docs/archive/COMPREHENSIVE-QA-REPORT.md` are point-in-time artifacts. They may explain why decisions were made, but their route counts, bundle figures, screenshots, browser-support statements, and completion percentages are not current truth.
+`docs/archive/CRITICAL-ISSUES-REPORT.md` and `docs/archive/QA-FINAL-REPORT.md` are point-in-time artifacts. They may explain why decisions were made, but their route counts, bundle figures, screenshots, browser-support statements, and completion percentages are not current truth.

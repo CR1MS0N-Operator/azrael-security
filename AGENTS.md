@@ -37,7 +37,6 @@ npm run lint        # next lint; interactive on this checkout because no ESLint 
 ```
 src/app/        Next.js App Router pages (about, contact, projects, research)
 src/components/ Reusable UI components
-src/hooks/      Custom React hooks
 src/lib/        Utility functions
 src/content/    Research Markdown and generated HTML
 src/data/       Machine-readable research metadata
