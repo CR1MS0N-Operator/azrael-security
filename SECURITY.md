@@ -128,7 +128,7 @@ The homepage terminal is an xterm.js presentation component. It executes a fixed
 - The estate `secscan` reusable workflow runs on pushes and pull requests.
 - A separate build workflow validates `npm run build` on Node 26.
 - GitHub Actions workflows and reusable workflow callers are pinned to full commit SHAs.
-- Dependabot monitors npm and GitHub Actions dependencies weekly.
+- Renovate monitors npm and GitHub Actions dependencies.
 
 `npm audit` is a gate, not proof that all vulnerabilities are absent. Review dependency advisories in context because this site ships browser code and build tooling rather than a long-lived Node server application.
 
