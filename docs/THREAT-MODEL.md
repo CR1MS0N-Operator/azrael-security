@@ -15,7 +15,7 @@ Major components:
 3. **Research pipeline** — checked-in Markdown under `src/content/research/` compiled at build time by unified/remark/rehype into sanitized HTML, then rendered by compiled report pages.
 4. **Terminal simulator** — an xterm.js presentation component backed by a fixed local command registry. It does not execute host commands, open sockets, read local files, or contact a remote shell.
 5. **External integrations** — Formspree receives contact-form submissions; Google Analytics is emitted only when `NEXT_PUBLIC_GA_ID` is configured. GitHub, LinkedIn, X, MITRE, and project links are ordinary outbound links.
-6. **CI/CD supply chain** — GitHub Actions, npm dependencies, Vercel deployment, Dependabot, conventional-commit checks, npm audit, and the estate `secscan` reusable workflow.
+6. **CI/CD supply chain** — GitHub Actions, npm dependencies, Vercel deployment, Renovate, conventional-commit checks, npm audit, and the estate `secscan` reusable workflow.
 
 ## Trust boundaries and data flows
 
@@ -115,7 +115,7 @@ Account compromise of the operator, GitHub, Vercel, Formspree, or Google is outs
 - Per-request CSP nonce in `src/middleware.ts` with strict script policy.
 - Static security headers in `next.config.js`: `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, and `Permissions-Policy`.
 - Sanitized build-time research compilation with `rehype-sanitize`.
-- Locked npm dependencies and weekly Dependabot coverage for npm and GitHub Actions.
+- Locked npm dependencies and Renovate coverage for npm and GitHub Actions.
 - `npm audit --audit-level=high` in CI.
 - Estate `secscan` in CI, with portable local usage documented in `SECURITY.md`.
 - Inline scan suppressions require a reason. The current suppression is for an educational kernel-exploit string rendered as text, not executed.
